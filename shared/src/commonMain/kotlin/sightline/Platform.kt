@@ -13,7 +13,7 @@ expect fun useCameraNetwork()
 expect suspend fun saveToPhotos(file: PlatformFile)
 
 /** Hands the file to another app. */
-expect fun shareFile(file: PlatformFile)
+expect suspend fun shareFile(file: PlatformFile)
 
 /** A small file from the internet. Throws an IOException. */
 expect suspend fun download(url: String): ByteArray

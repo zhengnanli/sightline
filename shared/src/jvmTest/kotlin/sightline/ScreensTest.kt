@@ -265,12 +265,12 @@ class FolderAlbum(val folder: File) : PhoneAlbum {
         File(folder, name).writeBytes(jpeg)
         read()
     }
-    override suspend fun delete(file: CameraFile) {
-        of(file).delete()
+    override suspend fun delete(files: List<CameraFile>) {
+        for (file in files) of(file).delete()
         read()
     }
-    override fun share(files: List<CameraFile>) {}
-    override fun play(file: CameraFile) {}
+    override suspend fun share(files: List<CameraFile>) {}
+    override suspend fun play(file: CameraFile) {}
 }
 
 class PhotosTest : Screens() {

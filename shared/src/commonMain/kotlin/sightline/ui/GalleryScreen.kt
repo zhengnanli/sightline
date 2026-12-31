@@ -41,6 +41,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -68,6 +69,7 @@ import kotlin.math.roundToInt
 import kotlin.time.Clock
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
@@ -179,7 +181,8 @@ private fun AlbumGrid(model: Model, album: Album, news: Any?, wide: Boolean, onO
             RoundButton(Icons.close, "Clear") { selected = emptySet() }
             RoundButton(Icons.trash, "Delete", color = Tint.record) { asked = selected.toList() }
             Push(if (onPhone) "Share" else "Get", weight = Weight.Main) {
-                if (onPhone) model.phone?.share(selected.toList()) else model.get(selected.toList())
+                val chosen = selected.toList()
+                if (onPhone) model.act { model.phone.share(chosen) } else model.get(chosen)
                 selected = emptySet()
             }
         }
@@ -190,14 +193,18 @@ private fun AlbumGrid(model: Model, album: Album, news: Any?, wide: Boolean, onO
 /** Asks before files go away. A photo has a RAW and a JPEG, and the user may mean both. */
 @Composable
 private fun AskToDelete(model: Model, album: Album, files: List<CameraFile>, all: List<CameraFile>, onClose: () -> Unit, onDone: (gone: List<CameraFile>) -> Unit) {
+    val scope = rememberCoroutineScope()
     if (files.isEmpty()) return
     val shots = files.map { it.shot }.toSet()
     val them = if (files.size == 1) "it" else "them"
     val twins = all.filter { it.shot in shots && it !in files }
-    val delete = { gone: List<CameraFile> ->
-        model.delete(gone, album)
+    val delete = { chosen: List<CameraFile> ->
         onClose()
-        onDone(gone)
+        scope.launch {
+            model.delete(chosen, album).join()
+            onDone(chosen - album.files.value.toSet()) // an iPhone asks again, and the user may say no there
+        }
+        Unit
     }
     Ask(
         if (files.size == 1) "Delete ${files[0].name}?" else "Delete ${files.size} files?",
@@ -397,8 +404,8 @@ fun PhotoScreen(model: Model, photos: Photos, onEdit: (CameraFile) -> Unit, onCl
                 if (file !in queue) RoundButton(Icons.trash, "Delete", color = Tint.record) { asked = listOf(file) }
                 val phone = model.phone
                 if (album == phone) {
-                    RoundButton(Icons.share, "Share") { phone.share(listOf(file)) }
-                    if (file.video) Push("Play", weight = Weight.Main) { phone.play(file) } else if (file.jpeg) Push("Edit", weight = Weight.Main) { onEdit(file) }
+                    RoundButton(Icons.share, "Share") { model.act { phone.share(listOf(file)) } }
+                    if (file.video) Push("Play", weight = Weight.Main) { model.act { phone.play(file) } } else if (file.jpeg) Push("Edit", weight = Weight.Main) { onEdit(file) }
                 } else {
                     val saved = model.isSaved(file, prefs)
                     Push(if (saved) "On the phone" else if (file in queue) "On its way" else "Get", weight = Weight.Main, enabled = !saved && file !in queue) { model.get(listOf(file)) }

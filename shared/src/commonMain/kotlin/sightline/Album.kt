@@ -25,7 +25,9 @@ interface Album {
     /** The photo, upright. */
     suspend fun preview(file: CameraFile, detail: Detail): ImageBitmap?
     suspend fun focusOf(file: CameraFile): FocusBox?
-    suspend fun delete(file: CameraFile)
+
+    /** All at once, because an iPhone asks the user each time. Files that stay are still in [files]. */
+    suspend fun delete(files: List<CameraFile>)
 }
 
 class CardAlbum(private val model: Model, private val camera: Camera) : Album {
@@ -34,9 +36,9 @@ class CardAlbum(private val model: Model, private val camera: Camera) : Album {
     override suspend fun size(file: CameraFile) = camera.size(file)
     override suspend fun preview(file: CameraFile, detail: Detail) = camera.preview(file, detail)?.run { jpeg.decodeToImageBitmap().turned(turns) }
     override suspend fun focusOf(file: CameraFile) = camera.focusOf(file)
-    override suspend fun delete(file: CameraFile) {
+    override suspend fun delete(files: List<CameraFile>) = files.forEach { file ->
         camera.delete(file)
-        files.update { it - file }
+        this.files.update { it - file }
     }
 }
 
@@ -48,10 +50,10 @@ interface PhoneAlbum : Album {
     suspend fun add(name: String, jpeg: ByteArray)
 
     /** Hands the files to another app. */
-    fun share(files: List<CameraFile>)
+    suspend fun share(files: List<CameraFile>)
 
     /** Shows a video in the player of the phone. */
-    fun play(file: CameraFile)
+    suspend fun play(file: CameraFile)
 }
 
 /** Null where the app cannot see its photos again. */

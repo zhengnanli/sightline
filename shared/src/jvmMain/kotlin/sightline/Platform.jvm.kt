@@ -27,7 +27,7 @@ actual suspend fun saveToPhotos(file: PlatformFile) {
 }
 
 /** A computer has no share sheet, so the file goes to the downloads. */
-actual fun shareFile(file: PlatformFile) {
+actual suspend fun shareFile(file: PlatformFile) {
     val from = File(file.toString())
     from.copyTo(File(System.getProperty("user.home"), "Downloads/${from.name}"), overwrite = true)
 }

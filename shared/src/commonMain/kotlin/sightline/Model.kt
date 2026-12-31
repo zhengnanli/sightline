@@ -126,7 +126,7 @@ class Model(
     private val folder: PlatformFile = FileKit.filesDir,
     private val save: suspend (PlatformFile) -> Unit = ::saveToPhotos,
     val phone: PhoneAlbum? = phoneAlbum(),
-    private val share: (PlatformFile) -> Unit = ::shareFile,
+    private val share: suspend (PlatformFile) -> Unit = ::shareFile,
 ) {
     val prefs = MutableStateFlow(Prefs())
     val link = MutableStateFlow<Link>(Link.Off)
@@ -369,9 +369,11 @@ class Model(
     fun get(files: List<CameraFile>) = queue.update { old -> old + files.filter { it !in old } }
 
     fun delete(files: List<CameraFile>, from: Album) = act {
-        for (file in files) {
-            from.delete(file)
-            if (from == phone) change { old -> old.copy(saved = old.saved.filterNot { it.startsWith("${file.name} ") }.toSet()) } // so it can come again
+        try {
+            from.delete(files)
+        } finally {
+            val gone = files - from.files.value.toSet()
+            if (from == phone) change { old -> old.copy(saved = old.saved.filterNot { key -> gone.any { key.startsWith("${it.name} ") } }.toSet()) } // so it can come again
         }
     }
 

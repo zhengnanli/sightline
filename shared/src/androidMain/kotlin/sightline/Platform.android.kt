@@ -46,7 +46,7 @@ actual suspend fun saveToPhotos(file: PlatformFile) {
     (if (video) FileKit.saveVideoToGallery(file) else FileKit.saveImageToGallery(file)).getOrThrow()
 }
 
-actual fun shareFile(file: PlatformFile) {
+actual suspend fun shareFile(file: PlatformFile) {
     val context = FileKit.context
     val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", File(file.toString()))
     val send = Intent(Intent.ACTION_SEND).setType("application/octet-stream").putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)

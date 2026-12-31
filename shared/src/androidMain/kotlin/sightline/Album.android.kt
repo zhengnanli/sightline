@@ -83,19 +83,21 @@ private class AndroidAlbum : PhoneAlbum {
     }
 
     /** The phone keeps the file in its trash for 30 days. */
-    override suspend fun delete(file: CameraFile) = withContext(Dispatchers.IO) {
-        val done = resolver.update(uri(file), ContentValues().apply { put(MediaStore.MediaColumns.IS_TRASHED, 1) }, null, null)
-        if (done == 0) throw CameraMessage("The phone did not delete ${file.name}")
-        files.update { it - file }
+    override suspend fun delete(files: List<CameraFile>) = withContext(Dispatchers.IO) {
+        for (file in files) {
+            val done = resolver.update(uri(file), ContentValues().apply { put(MediaStore.MediaColumns.IS_TRASHED, 1) }, null, null)
+            if (done == 0) throw CameraMessage("The phone did not delete ${file.name}")
+            this@AndroidAlbum.files.update { it - file }
+        }
     }
 
-    override fun share(files: List<CameraFile>) {
+    override suspend fun share(files: List<CameraFile>) {
         val send = Intent(Intent.ACTION_SEND_MULTIPLE).setType(if (files.all { it.video }) "video/*" else if (files.none { it.video }) "image/*" else "*/*")
             .putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(files.map(::uri))).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         context.startActivity(Intent.createChooser(send, null).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }
 
-    override fun play(file: CameraFile) = context.startActivity(
+    override suspend fun play(file: CameraFile) = context.startActivity(
         Intent(Intent.ACTION_VIEW).setDataAndType(uri(file), "video/*").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK),
     )
 }
