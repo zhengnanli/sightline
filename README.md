@@ -62,7 +62,7 @@ Sightline is young. It works with one real camera, a Z f with firmware 3.01, and
 | Tested in parts | The Z f took all 18 recipes into a slot and gave them back with the same values and curves. The way there through the screens of the app was tested only with a camera in software |
 | Tested only with a camera in software | Copying rated photos automatically, the location |
 | Not tested | The hotspot of the phone, HEIF, MP4 and N-RAW files, a shared .NP3 file on the card of a camera, other Nikon Z cameras |
-| iPhone | The code compiles, with the gallery and the editor for the photos of the iPhone. Nobody has run the app yet, not in a simulator and not on an iPhone |
+| iPhone | Tested in a simulated iPhone with the camera in software: the live picture, leaving the app and coming back, copying a photo, the gallery of the phone and the editor. Not tested with a real camera |
 | Does not work | The location with the Z f, which did not connect over Bluetooth in the nine minutes after the app let it go. Flexible Color recipes over Wi-Fi, because their form there is unknown. The camera loads them only from a card |
 
 Not there: Canon and Sony (the screens know no brand, so they can follow), USB, Active D-Lighting, two cameras at a time.

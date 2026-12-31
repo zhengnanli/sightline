@@ -61,7 +61,7 @@ final class WalkTest: XCTestCase {
         shot("phone")
         tap("Edit")
         see("The photo")
-        tap("Turn")
+        tap("+0.2") // on the dial of the exposure
         shot("edit")
         tap("Save a copy")
         see("The copy is in your photos", seconds: 40)
