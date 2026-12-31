@@ -3,6 +3,7 @@ import XCTest
 /// Walks through the app in a simulated iPhone, against tools/fake_zf.py on this Mac. The pictures of the screens stay with the result.
 final class WalkTest: XCTestCase {
     private let app = XCUIApplication()
+    private let ios = XCUIApplication(bundleIdentifier: "com.apple.springboard") // the alerts of iOS belong to it
 
     private func find(_ name: String) -> XCUIElement {
         app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", name)).firstMatch
@@ -27,9 +28,8 @@ final class WalkTest: XCTestCase {
         add(picture)
     }
 
-    /// The alerts of iOS belong to another app.
     private func answer(_ button: String) {
-        let there = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons[button]
+        let there = ios.buttons[button]
         guard there.waitForExistence(timeout: 60) else { return XCTFail("iOS did not ask: \(button)") }
         there.tap()
     }
@@ -39,6 +39,13 @@ final class WalkTest: XCTestCase {
         app.launch()
         see("Find cameras")
         shot("connect")
+
+        // Without a camera the gallery shows the phone. There is nothing yet, so iOS must not ask for the photos.
+        tap("Gallery")
+        see("What you get from the camera comes here")
+        XCTAssertFalse(ios.alerts.firstMatch.waitForExistence(timeout: 10), "iOS asks too early")
+        tap("Connect")
+
         tap("192.168.1.10") // the example in the empty field
         app.typeText("127.0.0.1\n")
         see("Live picture. Tap to focus")

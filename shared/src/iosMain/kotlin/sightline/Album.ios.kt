@@ -145,7 +145,11 @@ private object IosAlbum : PhoneAlbum {
     }
 
     override suspend fun read() = withContext(Dispatchers.IO) {
-        if (own.value.isNotEmpty() && !PHPhotoLibrary.authorizationStatusForAccessLevel(PHAccessLevelReadWrite).isYes()) {
+        if (own.value.isEmpty()) { // a look into the photos would make iOS ask for them, before there is a reason
+            files.value = emptyList()
+            return@withContext
+        }
+        if (!PHPhotoLibrary.authorizationStatusForAccessLevel(PHAccessLevelReadWrite).isYes()) {
             throw CameraMessage("Allow Sightline to see its photos in the settings of the iPhone")
         }
         val format = NSDateFormatter().apply {
