@@ -37,3 +37,17 @@ targets:
         CADisableMinimumFrameDurationOnPhone: true # Compose asks for it
         NSLocalNetworkUsageDescription: Sightline talks to your camera over the local network.
         NSPhotoLibraryAddUsageDescription: Sightline puts the files that you choose on the camera into your photos.
+        NSPhotoLibraryUsageDescription: Sightline puts the files that you choose on the camera into your photos, and shows, edits and deletes only those.
+        PHPhotoLibraryPreventAutomaticLimitedAccessAlert: true # no question at each start if the user gave only some photos
+    scheme:
+      testTargets: [Tests]
+  Tests: # it needs tools/fake_zf.py
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests]
+    dependencies: [target: Sightline]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.zhengnanli.sightline.tests
+        GENERATE_INFOPLIST_FILE: true
+        SWIFT_VERSION: "5.0"

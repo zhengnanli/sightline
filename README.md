@@ -47,7 +47,7 @@ compared.
 | **Picture Controls** | Sharpening, contrast, saturation and the other values, changed on the live picture. Reset takes all changes back |
 | **Focus** | Magnifies 3, 6 and 12 times on the Z f. The focus check opens a photo at 100% with a box around the focus point |
 | **Gallery** | The cards by day. Copy a day, a selection or one file to the phone. Delete files on the camera after a question |
-| **Editor** | Exposure, contrast, highlights, shadows, warmth, color, straighten, crop and turn. It saves a new file in full size with the camera data (Android) |
+| **Editor** | Exposure, contrast, highlights, shadows, warmth, color, straighten, crop and turn. It saves a new file in full size with the camera data |
 | **Connect** | Finds cameras in the network, pairs, and connects again when the link breaks. One switch copies all photos that you give stars on the camera |
 | **Location** | The phone sends its place to the camera over Bluetooth while you do not use the app (Android, see below) |
 | **Power** | Without a touch for two minutes, the live picture stops, and the app asks the camera nothing |
@@ -62,7 +62,7 @@ Sightline is young. It works with one real camera, a Z f with firmware 3.01, and
 | Tested in parts | The Z f took all 18 recipes into a slot and gave them back with the same values and curves. The way there through the screens of the app was tested only with a camera in software |
 | Tested only with a camera in software | Copying rated photos automatically, the location |
 | Not tested | The hotspot of the phone, HEIF, MP4 and N-RAW files, a shared .NP3 file on the card of a camera, other Nikon Z cameras |
-| iPhone | The Kotlin code compiles. The app needs a Mac to build, and nobody has run it yet |
+| iPhone | The code compiles, with the gallery and the editor for the photos of the iPhone. Nobody has run the app yet, not in a simulator and not on an iPhone |
 | Does not work | The location with the Z f, which did not connect over Bluetooth in the nine minutes after the app let it go. Flexible Color recipes over Wi-Fi, because their form there is unknown. The camera loads them only from a card |
 
 Not there: Canon and Sony (the screens know no brand, so they can follow), USB, Active D-Lighting, two cameras at a time.
@@ -76,6 +76,13 @@ For Android 13 or later. Build it with a JDK 21 and the Android SDK:
     ./gradlew :androidApp:assembleRelease     # androidApp/build/outputs/apk/release
 
 GitHub also builds an APK for each push. Open the latest run under [Actions](../../actions) and download *Sightline-apk*.
+
+For an iPhone or iPad with iOS 16.4 or later, a Mac has to build the app. GitHub has one:
+
+    gh workflow run build.yml                 # then download Sightline-ipa from the run
+
+The app in *Sightline-ipa* has no signature. The tool that installs it, for example [AltStore](https://altstore.io), signs it with your Apple Account.
+When you copy the first file, allow full access to your photos. With *Add photos only*, the app copies files, but it cannot show them again.
 
 ### Connect a Z f
 
@@ -107,7 +114,8 @@ Kotlin and Compose Multiplatform: one code for Android, the iPhone and a window 
     ./gradlew :shared:run                     # the app in a window on a computer
 
 No camera at hand? `tools/fake_zf.py` is a Z f in software. It answers like the real one, as far as [docs/nikon.md](docs/nikon.md) knows it, and the
-tests run the whole app against it. For the iPhone, on a Mac: `cd iosApp && xcodegen generate`, then open the project in Xcode. If a camera refuses
+tests run the whole app against it. For the iPhone, on a Mac: `cd iosApp && xcodegen generate`, then open the project in Xcode. Its test walks through the
+app in a simulated iPhone while `tools/fake_zf.py --photo` runs, and `gh workflow run build.yml` does the same on GitHub. If a camera refuses
 something, the app writes the command and the answer to the log: `adb logcat -s System.out`.
 
 | Folder in `shared/src/commonMain/kotlin/sightline` | What it knows |
