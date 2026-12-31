@@ -252,6 +252,12 @@ class Model(
 
     fun disconnect() = startLink { link.value = Link.Off }
 
+    /** Takes the camera off the list. The identity stays, because the other cameras know the phone by it. */
+    fun forget(camera: SavedCamera) {
+        change { old -> old.copy(cameras = old.cameras.filter { it.host != camera.host }) }
+        if ((link.value as? Link.On)?.host == camera.host) disconnect()
+    }
+
     private fun startLink(what: suspend () -> Unit) {
         val before = linkJob
         linkJob = scope.launch {

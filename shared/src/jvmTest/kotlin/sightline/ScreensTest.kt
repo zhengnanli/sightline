@@ -226,6 +226,48 @@ class FingersTest : Screens() {
 
     @OptIn(ExperimentalTestApi::class)
     @Test
+    fun forgetACamera() = Fake().use { fake ->
+        val model = model()
+        val here = "127.0.0.1:${fake.port}"
+        val other = SavedCamera("10.0.0.9", "Other")
+        model.change { it.copy(cameras = listOf(other)) }
+        val identity = model.prefs.value.identity
+        model.connectTo(here)
+        val name = runBlocking { model.connected() }.name
+        runDesktopComposeUiTest(412, 915, testTimeout = 40.seconds) {
+            mainClock.autoAdvance = false
+            setContent { App(model) }
+            waitFor { model.prefs.value.cameras == listOf(SavedCamera(here, name), other) }
+
+            // The connected one
+            tap("Connect")
+            tap("Forget this camera")
+            shot("forget-tall")
+            tap("Keep")
+            assertEquals(2, model.prefs.value.cameras.size)
+            tap("Forget this camera")
+            tap("Forget")
+            waitFor { model.link.value == Link.Off && model.prefs.value.cameras == listOf(other) }
+
+            // One on the list
+            press("Forget Other")
+            tap("Keep")
+            assertEquals(listOf(other), model.prefs.value.cameras)
+            shot("cameras-tall")
+            press("Forget Other")
+            tap("Forget")
+            waitFor { model.prefs.value.cameras.isEmpty() }
+            assertEquals(Link.Off, model.link.value, "the bin does not connect")
+            assertEquals(identity, model.prefs.value.identity)
+
+            // It comes back
+            model.connectTo(here)
+            waitFor { model.link.value is Link.On && model.prefs.value.cameras == listOf(SavedCamera(here, name)) }
+        }
+    }
+
+    @OptIn(ExperimentalTestApi::class)
+    @Test
     fun theButtonTakesPhotosForAsLongAsItIsDown() = Fake("--photo").use { fake ->
         val model = model()
         model.connectTo("127.0.0.1:${fake.port}")

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
@@ -14,6 +15,9 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
@@ -25,39 +29,51 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import sightline.Link
 import sightline.Model
+import sightline.SavedCamera
 import sightline.camera.Camera
 import sightline.rememberCameraLocation
 
 @Composable
-fun ConnectScreen(model: Model, link: Link) = when (link) {
-    is Link.On -> Page(link.camera.name, { About(model, link.camera, link.host) }, {
-        Wishes(model, link.camera)
-        Location()
-    })
-    is Link.Pairing -> Page("Connect", { Pairing(model, link) }, { Steps() })
-    is Link.Working -> Page("Connect", {
-        Group {
-            Line(link.what)
-            Line("Cancel", Modifier.tap { model.disconnect() }, color = Tint.record)
+fun ConnectScreen(model: Model, link: Link) {
+    var doomed by remember { mutableStateOf<SavedCamera?>(null) }
+    when (link) {
+        is Link.On -> Page(link.camera.name, { About(model, link.camera, link.host) { doomed = SavedCamera(link.host, link.camera.name) } }, {
+            Wishes(model, link.camera)
+            Location()
+        })
+        is Link.Pairing -> Page("Connect", { Pairing(model, link) }, { Steps() })
+        is Link.Working -> Page("Connect", {
+            Group {
+                Line(link.what)
+                Line("Cancel", Modifier.tap { model.disconnect() }, color = Tint.record)
+            }
+        }, { Steps() })
+        Link.Off -> Page("Connect", {
+            Find(model) { doomed = it }
+            Location()
+        }, { Steps() })
+    }
+    doomed?.let { camera ->
+        Ask("Forget ${camera.name}?", "It goes off the list. The camera still knows this phone, until you delete the profile there.", { doomed = null }) { width ->
+            Push("Forget", width, Weight.Danger) {
+                model.forget(camera)
+                doomed = null
+            }
         }
-    }, { Steps() })
-    Link.Off -> Page("Connect", {
-        Find(model)
-        Location()
-    }, { Steps() })
+    }
 }
 
 @Composable
-private fun Find(model: Model) {
+private fun Find(model: Model, onForget: (SavedCamera) -> Unit) {
     val prefs by model.prefs.collectAsState()
     val found by model.found.collectAsState()
     val searching by model.searching.collectAsState()
     val address = rememberTextFieldState()
-    val names = prefs.cameras.associate { it.host to it.name }
+    val saved = prefs.cameras.associateBy { it.host }
     val before = prefs.cameras.filter { it.host !in found }
     if (found.isNotEmpty() || before.isNotEmpty()) Group("Cameras") {
-        for (host in found) CameraLine(names[host] ?: "Camera", host, "Found") { model.connectTo(host) }
-        for (camera in before) CameraLine(camera.name, camera.host, "Used before") { model.connectTo(camera.host) }
+        for (host in found) CameraLine(saved[host] ?: SavedCamera(host, "Camera"), "Found", onForget.takeIf { host in saved }) { model.connectTo(host) }
+        for (camera in before) CameraLine(camera, "Used before", onForget) { model.connectTo(camera.host) }
     }
     Push(if (searching) "Looking for cameras" else "Find cameras", Modifier.fillMaxWidth(), Weight.Main, enabled = !searching) { model.search() }
     Group("Address") {
@@ -81,10 +97,12 @@ private fun Find(model: Model) {
 }
 
 @Composable
-private fun CameraLine(name: String, host: String, about: String, onClick: () -> Unit) = Line(name, Modifier.tap(onClick = onClick), host) {
-    Words(about, size = 15, color = if (about == "Found") Tint.good else Tint.dim)
-    Glyph(Icons.forward, null, size = 16.dp, color = Tint.thumb)
-}
+private fun CameraLine(camera: SavedCamera, about: String, onForget: ((SavedCamera) -> Unit)?, onClick: () -> Unit) =
+    Line(camera.name, Modifier.tap(onClick = onClick), camera.host) {
+        Words(about, size = 15, color = if (about == "Found") Tint.good else Tint.dim)
+        if (onForget == null) Glyph(Icons.forward, null, size = 16.dp, color = Tint.thumb)
+        else Box(Modifier.tap { onForget(camera) }.size(40.dp), Alignment.Center) { Glyph(Icons.trash, "Forget ${camera.name}", size = 19.dp, color = Tint.dim) }
+    }
 
 @Composable
 private fun Pairing(model: Model, link: Link.Pairing) {
@@ -102,7 +120,7 @@ private fun Pairing(model: Model, link: Link.Pairing) {
 }
 
 @Composable
-private fun About(model: Model, camera: Camera, host: String) {
+private fun About(model: Model, camera: Camera, host: String, onForget: () -> Unit) {
     val state by camera.state.collectAsState()
     Group {
         Line("Connected", start = { Dot(Tint.good, 10.dp) }) { Words(host, color = Tint.dim) }
@@ -110,7 +128,10 @@ private fun About(model: Model, camera: Camera, host: String) {
         state.shotsLeft?.let { Line("Shots left") { Words("$it", color = Tint.dim) } }
         Line("Firmware") { Words(camera.firmware, color = Tint.dim) }
     }
-    Group { Line("Disconnect", Modifier.tap { model.disconnect() }, color = Tint.record) }
+    Group {
+        Line("Disconnect", Modifier.tap { model.disconnect() }, color = Tint.record)
+        Line("Forget this camera", Modifier.tap(onClick = onForget), color = Tint.record)
+    }
 }
 
 @Composable
