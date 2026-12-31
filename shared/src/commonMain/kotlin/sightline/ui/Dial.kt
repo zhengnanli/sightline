@@ -2,6 +2,7 @@ package sightline.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
+import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
@@ -17,9 +18,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,27 +33,37 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
-import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
 import sightline.camera.Choice
 import sightline.camera.SettingState
 
 private val STEP = 62.dp
 
-/** An engraved dial, seen from the side: turn it, and the value under the mark counts when the hand lets go. The picture shines through. */
+/** What moves the dial. */
+private enum class Mover { Hand, Tap, Camera }
+
+/**
+ * An engraved dial, seen from the side: turn it, and the value under the mark counts when the hand lets go. The picture shines through.
+ * [onTurn] hears of each value that passes the mark under the hand.
+ */
 @Composable
-fun Dial(setting: SettingState, modifier: Modifier = Modifier, eachNotch: Boolean = false, onPick: (Choice) -> Unit) =
+fun Dial(setting: SettingState, modifier: Modifier = Modifier, font: FontFamily? = null, onTurn: (Choice) -> Unit = {}, onPick: (Choice) -> Unit) =
     key(setting.choices) {
         val now = setting.choices.indexOf(setting.current).coerceAtLeast(0)
         val current by rememberUpdatedState(now)
+        val turn by rememberUpdatedState(onTurn)
         val pick by rememberUpdatedState(onPick)
         val list = rememberLazyListState(now)
         val scope = rememberCoroutineScope()
@@ -62,23 +75,44 @@ fun Dial(setting: SettingState, modifier: Modifier = Modifier, eachNotch: Boolea
                 layout.visibleItemsInfo.minByOrNull { abs(it.offset + it.size / 2 - center) }?.index ?: now
             }
         }
+        var mover by remember { mutableStateOf(Mover.Hand) }
+        var settles by remember { mutableStateOf(false) } // the camera still takes what the hand chose
+        suspend fun goTo(index: Int, by: Mover) {
+            mover = by
+            list.animateScrollToItem(index)
+        }
+        LaunchedEffect(Unit) { list.interactionSource.interactions.collect { if (it is DragInteraction.Start) mover = Mover.Hand } }
         LaunchedEffect(Unit) { // each notch
             snapshotFlow { middle }.drop(1).collect {
                 if (!list.isScrollInProgress) return@collect
                 haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
-                if (eachNotch) pick(setting.choices[it])
+                if (mover == Mover.Hand) turn(setting.choices[it])
             }
         }
         LaunchedEffect(Unit) { // the hand lets go
-            snapshotFlow { list.isScrollInProgress }.drop(1).filter { !it }.collect {
-                if (middle != current) {
-                    pick(setting.choices[middle])
+            snapshotFlow { list.isScrollInProgress }.drop(1).collectLatest { moves ->
+                if (moves) return@collectLatest
+                val last = mover
+                mover = Mover.Hand
+                if (last == Mover.Camera) return@collectLatest
+                if (middle != current) pick(setting.choices[middle])
+                settles = true
+                try {
                     delay(1500.milliseconds)
-                    if (middle != current) list.animateScrollToItem(current) // the camera said no
+                } finally {
+                    settles = false
                 }
+                if (middle != current) scope.launch { goTo(current, Mover.Camera) } // the camera said no
             }
         }
-        LaunchedEffect(now) { if (!list.isScrollInProgress && middle != now) list.animateScrollToItem(now) }
+        LaunchedEffect(now) { if (!list.isScrollInProgress && !settles && middle != now) goTo(now, Mover.Camera) }
+
+        // The letters of an iPhone are wider than those of Android, and the user can make them larger
+        val measurer = rememberTextMeasurer()
+        val widest = remember(measurer, font) {
+            setting.choices.filter { !it.long }.maxOfOrNull { measurer.measure(it.label, wordStyle(19, FontWeight.Bold, font)).size.width } ?: 0
+        }
+        val step = with(LocalDensity.current) { maxOf(STEP, widest.toDp() + 10.dp) }
 
         BoxWithConstraints(modifier.height(62.dp).fadeEdges(90.dp).drawWithContent {
             drawContent()
@@ -86,18 +120,17 @@ fun Dial(setting: SettingState, modifier: Modifier = Modifier, eachNotch: Boolea
         }) {
             LazyRow(
                 state = list, flingBehavior = rememberSnapFlingBehavior(list),
-                contentPadding = PaddingValues(horizontal = (maxWidth - STEP) / 2),
+                contentPadding = PaddingValues(horizontal = (maxWidth - step) / 2),
             ) {
                 itemsIndexed(setting.choices) { index, choice ->
                     val here = index == middle
                     Box(
-                        Modifier.width(STEP).fillMaxHeight().clickable(null, null) { scope.launch { list.animateScrollToItem(index) } }
+                        Modifier.width(step).fillMaxHeight().clickable(null, null) { scope.launch { goTo(index, Mover.Tap) } }
                             .drawBehind { notches(here) }.padding(bottom = 8.dp),
                         Alignment.BottomCenter,
                     ) {
-                        val long = choice.label.length > 7
                         Words(
-                            choice.label, size = if (here && !long) 19 else if (long) 12 else 15, lines = if (long) 2 else 1, align = TextAlign.Center,
+                            choice.label, size = if (choice.long) 12 else if (here) 19 else 15, lines = if (choice.long) 2 else 1, align = TextAlign.Center, font = font,
                             color = if (here) Tint.accent else Tint.accent.copy(alpha = 0.65f), weight = if (here) FontWeight.Bold else FontWeight.Medium,
                         )
                     }
@@ -105,6 +138,9 @@ fun Dial(setting: SettingState, modifier: Modifier = Modifier, eachNotch: Boolea
             }
         }
     }
+
+/** Words get two lines. */
+private val Choice.long get() = label.length > 7
 
 private fun DrawScope.notches(here: Boolean) {
     for (part in 0..4) {

@@ -50,6 +50,7 @@ internal object NikonProp {
     const val ExposureMode = 0x500E
     const val MovieProhibited = 0xD0A4
     const val LiveViewProhibited = 0xD1A4
+    const val ExposurePreview = 0xD1A5
     const val VideoSelected = 0xD1A6
     const val LiveViewSize = 0xD1AC
     const val LiveViewCompression = 0xD1BC

@@ -1,7 +1,10 @@
 package sightline
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.ImageComposeScene
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.graphics.toAwtImage
@@ -19,6 +22,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.runDesktopComposeUiTest
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import io.github.vinceglb.filekit.FileKit
 import io.github.vinceglb.filekit.PlatformFile
@@ -28,6 +32,7 @@ import kotlin.io.path.createTempDirectory
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -105,7 +110,11 @@ abstract class Screens {
     /** Taps the first of these words that is on the screen, once it is there. */
     @OptIn(ExperimentalTestApi::class)
     protected fun ComposeUiTest.tap(text: String) {
-        waitFor { onAllNodes(hasText(text)).fetchSemanticsNodes().firstOrNull()?.let { it.positionInRoot.y >= 0 } == true } // a note slides in
+        var before: Offset? = null
+        waitFor { // a note slides in
+            val now = onAllNodes(hasText(text)).fetchSemanticsNodes().firstOrNull()?.positionInRoot
+            (now != null && now.y >= 0 && now == before).also { before = now }
+        }
         onAllNodes(hasText(text)).onFirst().performClick()
     }
 
@@ -222,6 +231,64 @@ class FingersTest : Screens() {
         }
         assertEquals(setOf("DSC_0421.MOV", "DSC_0420.JPG", "DSC_0419.JPG", "DSC_0417.JPG", "DSC_0414.JPG"), photos.toSet())
         assertEquals(setOf("luts", "recipes", "settings.json"), folder.list()!!.toSet(), "the copies are gone after the way to the photos")
+    }
+
+    /** The letters are 30% larger here, because those of an iPhone are wider than those of this computer. */
+    @OptIn(ExperimentalTestApi::class)
+    @Test
+    fun theLivePictureFollowsTheDial() = Fake("--photo").use { fake ->
+        val model = model()
+        model.connectTo("127.0.0.1:${fake.port}")
+        val camera = runBlocking { model.connected() }
+        val label = { setting: Setting -> camera.state.value.label(setting) }
+        fun brightness() = camera.frame.value!!.jpeg.decodeToImageBitmap().let { picture ->
+            IntArray(picture.width * picture.height).also(picture::readPixels).let { all -> all.sumOf { (it shr 8 and 0xFF).toLong() } / all.size }
+        }
+        runDesktopComposeUiTest(393, 852, testTimeout = 60.seconds) {
+            mainClock.autoAdvance = false
+            setContent { CompositionLocalProvider(LocalDensity provides Density(1f, 1.3f)) { App(model) } }
+
+            // A dial of the camera has the say: the app asks once, when the hand lets go
+            tap("1/250")
+            waitFor { onAllNodes(hasText("1/320")).fetchSemanticsNodes().isNotEmpty() }
+            val dial = { onAllNodes(hasText("1/250")).onFirst() } // it is above the box with the value
+            val notch = onAllNodes(hasText("1/320")).onFirst().fetchSemanticsNode().run { positionInRoot.x + size.width / 2f } - 196.5f
+            dial().performTouchInput { down(center); repeat(8) { moveBy(Offset(-notch / 4, 0f)) } }
+            repeat(60) { waitFor { true } }
+            assertEquals(null, model.note.value)
+            assertEquals("1/250", label(Setting.Shutter))
+            onRoot().performTouchInput { up() }
+            tap("Let the phone set it")
+            waitFor { label(Setting.Shutter) != "1/250" }
+
+            // The hand stays on the dial, and the picture gets darker
+            waitFor { camera.state.value.phoneHasDials }
+            repeat(150) { waitFor { true } }
+            val before = brightness()
+            val start = label(Setting.Shutter)!!
+            onAllNodes(hasText(start)).onFirst().performTouchInput { down(center); repeat(20) { moveBy(Offset(-notch / 5, 0f)) } }
+            waitFor { label(Setting.Shutter) !in listOf(start, "1/500") }
+            waitFor { brightness() < before / 2 }
+            shot("dial-shutter-tall")
+            val labels = onAllNodes(hasText("1/", substring = true)).fetchSemanticsNodes()
+            for (node in labels) {
+                val texts = mutableListOf<TextLayoutResult>()
+                node.config[SemanticsActions.GetTextLayoutResult].action!!(texts)
+                assertTrue(!texts.single().isLineEllipsized(0), "${texts.single().layoutInput.text} is cut off")
+            }
+            assertTrue(labels.size > 4)
+            onRoot().performTouchInput { up() }
+            repeat(200) { waitFor { true } }
+            val last = label(Setting.Shutter)!!
+            assertEquals(2, onAllNodes(hasText(last)).fetchSemanticsNodes().size, "the dial and the box agree")
+            assertEquals(null, model.note.value)
+
+            tap("f/2.8")
+            waitFor { onAllNodes(hasText("f/3.2")).fetchSemanticsNodes().isNotEmpty() }
+            shot("dial-aperture-tall")
+            tap("f/3.2")
+            waitFor { label(Setting.Aperture) == "f/3.2" }
+        }
     }
 
     @OptIn(ExperimentalTestApi::class)

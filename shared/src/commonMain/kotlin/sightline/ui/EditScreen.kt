@@ -93,10 +93,11 @@ fun EditScreen(model: Model, phone: PhoneAlbum, file: CameraFile, onClose: () ->
                 ValueBox("Turn", "${edit.turns * 90}°", false, Modifier.tap { edit = edit.copy(turns = (edit.turns + 1) % 4) })
             }
             val steps = scales.getValue(open)
+            val turn = { choice: Choice -> edit = edit.copy(steps = edit.steps + (open to choice.id as Int)) }
             Dial(
                 SettingState(steps[(edit.steps[open] ?: 0) + open.steps], steps, true),
-                Modifier.widthIn(max = 640.dp).fillMaxWidth().glass(18.dp, back = Tint.darkGlass), eachNotch = true,
-            ) { edit = edit.copy(steps = edit.steps + (open to it.id as Int)) }
+                Modifier.widthIn(max = 640.dp).fillMaxWidth().glass(18.dp, back = Tint.darkGlass), onTurn = turn, onPick = turn,
+            )
         }
         RoundButton(Icons.close, "Cancel", Modifier.align(Alignment.TopStart).padding(12.dp), onClick = close)
         Push(if (saving) "Saving" else "Save a copy", Modifier.align(Alignment.TopEnd).padding(12.dp), Weight.Main, enabled = !saving && edit != Edit()) {

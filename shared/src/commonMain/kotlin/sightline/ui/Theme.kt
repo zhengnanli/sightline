@@ -14,6 +14,8 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontSynthesis
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -23,6 +25,10 @@ import androidx.compose.ui.unit.sp
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
+import org.jetbrains.compose.resources.Font
+import sightline.camera.Setting
+import sightline.resources.Res
+import sightline.resources.lens
 
 /** The dark colors of iOS. The grays are almost neutral, so that the eye sees the colors of the picture as they are. */
 object Tint {
@@ -50,15 +56,22 @@ object Tint {
 /** The font is the one of the system, so it is San Francisco on an iPhone. With [shrink], long words get smaller letters. */
 @Composable
 fun Words(
-    text: String, modifier: Modifier = Modifier, size: Int = 16, color: Color = Tint.ink,
-    weight: FontWeight = FontWeight.Normal, lines: Int = Int.MAX_VALUE, align: TextAlign = TextAlign.Start, shrink: Boolean = false,
+    text: String, modifier: Modifier = Modifier, size: Int = 16, color: Color = Tint.ink, weight: FontWeight = FontWeight.Normal,
+    lines: Int = Int.MAX_VALUE, align: TextAlign = TextAlign.Start, shrink: Boolean = false, font: FontFamily? = null,
 ) = BasicText(
     text, modifier, maxLines = lines, overflow = TextOverflow.Ellipsis, autoSize = if (shrink) TextAutoSize.StepBased(10.sp, size.sp) else null,
-    style = TextStyle(
-        color = color, fontSize = size.sp, lineHeight = (size * 1.3f).sp, fontWeight = weight, textAlign = align,
-        fontFeatureSettings = "tnum", // digits of one width, so that the numbers do not jump
-    ),
+    style = wordStyle(size, weight, font).copy(color = color, textAlign = align),
 )
+
+fun wordStyle(size: Int, weight: FontWeight, font: FontFamily?) = TextStyle(
+    fontSize = size.sp, lineHeight = (size * 1.3f).sp, fontWeight = weight, fontFamily = font,
+    fontSynthesis = if (font == null) null else FontSynthesis.None, // the engraved digits have one weight
+    fontFeatureSettings = "tnum", // digits of one width, so that the numbers do not jump
+)
+
+/** The aperture reads as on an old lens: an italic f, and digits as an engraver cuts them. Null is the font of the system. */
+@Composable
+fun fontOf(setting: Setting?): FontFamily? = if (setting == Setting.Aperture) FontFamily(Font(Res.font.lens)) else null
 
 @Composable
 fun Glyph(icon: ImageVector, name: String?, modifier: Modifier = Modifier, size: Dp = 24.dp, color: Color = Tint.ink) =

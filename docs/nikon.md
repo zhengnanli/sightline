@@ -51,6 +51,9 @@ header and a JPEG. The numbers of the header are big-endian:
 | 828 | 1 while it records |
 | 840 | Roll in degrees, with 16 bits after the point |
 
+`0xD1A5` (1 byte) is the exposure preview in libgphoto2: with 1, the live picture of photos is as bright as the photo will be. The app turns it on
+if it is 0, and off again at the end. Not checked with a Z f yet.
+
 The header has 1024 bytes on newer cameras. With 512 bytes, the app reads only the focus boxes.
 
 *Z f*: `0xD1BD` (2 bytes) magnifies. The value is the width of the part that the camera shows, 0 for all. The list depends on the

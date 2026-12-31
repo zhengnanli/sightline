@@ -431,7 +431,7 @@ private fun Values(state: CameraState, open: Setting?, onDial: (Setting) -> Unit
         val value = state.settings[setting] ?: continue
         if (setting == Setting.Kelvin && state.label(Setting.WhiteBalance) != "Color temperature") continue
         val label = if (value.current.label == "Color temperature") "Kelvin" else value.current.label
-        ValueBox(label, names[setting] ?: setting.title, setting == open, Modifier.choose(setting, value, { onDial(setting) }) { onPick(setting, it) }, value.writable)
+        ValueBox(label, names[setting] ?: setting.title, setting == open, Modifier.choose(setting, value, { onDial(setting) }) { onPick(setting, it) }, value.writable, fontOf(setting))
     }
 }
 

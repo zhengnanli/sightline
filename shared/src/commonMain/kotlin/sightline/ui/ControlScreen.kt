@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -27,13 +28,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.channels.Channel
 import sightline.Model
 import sightline.Screen
 import sightline.camera.Camera
 import sightline.camera.CameraState
 import sightline.camera.Choice
+import sightline.camera.OnTheDial
 import sightline.camera.Setting
 import sightline.camera.SettingState
 
@@ -85,17 +90,34 @@ private fun Tile(setting: Setting, state: SettingState, open: Boolean, modifier:
     Column(Modifier.weight(1f)) {
         Words(setting.title, size = 13, color = Tint.dim, lines = 1)
         val color = if (open) Tint.accent else if (state.writable) Tint.ink else Tint.dim
-        Words(state.current.label, size = 18, weight = FontWeight.SemiBold, lines = 1, color = color, shrink = true)
+        Words(state.current.label, size = 18, weight = FontWeight.SemiBold, lines = 1, color = color, shrink = true, font = fontOf(setting))
     }
     if (state.writable) Glyph(Icons.upDown, null, size = 18.dp, color = Tint.dim)
 }
+
+/** These change the brightness, so the camera gets each value while the dial turns, and the live picture shows it. */
+private val exposure = setOf(Setting.Aperture, Setting.Shutter, Setting.Iso, Setting.Compensation)
 
 /** The dial of the setting that is open. */
 @Composable
 fun DialPanel(model: Model, camera: Camera, state: CameraState, open: Setting?, modifier: Modifier) {
     val value = state.settings[open] ?: return
-    if (open == Setting.PictureControl) Tuning(model, camera, state, value, modifier)
-    else Dial(value, modifier.glass(18.dp, back = Tint.darkGlass)) { model.act { camera.set(open!!, it) } }
+    if (open == Setting.PictureControl) return Tuning(model, camera, state, value, modifier)
+    val turning = remember(camera, open, state.phoneHasDials) { Channel<Choice>(Channel.CONFLATED) } // a slow link skips values
+    LaunchedEffect(turning) {
+        for (choice in turning) try {
+            camera.set(open!!, choice)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: OnTheDial) {
+            break // the app asks when the hand lets go
+        } catch (_: Exception) {
+            // The value counts when the hand lets go, and then a refusal gets a note
+        }
+    }
+    Dial(
+        value, modifier.glass(18.dp, back = Tint.darkGlass), fontOf(open), onTurn = { if (open in exposure) turning.trySend(it) },
+    ) { model.act { camera.set(open!!, it) } }
 }
 
 /** The Picture Control in use, its values, and the dial of one of them. */
@@ -116,10 +138,11 @@ private fun Tuning(model: Model, camera: Camera, state: CameraState, control: Se
 
 /** A value on the glass over the picture. */
 @Composable
-fun ValueBox(value: String, name: String, open: Boolean, modifier: Modifier, enabled: Boolean = true) = Column(
+fun ValueBox(value: String, name: String, open: Boolean, modifier: Modifier, enabled: Boolean = true, font: FontFamily? = null) = Column(
     modifier.glass(12.dp, if (open) Tint.accent else Tint.edge, Tint.darkGlass).height(48.dp).widthIn(min = 48.dp).padding(horizontal = 7.dp),
     Arrangement.Center, Alignment.CenterHorizontally,
 ) {
-    Words(value, size = 16, weight = FontWeight.SemiBold, lines = 1, color = if (open) Tint.accent else if (enabled) Tint.ink else Tint.dimOnGlass.copy(alpha = 0.5f))
+    val color = if (open) Tint.accent else if (enabled) Tint.ink else Tint.dimOnGlass.copy(alpha = 0.5f)
+    Words(value, size = 16, weight = FontWeight.SemiBold, lines = 1, color = color, font = font)
     Words(name, size = 10, color = Tint.dimOnGlass, lines = 1)
 }

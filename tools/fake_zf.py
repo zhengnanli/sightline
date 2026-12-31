@@ -86,6 +86,7 @@ def properties():
         0x500E: Prop(4, 1, [2, 4, 3, 1, 0x8010], dial=True),
         0xD1A6: Prop(2, 1, [0, 1]),
         0xD1A4: Prop(6, 0, writable=False),
+        0xD1A5: Prop(2, 0, [0, 1]),
         0xD0A4: Prop(6, 0, writable=False),
         0xD1F1: Prop(6, 1204, writable=False),
         0xD1AC: Prop(2, 2, [1, 2, 3]),
@@ -291,7 +292,8 @@ class Camera:
         light = np.roll(self.scene, int(14 * math.sin(now)), axis=1)
         iso, speed, stop = (self.props[c].value for c in ((0xD1AA, 0xD1A8, 0xD1A9) if video else (0xD0B4, 0xD100, 0x5007)))
         seconds = (speed >> 16) / (speed & 0xFFFF)
-        light = light * min(8, iso / 1600 * seconds * 60 * (400 / stop) ** 2 * (1 if video else 8))
+        if video or self.props[0xD1A5].value:  # else photos get a picture that is easy to see
+            light = light * min(8, iso / 1600 * seconds * 60 * (400 / stop) ** 2 * (1 if video else 8))
         tone = self.props[0x1D001].value if video and self.props[0xD0AF].value == H265_10 else 0
         pixels = np.clip((n_log(light) if tone == 1 else rec709(light)) * 255, 0, 255).astype(np.uint8)
         # A magnified picture shows a part around the focus

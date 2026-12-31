@@ -43,7 +43,7 @@ compared.
 |---|---|
 | **View** | Live picture with LUT (.cube files too), false color, zebra, peaking, waveform, RGB parade, histogram, grid, frame lines, level and sound. Tap to focus. Drag the scope and the other small windows to where you want them |
 | **Shoot** | Photo and video. In a continuous release mode, the camera takes photos for as long as the button is down |
-| **Control** | All settings that the camera offers now, for photo or video, with the shutter type. Each value on the picture opens a dial or a menu that the picture shines through |
+| **Control** | All settings that the camera offers now, for photo or video, with the shutter type. Each value on the picture opens a dial or a menu that the picture shines through. While you turn the dial for shutter, aperture, ISO or exposure compensation, the live picture shows the new exposure |
 | **Picture Controls** | Sharpening, contrast, saturation and the other values, changed on the live picture. Reset takes all changes back |
 | **Focus** | Magnifies 3, 6 and 12 times on the Z f. The focus check opens a photo at 100% with a box around the focus point |
 | **Gallery** | The cards by day. Copy a day, a selection or one file to the phone. Delete files on the camera after a question |
@@ -60,7 +60,7 @@ Sightline is young. It works with one real camera, a Z f with firmware 3.01, and
 |---|---|
 | Works with the Z f | Pairing, live view, settings, single photos and series, video, gallery, copy, delete, editor, magnifier, focus check, values of a Picture Control, simulated recipes on the live picture |
 | Tested in parts | The Z f took all 18 recipes into a slot and gave them back with the same values and curves. The way there through the screens of the app was tested only with a camera in software |
-| Tested only with a camera in software | Copying rated photos automatically, the location |
+| Tested only with a camera in software | Copying rated photos automatically, the location, the exposure on the live picture while a dial turns |
 | Not tested | The hotspot of the phone, HEIF, MP4 and N-RAW files, a shared .NP3 file on the card of a camera, other Nikon Z cameras |
 | iPhone | Tested in a simulated iPhone with the camera in software: the live picture, leaving the app and coming back, copying a photo, the gallery of the phone and the editor. Not tested with a real camera |
 | Does not work | The location with the Z f, which did not connect over Bluetooth in the nine minutes after the app let it go. Flexible Color recipes over Wi-Fi, because their form there is unknown. The camera loads them only from a card |
@@ -140,6 +140,9 @@ The code is new. The facts about the protocol come from [OpenZCine](https://gith
 [notes about the D750](https://github.com/ThomasHMD/retro-ingenierie-boitiers) for the Picture Controls, [furble](https://github.com/gkoh/furble) (MIT), the notes of
 [nsg](https://github.com/hurui200320/nsg) about the location, [libgphoto2](https://github.com/gphoto/libgphoto2) (LGPL), and Nikon's
 specification of N-Log.
+
+The font of the aperture has the *f* of [Libre Caslon Text](https://github.com/thundernixon/Libre-Caslon) and the digits of
+[Routed Gothic](https://github.com/dse/routed-gothic), with changes. It is under the [SIL Open Font License](https://openfontlicense.org), as they are.
 
 The photos in the app and on this page are from [NASA](https://images.nasa.gov) and in the public domain: wildlife and a sunset at Kennedy Space Center.
 The software camera made the screens on this page. NASA and Nikon have no part in this app. Nikon, Z f and N-Log are names of Nikon.

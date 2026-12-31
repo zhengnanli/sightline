@@ -61,6 +61,9 @@ internal class NikonCamera(private val link: PtpLink, private val device: Device
     /** The widths of the parts that a magnified live picture can show, the largest first. */
     private var zoomAreas = emptyList<Long>()
     private var burstNumber = 0L
+
+    /** Whether the app turned the exposure preview on, so that it turns it off at the end. */
+    private var previews = false
     private val sizes = mutableMapOf<Long, Long>()
 
     suspend fun begin() {
@@ -115,7 +118,12 @@ internal class NikonCamera(private val link: PtpLink, private val device: Device
         state.update { it.copy(zooms = zoomAreas.size) }
         val started = link.run(NikonOp.StartLiveView)
         liveViewRuns = (started.ok || started.code == Answer.Busy) && ready()
-        if (!liveViewRuns) delay(500.milliseconds)
+        if (liveViewRuns) previewExposure() else delay(500.milliseconds)
+    }
+
+    /** The live picture of photos gets as bright as the photo will be. That of videos is so always. */
+    private suspend fun previewExposure() {
+        if (!state.value.video && number(NikonProp.ExposurePreview) == 0L && write(NikonProp.ExposurePreview, 1, bytes = 1).ok) previews = true
     }
 
     private suspend fun nextPicture() {
@@ -161,7 +169,10 @@ internal class NikonCamera(private val link: PtpLink, private val device: Device
                 say("The camera stopped the recording")
             }
         }
-        if (NikonProp.VideoSelected in changed) return readAll()
+        if (NikonProp.VideoSelected in changed) {
+            readAll()
+            return previewExposure()
+        }
         if (NikonProp.Battery in changed || NikonProp.ShotsLeft in changed) readStatus()
         if (NikonProp.SilentMode in changed) changed += NikonProp.ShutterType
         read(Setting.entries.filter { prop(it).code(state.value.video) in changed }.toSet())
@@ -498,6 +509,7 @@ internal class NikonCamera(private val link: PtpLink, private val device: Device
     override suspend fun close() {
         scope.cancel()
         try {
+            if (previews) write(NikonProp.ExposurePreview, 0, bytes = 1)
             if (liveViewRuns) link.run(NikonOp.EndLiveView)
             if (state.value.phoneHasDials) link.run(NikonOp.ChangeCameraMode, 0)
         } catch (_: LinkLost) {
