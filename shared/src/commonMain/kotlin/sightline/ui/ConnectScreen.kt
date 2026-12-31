@@ -17,6 +17,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,6 +32,7 @@ import sightline.Link
 import sightline.Model
 import sightline.SavedCamera
 import sightline.camera.Camera
+import sightline.camera.brands
 import sightline.rememberCameraLocation
 
 @Composable
@@ -138,7 +140,7 @@ private fun About(model: Model, camera: Camera, host: String, onForget: () -> Un
 private fun Wishes(model: Model, camera: Camera) {
     val state by camera.state.collectAsState()
     val prefs by model.prefs.collectAsState()
-    Group(about = "Off: the dials of the camera decide. On: they do nothing until you turn this off.") {
+    if (state.dialsDecide || state.phoneHasDials) Group(about = "Off: the dials of the camera decide. On: they do nothing until you turn this off.") {
         SwitchLine("The phone sets the exposure", null, state.phoneHasDials, enabled = !state.recording) { model.act { camera.takeDials(it) } }
     }
     Group(about = "What you give stars on the camera comes to this phone. Live view waits meanwhile.") {
@@ -161,14 +163,10 @@ private fun Location() {
 }
 
 @Composable
-private fun Steps() = Group("The first time with a Nikon", "Later, choose the same profile on the camera, and tap the camera here.") {
-    val steps = listOf(
-        "Put the phone and the camera in one network. Outdoors, turn on the hotspot of the phone. On an iPhone, also turn on Maximize Compatibility there.",
-        "On the camera: Network menu, Connect to computer, Network settings, Create profile. Search for the Wi-Fi network and choose yours.",
-        "In the same menu, set Connection type to Camera control.",
-        "Tap Find cameras here, and choose the camera. Compare the code, and press OK on the camera.",
-    )
-    steps.forEachIndexed { index, step ->
+private fun Steps() = Group("The first time", "Later, choose the same connection on the camera, and tap the camera here.") {
+    var brand by rememberSaveable { mutableStateOf(0) }
+    Segments(brands.indices.toList(), brand, { brands[it].name }, Modifier.fillMaxWidth().padding(12.dp)) { brand = it }
+    brands[brand].firstTime.forEachIndexed { index, step ->
         Row(Modifier.fillMaxWidth().line().padding(horizontal = 16.dp, vertical = 11.dp)) {
             Words("${index + 1}", Modifier.width(26.dp), size = 15, color = Tint.accent, weight = FontWeight.SemiBold)
             Words(step, Modifier.weight(1f), size = 15)

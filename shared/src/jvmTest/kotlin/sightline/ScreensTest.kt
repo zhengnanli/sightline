@@ -169,6 +169,36 @@ class TallScreensTest : Screens() {
     fun tall() = screens(wide = false)
 }
 
+class CanonScreensTest : Screens() {
+    @OptIn(ExperimentalTestApi::class)
+    @Test
+    fun aCameraWithoutRecipes() = Fake("--dial", model = "eos").use { fake ->
+        val model = model()
+        runDesktopComposeUiTest(1080, 2400, testTimeout = 60.seconds) {
+            mainClock.autoAdvance = false
+            setContent { CompositionLocalProvider(LocalDensity provides Density(2.625f)) { App(model) } }
+            tap("Canon")
+            shot("connect-canon-tall")
+            model.connectTo("127.0.0.1:${fake.port}")
+            val camera = runBlocking { model.connected() }
+            press(livePicture)
+            waitFor { camera.state.value.zooms == 2 }
+            shot("view-canon-tall")
+            // The dial has the mode, and the app asks before it takes it
+            tap("M")
+            tap("Av")
+            tap("Let the phone set it")
+            waitFor { camera.state.value.label(Setting.Mode) == "Av" }
+            for (screen in listOf(Screen.Control, Screen.Gallery, Screen.Recipes, Screen.Connect)) {
+                model.screen.value = screen
+                if (screen == Screen.Gallery) waitFor { onAllNodes(hasText("RAW", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+                Thread.sleep(500)
+                shot("${screen.name.lowercase()}-canon-tall".replace("connect", "connected"))
+            }
+        }
+    }
+}
+
 class FingersTest : Screens() {
     @Test
     fun pairing() = runBlocking<Unit> {

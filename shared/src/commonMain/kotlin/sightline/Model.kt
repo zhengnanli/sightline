@@ -51,8 +51,8 @@ import sightline.camera.MustPair
 import sightline.camera.OnTheDial
 import sightline.camera.Recipe
 import sightline.camera.Setting
-import sightline.camera.brands
 import sightline.camera.connect
+import sightline.camera.recipeFiles
 import sightline.picture.Lut
 import sightline.picture.Scope
 import sightline.ptp.LinkLost
@@ -166,7 +166,6 @@ class Model(
     private val recipeFolder = folder / "recipes"
     private val collectionFolder = folder / "collection"
     private val sharedFolder = folder / "shared"
-    private val brand = brands.first() // the collection has recipes of one brand
     private val toSave = Channel<Unit>(Channel.CONFLATED)
 
     /** Reads what the app remembers. Call it once, before the first screen. */
@@ -235,9 +234,10 @@ class Model(
     }
 
     fun connectTo(address: String) = startLink {
-        link.value = Link.Working("Connecting")
+        val new = prefs.value.cameras.none { it.host == address }
+        link.value = Link.Working(if (new) "Connecting. Press OK on the camera if it asks" else "Connecting")
         try {
-            stay(address, open(address))
+            stay(address, open(address, asks = new))
         } catch (e: MustPair) {
             link.value = Link.Pairing(address, e)
         }
@@ -276,12 +276,12 @@ class Model(
     }
 
     /** Cameras write addresses with zeros in front, like 010.000.000.075. */
-    private suspend fun open(address: String): Camera {
+    private suspend fun open(address: String, asks: Boolean = false): Camera {
         val host = address.substringBefore(':').trim().split('.').joinToString(".") { it.trimStart('0').ifEmpty { "0" } }
         val port = address.substringAfter(':', "").toIntOrNull() ?: PtpIp.PORT
         useCameraNetwork()
         try {
-            return connect(host, port, prefs.value.identity.map { it.toByte() }.toByteArray())
+            return connect(host, port, prefs.value.identity.map { it.toByte() }.toByteArray(), asks)
         } catch (e: Exception) {
             if (e is CameraMessage || e is MustPair || e is PtpIp.NotAccepted) throw e
             if (e is CancellationException && linkJob?.isCancelled == true) throw e
@@ -431,7 +431,7 @@ class Model(
 
     /** Null for a file that is damaged, or that is of no use here. */
     private suspend fun open(read: suspend () -> ByteArray) = try {
-        brand.recipe(read())
+        recipeFiles.recipe(read())
     } catch (_: CameraMessage) {
         null
     }
@@ -463,7 +463,7 @@ class Model(
         var problem: String? = null
         for (file in files) try {
             val bytes = withContext(Dispatchers.IO) { file.readBytes() }
-            keep(camera?.recipe(bytes) ?: brand.recipe(bytes))
+            keep(camera?.recipes?.recipe(bytes) ?: recipeFiles.recipe(bytes))
         } catch (e: CameraMessage) {
             problem = if (files.size == 1) e.message else "${file.name}: ${e.message}"
         }
@@ -473,10 +473,10 @@ class Model(
     /** Hands the recipe to another app, as a file that other cameras and programs read. */
     fun share(recipe: Recipe) = act {
         val name = recipe.name.map { if (it.isLetterOrDigit() || it in "-_ ") it else '-' }.joinToString("")
-        val file = sharedFolder / "$name.${brand.recipeEnding}"
+        val file = sharedFolder / "$name.${recipeFiles.recipeEnding}"
         withContext(Dispatchers.IO) {
             sharedFolder.createDirectories()
-            file.write(brand.file(recipe))
+            file.write(recipeFiles.file(recipe))
         }
         share(file)
     }
@@ -492,17 +492,18 @@ class Model(
 
     /** Puts the recipe into a slot of the camera and uses it there, so that the live picture shows it. The phone keeps the old one. */
     fun tryOut(recipe: Recipe, slot: Int, camera: Camera) = act {
+        val slots = camera.recipes ?: return@act
         val state = camera.state.value
         val old = state.recipes[slot]
         if (old != null) keep(old)
         trial.value = Trial(recipe, slot, old, state.settings[Setting.PictureControl]?.current)
-        camera.put(slot, recipe)
-        camera.use(slot)
+        slots.put(slot, recipe)
+        slots.use(slot)
     }
 
     /** All is as it was before the trial, but a slot that was empty keeps the new recipe. */
     fun undo(trial: Trial, camera: Camera) = act {
-        trial.old?.let { camera.put(trial.slot, it) }
+        trial.old?.let { camera.recipes?.put(trial.slot, it) }
         trial.before?.let { camera.set(Setting.PictureControl, it) }
         this.trial.value = null
     }

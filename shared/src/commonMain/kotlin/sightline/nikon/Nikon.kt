@@ -7,12 +7,19 @@ import sightline.camera.Camera
 import sightline.camera.CameraMessage
 import sightline.camera.MustPair
 import sightline.camera.Recipe
+import sightline.camera.RecipeFiles
 import sightline.ptp.DeviceInfo
 import sightline.ptp.PtpLink
 import sightline.ptp.must
 
-object Nikon : Brand {
+object Nikon : Brand, RecipeFiles {
     override val name = "Nikon"
+    override val firstTime = listOf(
+        "Put the phone and the camera in one network. Outdoors, turn on the hotspot of the phone. On an iPhone, also turn on Maximize Compatibility there.",
+        "On the camera: Network menu, Connect to computer, Network settings, Create profile. Search for the Wi-Fi network and choose yours.",
+        "In the same menu, set Connection type to Camera control.",
+        "Tap Find cameras here, and choose the camera. Compare the code, and press OK on the camera.",
+    )
 
     override val recipeEnding = "NP3"
     override suspend fun recipe(file: ByteArray) = PictureControl.read(file) { PictureControl.plain(it) }

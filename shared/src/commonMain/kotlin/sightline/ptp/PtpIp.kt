@@ -10,6 +10,7 @@ import io.ktor.utils.io.ByteReadChannel
 import io.ktor.utils.io.ByteWriteChannel
 import io.ktor.utils.io.readByteArray
 import io.ktor.utils.io.writeFully
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
@@ -36,6 +37,9 @@ class PtpIp private constructor(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var transaction = 0L
     private var open = true
+
+    /** The last answer, so that the log has the same refusal only once in a row. */
+    private var refused: Pair<Int, Int>? = null
 
     init {
         // The camera waits until somebody reads its events, and closes the link if nobody answers its probes.
@@ -79,7 +83,8 @@ class PtpIp private constructor(
                     val reader = Reader(packet.payload)
                     val code = reader.u16()
                     reader.skip(4)
-                    if (code != Answer.Ok && code != Answer.Busy) println("Sightline: ${hex(op)} ${params.joinToString { hex(it.toInt()) }} was answered ${hex(code)}")
+                    if (code != Answer.Ok && code != Answer.Busy && refused != op to code) println("Sightline: ${hex(op)} ${params.joinToString { hex(it.toInt()) }} was answered ${hex(code)}")
+                    refused = op to code
                     return Reply(code, List(reader.left / 4) { reader.u32() }, join(parts))
                 }
             }
@@ -153,26 +158,29 @@ class PtpIp private constructor(
         private const val PROBE_RESPONSE = 14
         private const val MAX_PACKET = 256L shl 20
         private val ANSWER_TIME = 10.seconds
+        private val USER_TIME = 60.seconds
 
         private val selector by lazy { SelectorManager(Dispatchers.IO) }
 
-        /** [guid] and [name] tell the camera who we are. It keeps them when it pairs. */
-        suspend fun connect(host: String, port: Int, guid: ByteArray, name: String): PtpIp =
-            withContext(Dispatchers.IO) { withTimeout(ANSWER_TIME) { greet(host, port, guid, name) } }
+        /** [guid] and [name] tell the camera who we are. It keeps them when it pairs. With [asks], it may wait for the user before it answers. */
+        suspend fun connect(host: String, port: Int, guid: ByteArray, name: String, asks: Boolean = false): PtpIp =
+            withContext(Dispatchers.IO) { greet(host, port, guid, name, if (asks) USER_TIME else ANSWER_TIME) }
 
-        private suspend fun greet(host: String, port: Int, guid: ByteArray, name: String): PtpIp {
+        private suspend fun greet(host: String, port: Int, guid: ByteArray, name: String, patience: Duration): PtpIp {
             val channels = mutableListOf<Channel>()
             try {
-                val command = dial(host, port).also { channels += it }
+                val command = withTimeout(ANSWER_TIME) { dial(host, port) }.also { channels += it }
                 delay(300.milliseconds) // some Nikon cameras close a link that starts to talk at once
                 val hello = Writer().bytes(guid)
                 name.forEach { hello.u16(it.code) }
                 command.send(INIT_COMMAND, hello.u16(0).u32(0x10000).done())
-                val number = expect(command, INIT_COMMAND_ACK).u32()
-                val event = dial(host, port).also { channels += it }
-                event.send(INIT_EVENT, Writer().u32(number).done())
-                expect(event, INIT_EVENT_ACK)
-                return PtpIp(command, event)
+                val number = withTimeout(patience) { expect(command, INIT_COMMAND_ACK) }.u32()
+                return withTimeout(ANSWER_TIME) {
+                    val event = dial(host, port).also { channels += it }
+                    event.send(INIT_EVENT, Writer().u32(number).done())
+                    expect(event, INIT_EVENT_ACK)
+                    PtpIp(command, event)
+                }
             } catch (e: Throwable) {
                 channels.forEach { it.close() }
                 throw e

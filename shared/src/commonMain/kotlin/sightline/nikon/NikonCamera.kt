@@ -15,17 +15,19 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import sightline.camera.Camera
 import sightline.camera.CameraFile
 import sightline.camera.CameraMessage
 import sightline.camera.CameraState
 import sightline.camera.Choice
 import sightline.camera.Detail
+import sightline.camera.Embedded
+import sightline.camera.FileCamera
 import sightline.camera.Frame
 import sightline.camera.LiveQuality
 import sightline.camera.OnTheDial
 import sightline.camera.Preview
 import sightline.camera.Recipe
+import sightline.camera.RecipeSlots
 import sightline.camera.Setting
 import sightline.camera.SettingState
 import sightline.ptp.Answer
@@ -42,10 +44,11 @@ import sightline.ptp.Value
 import sightline.ptp.ValueType
 import sightline.ptp.must
 
-internal class NikonCamera(private val link: PtpLink, private val device: DeviceInfo) : Camera {
+internal class NikonCamera(private val link: PtpLink, private val device: DeviceInfo) : FileCamera(), RecipeSlots {
     override val name = device.model.replace('_', ' ').trim()
     override val firmware = device.firmware
-    override val state = MutableStateFlow(CameraState())
+    override val state = MutableStateFlow(CameraState(dialsDecide = true))
+    override val recipes get() = this
     override val frame = MutableStateFlow<Frame?>(null)
 
     /** One thread at a time, so that the screens and the loop do not change the same fields together. */
@@ -456,7 +459,7 @@ internal class NikonCamera(private val link: PtpLink, private val device: Device
     override suspend fun size(file: CameraFile): Long =
         sizes[file.id] ?: Reader(link.must(NikonOp.GetObjectSize, file.id).data).u64().also { sizes[file.id] = it }
 
-    private suspend fun part(file: CameraFile, at: Long, count: Int): ByteArray =
+    override suspend fun part(file: CameraFile, at: Long, count: Int): ByteArray =
         link.must(NikonOp.GetPartialObject, file.id, at and 0xFFFFFFFF, at shr 32, count.toLong(), 0).data
 
     override suspend fun preview(file: CameraFile, detail: Detail): Preview? {
@@ -469,33 +472,6 @@ internal class NikonCamera(private val link: PtpLink, private val device: Device
             Detail.Full -> previews.lastOrNull()
         } ?: return null
         return Preview(whole(file, piece.at, piece.size.toLong()), inside.turns)
-    }
-
-    private suspend fun whole(file: CameraFile, at: Long, size: Long): ByteArray {
-        val all = ByteArray(size.toInt())
-        var done = 0
-        while (done < all.size) {
-            val part = part(file, at + done, minOf(CHUNK.toInt(), all.size - done))
-            if (part.isEmpty()) throw CameraMessage("The camera did not send all of ${file.name}")
-            part.copyInto(all, done)
-            done += part.size
-        }
-        return all
-    }
-
-    override suspend fun focusOf(file: CameraFile) = if (file.video) null else Embedded { at, count -> part(file, at, count) }.focus()
-
-    override suspend fun marked(file: CameraFile) = !file.video && Embedded { at, count -> part(file, at, count) }.stars() > 0
-
-    override suspend fun read(file: CameraFile, each: suspend (part: ByteArray, done: Float) -> Unit) {
-        val size = size(file)
-        var at = 0L
-        while (at < size) {
-            val part = part(file, at, minOf(CHUNK, size - at).toInt())
-            if (part.isEmpty()) throw CameraMessage("The camera did not send all of ${file.name}")
-            at += part.size
-            each(part, at / size.toFloat())
-        }
     }
 
     override suspend fun delete(file: CameraFile) {
@@ -523,8 +499,6 @@ internal class NikonCamera(private val link: PtpLink, private val device: Device
     private fun reason(bits: Long, names: Map<Int, String>) = names.entries.find { bits shr it.key and 1 == 1L }?.value
 
     private companion object {
-        const val CHUNK = 1L shl 20
-
         /** The number of the first custom Picture Control, C-1. */
         const val FIRST_SLOT = 201L
         const val SLOTS = 9

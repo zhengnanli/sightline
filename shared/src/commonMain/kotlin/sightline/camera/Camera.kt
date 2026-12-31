@@ -54,6 +54,14 @@ interface Camera {
     /** Deletes the file from all cards that have it. */
     suspend fun delete(file: CameraFile)
 
+    /** Null for a camera that takes no recipes. */
+    val recipes: RecipeSlots? get() = null
+
+    suspend fun close()
+}
+
+/** The custom Picture Controls of a camera. [CameraState.recipes] has what is in them. */
+interface RecipeSlots {
     /** Reads a recipe from the file of another program, or from [Recipe.data]. Throws a [CameraMessage] if the camera cannot use it. */
     suspend fun recipe(file: ByteArray): Recipe
 
@@ -65,22 +73,27 @@ interface Camera {
 
     /** The camera now takes its pictures with the recipe in this slot. */
     suspend fun use(slot: Int)
-    suspend fun close()
 }
 
 interface Brand {
     val name: String
     fun makes(device: DeviceInfo): Boolean
 
-    /** Reads a recipe file of the brand without a camera. */
+    /** What to do the first time, for the user. */
+    val firstTime: List<String>
+
+    /** Starts to control the camera. Throws [MustPair] if the camera has to learn about this phone first. */
+    suspend fun start(link: PtpLink, device: DeviceInfo): Camera
+}
+
+/** The files with the recipes of a brand. */
+interface RecipeFiles {
+    /** Reads one without a camera. */
     suspend fun recipe(file: ByteArray): Recipe
 
     /** The recipe as a file that others can use, and its ending. */
     fun file(recipe: Recipe): ByteArray
     val recipeEnding: String
-
-    /** Starts to control the camera. Throws [MustPair] if the camera has to learn about this phone first. */
-    suspend fun start(link: PtpLink, device: DeviceInfo): Camera
 }
 
 /** The camera shows a code on its screen. [answer] tells it whether the user saw the same code here, and ends the link. */
@@ -106,6 +119,7 @@ enum class Setting(val title: String) {
     FrameSize("Size"),
     Tone("Tone"),
     PictureControl("Picture Control"),
+    PictureStyle("Picture Style"),
     ImageArea("Image area"),
     FocusMode("Focus mode"),
     FocusArea("AF area"),
@@ -130,6 +144,10 @@ data class CameraState(
     val battery: Int? = null,
     val shotsLeft: Int? = null,
     val phoneHasDials: Boolean = false,
+
+    /** Whether the dials of the camera keep the exposure to themselves until the phone takes them. */
+    val dialsDecide: Boolean = false,
+
     /** How many steps of magnification the live picture has, and the step now. */
     val zooms: Int = 0,
     val zoom: Int = 0,
@@ -207,6 +225,9 @@ data class CameraFile(
     /** A RAW and a JPEG of one photo share it. */
     val shot get() = "$day ${name.substringBeforeLast('.')}"
     val extension get() = name.substringAfterLast('.').uppercase()
-    val video get() = extension in setOf("MOV", "MP4", "NEV", "R3D")
+    val video get() = extension in setOf("MOV", "MP4", "NEV", "R3D", "CRM")
     val jpeg get() = extension == "JPG"
+
+    /** The kind in the words for the user. */
+    val kind get() = if (jpeg) "JPEG" else if (extension == "HIF") "HEIF" else if (video) extension else "RAW"
 }

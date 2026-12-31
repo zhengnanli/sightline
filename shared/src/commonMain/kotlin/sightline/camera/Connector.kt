@@ -1,5 +1,6 @@
 package sightline.camera
 
+import sightline.canon.Canon
 import sightline.nikon.Nikon
 import sightline.ptp.Answer
 import sightline.ptp.DeviceInfo
@@ -8,11 +9,14 @@ import sightline.ptp.PtpIp
 import sightline.ptp.Refused
 import sightline.ptp.must
 
-val brands: List<Brand> = listOf(Nikon)
+val brands: List<Brand> = listOf(Nikon, Canon)
 
-/** Opens the link, asks the camera who made it, and hands it to the driver of the brand. */
-suspend fun connect(host: String, port: Int, guid: ByteArray): Camera {
-    val link = PtpIp.connect(host, port, guid, "Sightline")
+/** The collection of the app has recipes of this kind. */
+val recipeFiles: RecipeFiles = Nikon
+
+/** Opens the link, asks the camera who made it, and hands it to the driver of the brand. With [asks], the user may have to press OK on the camera first. */
+suspend fun connect(host: String, port: Int, guid: ByteArray, asks: Boolean = false): Camera {
+    val link = PtpIp.connect(host, port, guid, "Sightline", asks)
     try {
         val opened = link.run(Op.OpenSession, 1)
         if (!opened.ok && opened.code != Answer.SessionAlreadyOpen) throw Refused(Op.OpenSession, opened.code)

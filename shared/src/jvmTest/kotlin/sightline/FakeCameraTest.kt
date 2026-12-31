@@ -50,16 +50,16 @@ class FakeCameraTest {
         assertTrue("Velvet" in camera.state.value.settings.getValue(Setting.PictureControl).choices.map { it.label })
 
         // An empty slot, one in use, and back
-        camera.put(4, before[0]!!)
+        camera.recipes!!.put(4, before[0]!!)
         assertEquals(before[0], camera.state.value.recipes[4])
-        camera.use(4)
+        camera.recipes!!.use(4)
         assertEquals(4, camera.state.value.recipeInUse)
         assertEquals("Velvet", camera.state.value.label(Setting.PictureControl))
-        camera.put(0, before[1]!!)
+        camera.recipes!!.put(0, before[1]!!)
         assertEquals("Soft Portrait", camera.state.value.recipes[0]?.name)
-        camera.put(0, before[0]!!)
+        camera.recipes!!.put(0, before[0]!!)
         assertEquals(before.take(4), camera.state.value.recipes.take(4))
-        assertFailsWith<CameraMessage> { camera.use(5) } // it is empty
+        assertFailsWith<CameraMessage> { camera.recipes!!.use(5) } // it is empty
     }
 
     @Test
@@ -89,19 +89,19 @@ class FakeCameraTest {
     fun quickSettingsOfAPictureControl() = runBlocking<Unit> {
         val camera = open(fake("--photo"))
         val now = { camera.state.value.tuning.mapValues { it.value.current.label } }
-        suspend fun tune(name: String, label: String) = camera.tune(name, camera.state.value.tuning.getValue(name).choices.first { it.label == label })
+        suspend fun tune(name: String, label: String) = camera.recipes!!.tune(name, camera.state.value.tuning.getValue(name).choices.first { it.label == label })
         val standard = mapOf("Sharpening" to "+3", "Mid-range" to "+2", "Clarity" to "+1", "Contrast" to "0", "Brightness" to "0", "Saturation" to "0", "Hue" to "0")
         assertEquals(standard, now())
         tune("Saturation", "+1.5")
         tune("Contrast", "Auto")
         assertEquals(standard + mapOf("Saturation" to "+1.5", "Contrast" to "Auto"), now())
         assertTrue(camera.state.value.tuned)
-        camera.tune("", null)
+        camera.recipes!!.tune("", null)
         assertEquals(standard, now())
         assertTrue(!camera.state.value.tuned)
 
         // A tone curve has the say over contrast, and black and white has filters
-        camera.use(2)
+        camera.recipes!!.use(2)
         assertEquals(setOf("Sharpening", "Mid-range", "Clarity", "Filter", "Toning"), now().keys)
         tune("Filter", "Red")
         assertEquals("Red", now()["Filter"])

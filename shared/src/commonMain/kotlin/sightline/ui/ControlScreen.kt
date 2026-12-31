@@ -66,7 +66,8 @@ fun ControlScreen(model: Model, camera: Camera) {
                     Column(Modifier.weight(1f)) {
                         Title("Control")
                         Words(
-                            (if (state.video) "Video" else "Photo") + "  ·  " + if (state.phoneHasDials) "The phone sets the exposure" else "The dials set the exposure",
+                            (if (state.video) "Video" else "Photo") +
+                                if (state.phoneHasDials) "  ·  The phone sets the exposure" else if (state.dialsDecide) "  ·  The dials set the exposure" else "",
                             size = 14, color = Tint.dim,
                         )
                     }
@@ -125,13 +126,13 @@ fun DialPanel(model: Model, camera: Camera, state: CameraState, open: Setting?, 
 private fun Tuning(model: Model, camera: Camera, state: CameraState, control: SettingState, modifier: Modifier) = Column(modifier, Arrangement.spacedBy(6.dp)) {
     var open by remember { mutableStateOf<String?>(null) }
     state.tuning[open]?.let { value ->
-        key(open) { Dial(value, Modifier.fillMaxWidth().glass(18.dp, back = Tint.darkGlass)) { model.act { camera.tune(open!!, it) } } }
+        key(open) { Dial(value, Modifier.fillMaxWidth().glass(18.dp, back = Tint.darkGlass)) { model.act { camera.recipes?.tune(open!!, it) } } }
     }
     Row(Modifier.fillMaxWidth().fadeEdges(10.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp), Arrangement.spacedBy(6.dp)) {
         ValueBox(control.current.label, "Choose", false, Modifier.menu(control.writable) {
             control.choices.map { MenuItem(it.label, it == control.current) { model.act { camera.set(Setting.PictureControl, it) } } }
         })
-        if (state.tuned) ValueBox("Reset", "All", false, Modifier.tap { model.act { camera.tune("", null) } })
+        if (state.tuned) ValueBox("Reset", "All", false, Modifier.tap { model.act { camera.recipes?.tune("", null) } })
         for ((name, value) in state.tuning) ValueBox(value.current.label, name, name == open, Modifier.tap { open = if (open == name) null else name })
     }
 }

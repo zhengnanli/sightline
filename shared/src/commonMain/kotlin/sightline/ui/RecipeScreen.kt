@@ -125,7 +125,7 @@ fun RecipeScreen(model: Model, camera: Camera?, wide: Boolean) {
     }
     val shelves = @Composable { modifier: Modifier ->
         Column(modifier) {
-            Segments(if (camera == null) Shelf.entries - Shelf.Slots else Shelf.entries, shelf, { it.title }, Modifier.fillMaxWidth().padding(vertical = 8.dp)) { shelf = it }
+            Segments(if (camera?.recipes == null) Shelf.entries - Shelf.Slots else Shelf.entries, shelf, { it.title }, Modifier.fillMaxWidth().padding(vertical = 8.dp)) { shelf = it }
             Cards(model, camera, shelf, subject, chosen?.recipe, { chosen = it }) {
                 Photos(stock, seen, if (onLive) null else picked ?: 0, camera != null) { new ->
                     if (new == null && !usable) model.note.value = Note("The live picture shows N-Log, HLG or black and white now, so it cannot show other colors")
@@ -168,7 +168,7 @@ private fun ColumnScope.Stage(
         }
         Facts(chosen.recipe.name, chosen.words, chosen.recipe.about)
         Buttons {
-            if (camera != null) {
+            if (camera?.recipes != null) {
                 val state by camera.state.collectAsState()
                 TryIt(state) { slot -> model.tryOut(chosen.recipe, slot, camera) }
             }
@@ -191,7 +191,7 @@ private fun ColumnScope.Stage(
         } else {
             val used = state.recipeInUse?.let { state.recipes.getOrNull(it) }
             val own by model.recipes.collectAsState()
-            Facts(state.label(Setting.PictureControl) ?: "", "In use on the camera", used?.about)
+            Facts(state.label(Setting.PictureControl) ?: state.label(Setting.PictureStyle) ?: "", "In use on the camera", used?.about)
             if (used != null) Buttons {
                 if (used !in own) Push("Copy to my recipes") { model.act { model.keep(used) } }
                 RoundButton(Icons.share, "Share") { model.share(used) }
@@ -328,7 +328,7 @@ private fun Cards(model: Model, camera: Camera?, shelf: Shelf, subject: Subject?
                     else Card(recipe, subject, slot == slots.recipeInUse, "${slotName(slot)}  ${recipe.name}") {
                         onChoose(null)
                         model.trial.value = null
-                        model.act { camera.use(slot) }
+                        model.act { camera.recipes?.use(slot) }
                     }
                 }
             }

@@ -100,7 +100,7 @@ internal class Live(val picture: ImageBitmap, val frame: Frame, val scope: Image
 /** The values that stand under the picture. */
 private val shown = listOf(
     Setting.Mode, Setting.Shutter, Setting.Aperture, Setting.Iso, Setting.Compensation, Setting.WhiteBalance, Setting.Kelvin,
-    Setting.PictureControl, Setting.FocusMode, Setting.FocusArea, Setting.Release, Setting.ShutterType, Setting.Metering, Setting.Stabilizer,
+    Setting.PictureControl, Setting.PictureStyle, Setting.FocusMode, Setting.FocusArea, Setting.Release, Setting.ShutterType, Setting.Metering, Setting.Stabilizer,
 )
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -438,7 +438,7 @@ private fun Values(state: CameraState, open: Setting?, onDial: (Setting) -> Unit
 /** Shorter names, because all values share one line. */
 private val names = mapOf(
     Setting.Compensation to "EV", Setting.WhiteBalance to "WB", Setting.Kelvin to "Temp.",
-    Setting.PictureControl to "Picture", Setting.FocusMode to "Focus", Setting.Release to "Release", Setting.Stabilizer to "VR",
+    Setting.PictureControl to "Picture", Setting.PictureStyle to "Picture", Setting.FocusMode to "Focus", Setting.Release to "Release", Setting.Stabilizer to "VR",
 )
 
 @Composable

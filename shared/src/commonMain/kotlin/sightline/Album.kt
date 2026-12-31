@@ -11,8 +11,8 @@ import org.jetbrains.compose.resources.decodeToImageBitmap
 import sightline.camera.Camera
 import sightline.camera.CameraFile
 import sightline.camera.Detail
+import sightline.camera.Embedded
 import sightline.camera.FocusBox
-import sightline.nikon.Embedded
 
 /** Where the gallery finds files: on the cards of the camera, or among the photos of the phone. */
 interface Album {

@@ -13,7 +13,7 @@ kotlin {
         minSdk = 33 // RuntimeShader
         androidResources { enable = true } // the collection of recipes
     }
-    jvm() // Linux, macOS and Windows: for development, and for the tests against tools/fake_zf.py
+    jvm() // Linux, macOS and Windows: for development, and for the tests against the software cameras in tools
     listOf(iosArm64(), iosSimulatorArm64()).forEach {
         it.binaries.framework {
             baseName = "Shared"

@@ -212,7 +212,7 @@ private fun AskToDelete(model: Model, album: Album, files: List<CameraFile>, all
         onClose,
     ) { wide ->
         Push("Delete", wide, Weight.Danger) { delete(files) }
-        if (twins.isNotEmpty()) Push("Delete with " + twins.map { it.extension.replace("NEF", "RAW").replace("JPG", "JPEG") }.distinct().joinToString(" and "), wide, Weight.Danger) { delete(files + twins) }
+        if (twins.isNotEmpty()) Push("Delete with " + twins.map { it.kind }.distinct().joinToString(" and "), wide, Weight.Danger) { delete(files + twins) }
     }
 }
 
@@ -233,7 +233,7 @@ private fun Thumb(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (file.video) Glyph(Icons.play, null, size = 13.dp)
-            Words(if (file.video) file.extension else "RAW", size = 11, weight = FontWeight.SemiBold)
+            Words(file.kind, size = 11, weight = FontWeight.SemiBold)
         }
         if (saved) Dot(Tint.good, 18.dp, Modifier.align(Alignment.TopEnd).padding(1.dp)) { Glyph(Icons.check, "On the phone", size = 12.dp, color = Color.Black) }
         else if (waiting) Dot(Tint.accent, 12.dp, Modifier.align(Alignment.TopEnd).padding(2.dp))
