@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A dial from the side, with its mark -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M46,31 L62,31 L54,43 Z" android:fillColor="#FFA14A" />
+    <path android:pathData="M54,50 V77" android:strokeColor="#EDEBE6" android:strokeWidth="4" android:strokeLineCap="round" />
+    <path android:pathData="M43,53 V70 M65,53 V70" android:strokeColor="#EDEBE6" android:strokeWidth="3" android:strokeLineCap="round" />
+    <path android:pathData="M34,56 V67 M74,56 V67" android:strokeColor="#96979D" android:strokeWidth="2.4" android:strokeLineCap="round" />
+</vector>

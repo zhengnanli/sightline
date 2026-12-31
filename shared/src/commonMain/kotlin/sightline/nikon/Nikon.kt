@@ -1,0 +1,61 @@
+package sightline.nikon
+
+import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.delay
+import sightline.camera.Brand
+import sightline.camera.Camera
+import sightline.camera.CameraMessage
+import sightline.camera.MustPair
+import sightline.camera.Recipe
+import sightline.ptp.DeviceInfo
+import sightline.ptp.PtpLink
+import sightline.ptp.must
+
+object Nikon : Brand {
+    override val name = "Nikon"
+
+    override val recipeEnding = "NP3"
+    override suspend fun recipe(file: ByteArray) = PictureControl.read(file) { PictureControl.plain(it) }
+    override fun file(recipe: Recipe) = PictureControl.toFile(recipe.data)
+
+    override fun makes(device: DeviceInfo) = device.maker.contains("nikon", ignoreCase = true)
+
+    /**
+     * A camera that waits on its pairing screen offers the pairing and no live view. A camera with a profile for
+     * another phone or computer refuses the application mode.
+     */
+    override suspend fun start(link: PtpLink, device: DeviceInfo): Camera {
+        val pairs = NikonOp.GetPairingInfo in device.operations
+        if (pairs && NikonOp.StartLiveView !in device.operations) pair(link)
+        if (!link.run(NikonOp.ChangeApplicationMode, 1).ok) {
+            if (pairs) pair(link)
+            throw CameraMessage("The camera does not let the phone control it. Make a new profile on the camera")
+        }
+        return NikonCamera(link, device).also { it.begin() }
+    }
+
+    private suspend fun pair(link: PtpLink): Nothing {
+        repeat(20) {
+            val info = link.run(NikonOp.GetPairingInfo)
+            if (info.ok && info.data.isNotEmpty()) {
+                throw MustPair(pairingCode(info.data)) { same ->
+                    try {
+                        if (same) link.must(NikonOp.ConfirmPairing, 0x2001)
+                    } finally {
+                        link.close()
+                    }
+                }
+            }
+            delay(250.milliseconds)
+        }
+        throw CameraMessage("The camera did not show a code. Make a new profile on the camera")
+    }
+
+    /** Four digits. The cameras are said to send them in several ways, and no document tells which. */
+    internal fun pairingCode(data: ByteArray): String? {
+        val text = data.filter { it.toInt() != 0 }.map { it.toInt().toChar() }.toCharArray().concatToString()
+        Regex("(?<!\\d)\\d{4}(?!\\d)").find(text)?.let { return it.value }
+        val last = data.takeLast(4)
+        return last.joinToString("").takeIf { last.size == 4 && last.all { digit -> digit in 0..9 } && last.any { digit -> digit > 0 } }
+    }
+}

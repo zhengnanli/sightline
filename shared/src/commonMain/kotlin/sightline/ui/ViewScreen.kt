@@ -1,0 +1,524 @@
+package sightline.ui
+
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.ShaderBrush
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.round
+import androidx.compose.ui.unit.toOffset
+import kotlin.math.abs
+import kotlin.math.roundToInt
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeSource
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.decodeToImageBitmap
+import sightline.Model
+import sightline.Place
+import sightline.Prefs
+import sightline.Tool
+import sightline.camera.Camera
+import sightline.camera.CameraState
+import sightline.camera.Choice
+import sightline.camera.Curve
+import sightline.camera.Frame
+import sightline.camera.Setting
+import sightline.picture.Look
+import sightline.picture.Monitor
+import sightline.picture.Scope
+import sightline.picture.Scopes
+import sightline.picture.bitmapOf
+import sightline.picture.falseColorKey
+
+/** A live picture that is ready for the screen. */
+internal class Live(val picture: ImageBitmap, val frame: Frame, val scope: ImageBitmap?, val rate: Int)
+
+/** The values that stand under the picture. */
+private val shown = listOf(
+    Setting.Mode, Setting.Shutter, Setting.Aperture, Setting.Iso, Setting.Compensation, Setting.WhiteBalance, Setting.Kelvin,
+    Setting.PictureControl, Setting.FocusMode, Setting.FocusArea, Setting.Release, Setting.ShutterType, Setting.Metering, Setting.Stabilizer,
+)
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun ViewScreen(model: Model, camera: Camera, wide: Boolean) {
+    val state by camera.state.collectAsState()
+    val prefs by model.prefs.collectAsState()
+    val live = rememberLive(camera, prefs.scope.takeIf { Tool.Scope in prefs.tools })
+    val lut = rememberLut(model, prefs, state.curve)
+    var open by remember { mutableStateOf<Setting?>(null) }
+    var clean by remember { mutableStateOf(false) }
+
+    val set: (Setting, Choice) -> Unit = { setting, choice -> model.act { camera.set(setting, choice) } }
+    val onDial = { setting: Setting -> open = if (open == setting) null else setting }
+    val dial = @Composable { DialPanel(model, camera, state, open, Modifier.fillMaxWidth()) }
+
+    var pictureHeight by remember { mutableStateOf(0) }
+    val windows = @Composable {
+        val form = if (wide) "wide" else "tall"
+        Floating(model, "status $form", { if (wide) IntOffset.Zero else IntOffset(0, pictureHeight - 40.dp.roundToPx()) }) { StatusLine(state, live, Tool.Info in prefs.tools) }
+        if (Tool.Scope in prefs.tools) Floating(model, "scope $form", { IntOffset(it.width - (if (wide) 32 else 40).dp.roundToPx(), it.height) }) {
+            ScopeView(live, if (wide) Modifier.size(208.dp, 104.dp) else Modifier.size(300.dp, 110.dp))
+        }
+        if (state.video && Tool.Sound in prefs.tools) Floating(model, "sound $form", { IntOffset(it.width, it.height) }) {
+            Sound(live, Modifier.size(24.dp, if (wide) 104.dp else 110.dp))
+        }
+        if (Tool.FalseColor in prefs.tools) Floating(model, "key $form", { if (wide) IntOffset(it.width, it.height - 112.dp.roundToPx()) else IntOffset.Zero }) { FalseColorKey() }
+    }
+
+    if (wide) Row(Modifier.fillMaxSize()) {
+        Box(Modifier.weight(1f).fillMaxHeight()) {
+            Picture(model, camera, live, prefs, lut, state, Modifier.align(Alignment.Center))
+            if (!clean) Column(Modifier.padding(8.dp), Arrangement.spacedBy(8.dp)) {
+                Tools(model, prefs, Tool.entries.size)
+                Box(Modifier.weight(1f).fillMaxWidth()) { windows() }
+                dial()
+                Row(
+                    Modifier.fillMaxWidth().fadeEdges(10.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp), Arrangement.spacedBy(6.dp),
+                ) { Values(state, open, onDial, set) }
+            }
+        }
+        Column(Modifier.width(92.dp).fillMaxHeight().padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.weight(1f), Arrangement.spacedBy(5.dp), Alignment.CenterHorizontally) { CameraFacts(model, camera, state, live) }
+            Release(model, camera, state)
+            Column(Modifier.weight(1f), Arrangement.SpaceBetween, Alignment.CenterHorizontally) {
+                Shots(state, Modifier.padding(top = 10.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Magnifier(model, camera, state, live)
+                    RoundButton(if (clean) Icons.eyeOff else Icons.eye, if (clean) "Show the overlays" else "Hide the overlays") { clean = !clean }
+                }
+            }
+        }
+    } else Column(Modifier.fillMaxSize()) {
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            Picture(model, camera, live, prefs, lut, state, Modifier.align(Alignment.TopCenter).onSizeChanged { pictureHeight = it.height })
+            Box(Modifier.fillMaxSize().padding(horizontal = 8.dp)) { windows() }
+        }
+        Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp), Arrangement.spacedBy(8.dp)) {
+            Tools(model, prefs, 5)
+            dial()
+            FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), Arrangement.spacedBy(6.dp)) { Values(state, open, onDial, set) }
+        }
+        Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), Arrangement.spacedBy(3.dp), Alignment.CenterHorizontally) { CameraFacts(model, camera, state, live) }
+            Release(model, camera, state)
+            Column(Modifier.weight(1f), Arrangement.spacedBy(6.dp), Alignment.CenterHorizontally) {
+                Shots(state, Modifier)
+                Magnifier(model, camera, state, live)
+            }
+        }
+    }
+}
+
+/** A small window. A finger moves it, and a double tap puts it back to its [home], which gets the free room around the window. */
+@Composable
+private fun Floating(model: Model, name: String, home: Density.(IntSize) -> IntOffset, content: @Composable () -> Unit) {
+    val prefs by model.prefs.collectAsState()
+    val saved = prefs.places[name]
+    var moved by remember { mutableStateOf<IntOffset?>(null) }
+    var free by remember { mutableStateOf(IntSize.Zero) }
+    var at by remember { mutableStateOf(IntOffset.Zero) }
+    LaunchedEffect(saved) { moved = null } // from now on the saved place counts
+    val inside = { place: IntOffset, room: IntSize -> IntOffset(place.x.coerceIn(0, room.width), place.y.coerceIn(0, room.height)) }
+    Box(
+        Modifier.layout { measurable, limits ->
+            val window = measurable.measure(limits.copy(minWidth = 0, minHeight = 0))
+            val room = IntSize((limits.maxWidth - window.width).coerceAtLeast(0), (limits.maxHeight - window.height).coerceAtLeast(0))
+            val place = inside(moved ?: saved?.let { IntOffset((it.x * room.width).roundToInt(), (it.y * room.height).roundToInt()) } ?: home(room), room)
+            layout(limits.maxWidth, limits.maxHeight) {
+                free = room
+                at = place
+                window.place(place)
+            }
+        }.pointerInput(name) {
+            detectTapGestures(onDoubleTap = {
+                moved = null
+                model.change { it.copy(places = it.places - name) }
+            })
+        }.pointerInput(name) {
+            var exact = Offset.Zero
+            val save = {
+                val last = moved ?: at
+                val place = Place(last.x / free.width.coerceAtLeast(1).toFloat(), last.y / free.height.coerceAtLeast(1).toFloat())
+                model.change { it.copy(places = it.places + (name to place)) }
+            }
+            detectDragGestures(onDragStart = { exact = at.toOffset() }, onDragEnd = save, onDragCancel = save) { change, by ->
+                change.consume()
+                exact += by
+                moved = inside(exact.round(), free)
+            }
+        },
+    ) { content() }
+}
+
+/** Decodes the live pictures beside the screen, and skips those that come too fast. */
+@Composable
+internal fun rememberLive(camera: Camera, scope: Scope?): State<Live?> = produceState<Live?>(null, camera, scope) {
+    val scopes = Scopes()
+    var count = 0
+    var rate = 0
+    var since = TimeSource.Monotonic.markNow()
+    camera.frame.collect { frame ->
+        if (frame == null) return@collect
+        value = withContext(Dispatchers.Default) {
+            val picture = runCatching { frame.jpeg.decodeToImageBitmap() }.getOrNull() ?: return@withContext value // a torn JPEG
+            count++
+            if (since.elapsedNow() > 1.seconds) {
+                rate = count
+                count = 0
+                since = TimeSource.Monotonic.markNow()
+            }
+            Live(picture, frame, scope?.let { scopes.draw(picture, it) }, rate)
+        }
+    }
+}
+
+/** The LUT of the app is for N-Log. One that the user chose applies always. */
+@Composable
+private fun rememberLut(model: Model, prefs: Prefs, curve: Curve): ImageBitmap? {
+    val name = prefs.lut
+    val on = Tool.Lut in prefs.tools && (name != null || curve == Curve.NLog)
+    val table by produceState<ImageBitmap?>(null, name) {
+        value = model.lut(name).let { bitmapOf(it.strip(), it.size * it.size, it.size) }
+    }
+    return table.takeIf { on }
+}
+
+@Composable
+internal fun Picture(
+    model: Model, camera: Camera, live: State<Live?>, prefs: Prefs, lut: ImageBitmap?, state: CameraState, modifier: Modifier,
+) {
+    val monitor = remember { Monitor() }
+    val now = live.value
+    val resting by model.resting.collectAsState()
+    if (now == null || resting) return Column(modifier.aspectRatio(16 / 9f), Arrangement.spacedBy(4.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
+        Words(if (resting) "The live picture rests" else "Waiting for the live picture", weight = FontWeight.SemiBold)
+        if (resting) Words("The camera saves its battery. Tap to go on", size = 14, color = Tint.dim)
+    }
+    val picture = now.picture
+    val look = Look(
+        lut, state.curve, Tool.FalseColor in prefs.tools,
+        prefs.zebra.takeIf { Tool.Zebra in prefs.tools }, prefs.peaking.takeIf { Tool.Peaking in prefs.tools },
+    )
+    Canvas(
+        modifier.aspectRatio(picture.width * prefs.squeeze / picture.height)
+            .then(if (state.recording) Modifier.border(2.dp, Tint.record) else Modifier)
+            .semantics { contentDescription = "Live picture. Tap to focus" }
+            .pointerInput(camera) {
+                detectTapGestures { model.act { camera.focusAt(it.x / size.width, it.y / size.height) } }
+            },
+    ) {
+        scale(size.width / picture.width, size.height / picture.height, Offset.Zero) {
+            drawRect(ShaderBrush(monitor.shader(picture, look)), size = Size(picture.width.toFloat(), picture.height.toFloat()))
+        }
+        if (Tool.FrameLines in prefs.tools) frameLines(prefs.frameLines)
+        if (Tool.Grid in prefs.tools) grid()
+        if (Tool.Level in prefs.tools) now.frame.roll?.let { level(it) }
+        for (box in now.frame.boxes) drawRect(
+            if (now.frame.inFocus) Tint.good else Tint.ink,
+            Offset((box.x - box.width / 2) * size.width, (box.y - box.height / 2) * size.height),
+            Size(box.width * size.width, box.height * size.height), style = Stroke(1.6.dp.toPx()),
+        )
+    }
+}
+
+private fun DrawScope.frameLines(ratio: Float) {
+    val wider = ratio > size.width / size.height
+    val inner = if (wider) Size(size.width, size.width / ratio) else Size(size.height * ratio, size.height)
+    val corner = Offset((size.width - inner.width) / 2, (size.height - inner.height) / 2)
+    val mask = Color.Black.copy(alpha = 0.55f)
+    val bar = if (wider) Size(size.width, corner.y) else Size(corner.x, size.height)
+    drawRect(mask, size = bar)
+    drawRect(mask, if (wider) Offset(0f, corner.y + inner.height) else Offset(corner.x + inner.width, 0f), bar)
+    drawRect(Tint.ink.copy(alpha = 0.8f), corner, inner, style = Stroke(1.dp.toPx()))
+}
+
+private fun DrawScope.grid() {
+    val color = Color.White.copy(alpha = 0.35f)
+    for (part in 1..2) {
+        drawLine(color, Offset(size.width * part / 3, 0f), Offset(size.width * part / 3, size.height), 1.dp.toPx())
+        drawLine(color, Offset(0f, size.height * part / 3), Offset(size.width, size.height * part / 3), 1.dp.toPx())
+    }
+}
+
+/** The line stays with the horizon. The short marks are the camera. */
+private fun DrawScope.level(roll: Float) {
+    val color = if (abs(roll) < 0.5f) Tint.good else Tint.accent
+    val inside = 46.dp.toPx()
+    val outside = 110.dp.toPx()
+    val mark = { ink: Color, from: Offset, to: Offset -> // with an edge, for bright pictures
+        drawLine(Color.Black.copy(alpha = 0.5f), from, to, 4.dp.toPx())
+        drawLine(ink, from, to, 2.dp.toPx())
+    }
+    for (side in listOf(-1, 1)) {
+        mark(Tint.ink, center + Offset(side * (outside + 4.dp.toPx()), 0f), center + Offset(side * (outside + 16.dp.toPx()), 0f))
+        rotate(-roll) { mark(color, center + Offset(side * inside, 0f), center + Offset(side * outside, 0f)) }
+    }
+}
+
+/** Each tool with what it does now. Yellow is on. */
+@Composable
+private fun Tools(model: Model, prefs: Prefs, inOneRow: Int) = Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    for (row in Tool.entries.chunked(inOneRow)) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        for (tool in row) {
+            val on = tool in prefs.tools
+            Column(
+                Modifier.weight(1f).tap(role = Role.Checkbox) { model.change { it.copy(tools = if (on) it.tools - tool else it.tools + tool) } }
+                    .semantics { selected = on }.glass(12.dp, if (on) Tint.accent else Tint.edge).height(44.dp).padding(horizontal = 3.dp),
+                Arrangement.Center, Alignment.CenterHorizontally,
+            ) {
+                Words(tool.title, size = 12, weight = FontWeight.SemiBold, color = if (on) Tint.accent else Tint.ink, lines = 1, shrink = true)
+                Words(if (on) prefs.about(tool) else "Off", size = 10, color = Tint.dimOnGlass, lines = 1)
+            }
+        }
+        repeat(inOneRow - row.size) { Box(Modifier.weight(1f)) }
+    }
+}
+
+private fun Prefs.about(tool: Tool) = when (tool) {
+    Tool.Lut -> lut?.substringBeforeLast('.') ?: "N-Log"
+    Tool.Zebra -> "$zebra%"
+    Tool.Peaking -> peakingNames[peaking - 1]
+    Tool.Scope -> scope.title
+    Tool.FrameLines -> frameRatios.nameOf(frameLines)
+    Tool.FalseColor, Tool.Grid, Tool.Level, Tool.Sound, Tool.Info -> "On"
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun StatusLine(state: CameraState, live: State<Live?>, info: Boolean) = FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    if (state.recording) RecordTime(live.value?.frame?.recordLeft)
+    if (info) Row(Modifier.glass(12.dp).padding(horizontal = 10.dp, vertical = 4.dp), Arrangement.spacedBy(9.dp)) {
+        for (setting in listOf(Setting.FrameSize, Setting.FileType, Setting.Tone, Setting.ImageArea)) state.label(setting)?.let {
+            val tone = setting == Setting.Tone && state.curve != Curve.Rec709
+            Words(it, Modifier.alignByBaseline(), size = 12, lines = 1, weight = FontWeight.Medium, color = if (tone) Tint.accent else Tint.ink)
+        }
+    }
+}
+
+@Composable
+private fun RecordTime(left: Int?) {
+    val start = remember { TimeSource.Monotonic.markNow() }
+    val seconds by produceState(0) {
+        while (true) {
+            value = start.elapsedNow().inWholeSeconds.toInt()
+            delay(0.2.seconds)
+        }
+    }
+    Row(
+        Modifier.clip(CircleShape).background(Tint.record).padding(horizontal = 10.dp, vertical = 4.dp),
+        Arrangement.spacedBy(7.dp), Alignment.CenterVertically,
+    ) {
+        Dot(Color.White)
+        Words(clock(seconds), size = 13, color = Color.White, weight = FontWeight.SemiBold)
+        if (left != null) Words("${clock(left)} left", size = 12, color = Color.White)
+    }
+}
+
+private fun clock(seconds: Int): String {
+    fun two(number: Int) = number.toString().padStart(2, '0')
+    return (if (seconds >= 3600) "${seconds / 3600}:" else "") + "${two(seconds / 60 % 60)}:${two(seconds % 60)}"
+}
+
+@Composable
+private fun ScopeView(live: State<Live?>, modifier: Modifier) {
+    val scope = live.value?.scope ?: return
+    Box(modifier.glass(12.dp)) {
+        Canvas(Modifier.fillMaxSize()) {
+            for (quarter in 1..3) drawLine(Color.White.copy(alpha = 0.14f), Offset(0f, size.height * quarter / 4), Offset(size.width, size.height * quarter / 4))
+        }
+        Image(scope, "Scope of the picture", Modifier.fillMaxSize().padding(vertical = 3.dp), contentScale = ContentScale.FillBounds)
+    }
+}
+
+/** Two bars from below, green, then orange, and a line at the peak. */
+@Composable
+private fun Sound(live: State<Live?>, modifier: Modifier) {
+    val sound = live.value?.frame?.sound ?: return
+    Canvas(modifier.glass(8.dp).padding(5.dp).semantics { contentDescription = "Sound level" }) {
+        val wide = size.width * 0.42f
+        for (side in 0..1) {
+            val x = if (side == 0) 0f else size.width - wide
+            val steps = 14
+            for (step in 0 until steps) if (sound[side] * steps > step) drawRect(
+                if (step >= 12) Tint.record else if (step >= 10) Tint.accent else Tint.good,
+                Offset(x, size.height * (steps - 1 - step) / steps + 1), Size(wide, size.height / steps - 2),
+            )
+            val peak = size.height * (1 - sound[2 + side])
+            drawRect(Tint.ink, Offset(x, peak), Size(wide, 1.6.dp.toPx()))
+        }
+    }
+}
+
+@Composable
+private fun FalseColorKey() = Row(
+    Modifier.glass(12.dp).padding(horizontal = 10.dp, vertical = 5.dp), Arrangement.spacedBy(10.dp),
+) {
+    for ((color, name) in falseColorKey) Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Dot(color)
+        Words(name, size = 11, lines = 1)
+    }
+}
+
+/** A dial opens above the values, and a menu at the value. */
+@Composable
+private fun Values(state: CameraState, open: Setting?, onDial: (Setting) -> Unit, onPick: (Setting, Choice) -> Unit) {
+    for (setting in shown) {
+        val value = state.settings[setting] ?: continue
+        if (setting == Setting.Kelvin && state.label(Setting.WhiteBalance) != "Color temperature") continue
+        val label = if (value.current.label == "Color temperature") "Kelvin" else value.current.label
+        ValueBox(label, names[setting] ?: setting.title, setting == open, Modifier.choose(setting, value, { onDial(setting) }) { onPick(setting, it) }, value.writable)
+    }
+}
+
+/** Shorter names, because all values share one line. */
+private val names = mapOf(
+    Setting.Compensation to "EV", Setting.WhiteBalance to "WB", Setting.Kelvin to "Temp.",
+    Setting.PictureControl to "Picture", Setting.FocusMode to "Focus", Setting.Release to "Release", Setting.Stabilizer to "VR",
+)
+
+@Composable
+private fun CameraFacts(model: Model, camera: Camera, state: CameraState, live: State<Live?>) {
+    Words(camera.name, size = 17, weight = FontWeight.Bold, lines = 1)
+    Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
+        val resting by model.resting.collectAsState()
+        val rate = live.value?.rate ?: 0
+        Dot(if (resting) Tint.dim else if (rate >= 15) Tint.good else if (rate > 0) Tint.accent else Tint.record, 7.dp)
+        Words(if (resting) "Resting" else "$rate fps", size = 12, color = Tint.dim, lines = 1)
+    }
+    state.battery?.let { Battery(it) }
+}
+
+@Composable
+private fun Battery(percent: Int) = Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
+    Canvas(Modifier.size(24.dp, 11.dp).semantics { contentDescription = "Battery" }) {
+        val one = 1.dp.toPx()
+        val case = Size(size.width - 2.5f * one, size.height)
+        drawRoundRect(Tint.dim, Offset(one / 2, one / 2), Size(case.width - one, case.height - one), CornerRadius(3 * one), style = Stroke(one))
+        drawRoundRect(Tint.dim, Offset(size.width - 1.5f * one, size.height * 0.33f), Size(1.5f * one, size.height * 0.34f), CornerRadius(one))
+        val color = if (percent <= 15) Tint.record else Tint.ink
+        drawRoundRect(color, Offset(2 * one, 2 * one), Size((case.width - 4 * one) * percent / 100, case.height - 4 * one), CornerRadius(1.5f * one))
+    }
+    Words("$percent%", size = 12, color = Tint.dim, lines = 1)
+}
+
+@Composable
+private fun Shots(state: CameraState, modifier: Modifier) = Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+    if (!state.video) state.shotsLeft?.let {
+        Words("$it", size = 15, weight = FontWeight.SemiBold)
+        Words("shots left", size = 11, color = Tint.dim)
+    }
+}
+
+/** Goes closer to the focus point with each tap, and then back to the whole picture. */
+@Composable
+private fun Magnifier(model: Model, camera: Camera, state: CameraState, live: State<Live?>) {
+    if (state.zooms == 0) return
+    val zoom = (live.value?.frame?.zoom ?: 1f).roundToInt()
+    Box(
+        Modifier.tap { model.act { camera.zoom((state.zoom + 1) % (state.zooms + 1)) } }.size(44.dp).glass(22.dp, if (zoom > 1) Tint.accent else Tint.edge)
+            .semantics { contentDescription = "Magnify at the focus point" },
+        Alignment.Center,
+    ) { Words("$zoom×", size = 14, weight = FontWeight.Bold, color = if (zoom > 1) Tint.accent else Tint.ink) }
+}
+
+/** Red for video, and square while it records. White for photos. In a continuous release mode it works for as long as it is down. */
+@Composable
+private fun Release(model: Model, camera: Camera, state: CameraState) {
+    var busy by remember { mutableStateOf(false) }
+    val held = remember { MutableStateFlow(false) }
+    val name = if (state.continuous) "Hold to take photos" else if (!state.video) "Take a photo" else if (state.recording) "Stop recording" else "Record"
+    val run = {
+        busy = true
+        model.act {
+            try {
+                if (state.video) camera.record(!state.recording) else camera.takePhoto(held)
+            } finally {
+                busy = false
+            }
+        }
+    }
+    val press = if (!state.continuous) Modifier.clickable(null, null, !busy, role = Role.Button) { run() } else Modifier.pointerInput(camera) {
+        awaitEachGesture {
+            awaitFirstDown()
+            if (busy) return@awaitEachGesture
+            held.value = true
+            run()
+            try {
+                do { val down = awaitPointerEvent().changes.any { it.pressed } } while (down) // also when the finger slides off
+            } finally {
+                held.value = false
+            }
+        }
+    }
+    val inner by animateDpAsState(if (state.recording) 30.dp else 62.dp, spring(0.75f, Spring.StiffnessMedium))
+    val round by animateDpAsState(if (state.recording) 7.dp else 31.dp, spring(0.75f, Spring.StiffnessMedium))
+    Box(
+        Modifier.size(76.dp).border(3.5.dp, Tint.ink, CircleShape).clip(CircleShape).then(press).semantics { contentDescription = name },
+        Alignment.Center,
+    ) { Box(Modifier.size(inner).clip(RoundedCornerShape(round)).background(if (state.video) Tint.record else if (busy) Tint.dim else Tint.ink)) }
+}

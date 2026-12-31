@@ -1,0 +1,140 @@
+# Sightline
+
+**Turn your phone into a field monitor, remote control and color lab for your Nikon Z.** One app shows the live picture with
+the tools of a cinema monitor, changes the settings of the camera, brings the photos home, and shows you a new look before you
+send it to the camera. No account and no ads.
+
+![The live picture in N-Log with a LUT, a waveform, frame lines, the level and the sound](docs/hero.webp)
+
+- **See what you shoot.** LUTs, false color, zebra, focus peaking, waveform, RGB parade and histogram run on the graphics chip
+  of the phone.
+- **Try a look before you use it.** 18 recipes for Picture Controls come with the app. The left half shows the original, the right
+  half the simulation, on the live picture or on a photo.
+- **Know that it is sharp.** Magnify the live picture at the focus point, or open a photo at 100% where the camera focused.
+- **Keep the phone in your pocket.** The app stops the live picture when nobody looks, to save both batteries.
+
+![Four screens: recipes, quick settings with peaking, the gallery by day, and a focus check](docs/screens.webp)
+
+## Recipes
+
+![18 recipes, each with the original on the left and the simulation on the right](docs/recipes.jpg)
+
+Nikon Imaging Cloud sends looks to the camera through Nikon's servers. Sightline does it directly over Wi-Fi:
+
+1. Open **Recipes** and choose one. The phone simulates it on the live picture as you move the camera, or on one of five photos.
+2. Tap **Try on the camera** and choose one of the nine custom slots, C-1 to C-9. Now the camera makes the look itself.
+3. Tap **Keep it**, or **Put the old one back**. The phone keeps a copy of each recipe that a new one replaced.
+
+*Japanese light* is a set of six for bright, soft pictures: lifted shadows, low contrast and clear colors. *Color* and *Black and
+white* have twelve more. The app also opens .NP3 and .NCP files from the internet, for example from
+[nikonpc.com](https://nikonpc.com), and shares your own recipes as .NP3 files.
+
+**Add yours to the collection:** share a recipe from the app, put the file into
+[the folder of the collection](shared/src/commonMain/composeResources/files/recipes), add a line to `index.json`, and send a pull request.
+After that, all users get it with **Look for new recipes**.
+
+The simulation uses measurements of the live picture of a Z f. For the five color Picture Controls, contrast, brightness, saturation and hue,
+it differs from the camera by 0.6 to 2.9 levels of 255 on average, in one scene. Sharpening and clarity are not simulated, and own curves were not
+compared.
+
+## All features
+
+| | |
+|---|---|
+| **View** | Live picture with LUT (.cube files too), false color, zebra, peaking, waveform, RGB parade, histogram, grid, frame lines, level and sound. Tap to focus. Drag the scope and the other small windows to where you want them |
+| **Shoot** | Photo and video. In a continuous release mode, the camera takes photos for as long as the button is down |
+| **Control** | All settings that the camera offers now, for photo or video, with the shutter type. Each value on the picture opens a dial or a menu that the picture shines through |
+| **Picture Controls** | Sharpening, contrast, saturation and the other values, changed on the live picture. Reset takes all changes back |
+| **Focus** | Magnifies 3, 6 and 12 times on the Z f. The focus check opens a photo at 100% with a box around the focus point |
+| **Gallery** | The cards by day. Copy a day, a selection or one file to the phone. Delete files on the camera after a question |
+| **Editor** | Exposure, contrast, highlights, shadows, warmth, color, straighten, crop and turn. It saves a new file in full size with the camera data (Android) |
+| **Connect** | Finds cameras in the network, pairs, and connects again when the link breaks. One switch copies all photos that you give stars on the camera |
+| **Location** | The phone sends its place to the camera over Bluetooth while you do not use the app (Android, see below) |
+| **Power** | Without a touch for two minutes, the live picture stops, and the app asks the camera nothing |
+
+## State
+
+Sightline is young. It works with one real camera, a Z f with firmware 3.01, and one phone, a OnePlus 8.
+
+| | |
+|---|---|
+| Works with the Z f | Pairing, live view, settings, single photos and series, video, gallery, copy, delete, editor, magnifier, focus check, values of a Picture Control, simulated recipes on the live picture |
+| Tested in parts | The Z f took all 18 recipes into a slot and gave them back with the same values and curves. The way there through the screens of the app was tested only with a camera in software |
+| Tested only with a camera in software | Copying rated photos automatically, the location |
+| Not tested | The hotspot of the phone, HEIF, MP4 and N-RAW files, a shared .NP3 file on the card of a camera, other Nikon Z cameras |
+| iPhone | The Kotlin code compiles. The app needs a Mac to build, and nobody has run it yet |
+| Does not work | The location with the Z f, which did not connect over Bluetooth in the nine minutes after the app let it go. Flexible Color recipes over Wi-Fi, because their form there is unknown. The camera loads them only from a card |
+
+Not there: Canon and Sony (the screens know no brand, so they can follow), USB, Active D-Lighting, two cameras at a time.
+
+## Get it
+
+For Android 13 or later. Build it with a JDK 21 and the Android SDK:
+
+    git clone https://github.com/zhengnanli/sightline
+    cd sightline
+    ./gradlew :androidApp:assembleRelease     # androidApp/build/outputs/apk/release
+
+GitHub also builds an APK for each push. Open the latest run under [Actions](../../actions) and download *Sightline-apk*.
+
+### Connect a Z f
+
+1. Put the phone and the camera in one network, or turn on the hotspot of the phone.
+2. On the camera: Network menu, Connect to computer, Network settings, Create profile. Choose the network.
+3. In the same menu, set Connection type to Camera control.
+4. In the app, tap Find cameras and choose the camera. Compare the code, and press OK on the camera.
+
+The dials of the Z f decide mode, shutter, ISO and exposure compensation. The app offers to take them over when you change
+one of these. While it has them, the dials do nothing. They come back when you turn this off or disconnect.
+
+Outdoors, the hotspot of the phone is the network, and no internet is needed. Make a second profile on the camera for it. The
+camera has a new address there, so tap Find cameras if the saved one does not answer.
+
+### Location for photos
+
+1. In the app, open Connect and turn on Location for photos.
+2. On the camera: Network menu, Connect to smart device, Pairing (Bluetooth), Start pairing.
+3. In the app, tap Pair with a camera. Compare the number on both screens, and confirm it on both.
+
+The camera talks to one device at a time, so the location pauses while the app uses the camera. Others report that the same protocol works
+with the Z50 II, Z7 II and Z8. With the Z f it did not work yet (see State).
+
+## For developers
+
+Kotlin and Compose Multiplatform: one code for Android, the iPhone and a window on a computer.
+
+    ./gradlew :shared:jvmTest                 # needs python3 with numpy and pillow. Screenshots in shared/build/screens
+    ./gradlew :shared:run                     # the app in a window on a computer
+
+No camera at hand? `tools/fake_zf.py` is a Z f in software. It answers like the real one, as far as [docs/nikon.md](docs/nikon.md) knows it, and the
+tests run the whole app against it. For the iPhone, on a Mac: `cd iosApp && xcodegen generate`, then open the project in Xcode. If a camera refuses
+something, the app writes the command and the answer to the log: `adb logcat -s System.out`.
+
+| Folder in `shared/src/commonMain/kotlin/sightline` | What it knows |
+|---|---|
+| `ptp` | The protocol PTP and its form over TCP. No brand |
+| `camera` | The interfaces `Camera` and `Brand`, and the settings with their names |
+| `nikon` | The driver for Nikon Z |
+| `picture` | LUTs, the shader, the scopes and the simulation of recipes |
+| `ui`, `Model.kt` | The screens, and what the app does by itself |
+
+**Add a brand:** write a `Brand` and a `Camera` in a new folder, and add the brand to `brands` in `camera/Connector.kt`. Canon and Sony also
+speak PTP over TCP, with their own commands, so `ptp` stays as it is. A camera with another protocol needs its own link.
+
+## Sources
+
+The code is new. The facts about the protocol come from [OpenZCine](https://github.com/erik-sutton95/OpenZCine) and
+[OpenCine](https://github.com/erik-sutton95/OpenCine) (Apache 2.0),
+[zf-capture-one-helper](https://github.com/open-nikonz/zf-capture-one-helper) (Apache 2.0),
+[Zync](https://github.com/sa1to-asuka/Zync) (MIT),
+[nikon-flexible-color-picture-control](https://github.com/ssssota/nikon-flexible-color-picture-control) (MIT),
+[Nikon-Picture-Control-NCP-Analysis](https://github.com/Pinksert/Nikon-Picture-Control-NCP-Analysis) and
+[nikon-pc](https://github.com/tvgenious89/nikon-pc) for the recipe files,
+[notes about the D750](https://github.com/ThomasHMD/retro-ingenierie-boitiers) for the Picture Controls, [furble](https://github.com/gkoh/furble) (MIT), the notes of
+[nsg](https://github.com/hurui200320/nsg) about the location, [libgphoto2](https://github.com/gphoto/libgphoto2) (LGPL), and Nikon's
+specification of N-Log.
+
+The photos in the app and on this page are from [NASA](https://images.nasa.gov) and in the public domain: wildlife and a sunset at Kennedy Space Center.
+The software camera made the screens on this page. NASA and Nikon have no part in this app. Nikon, Z f and N-Log are names of Nikon.
+
+[MIT license](LICENSE)

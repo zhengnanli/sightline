@@ -1,0 +1,39 @@
+# XcodeGen makes Sightline.xcodeproj from this file: "xcodegen generate"
+name: Sightline
+options:
+  deploymentTarget:
+    iOS: "16.4"
+settings:
+  base:
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Sightline:
+    type: application
+    platform: iOS
+    sources: [App]
+    preBuildScripts:
+      - name: Kotlin
+        script: cd "$SRCROOT/.." && ./gradlew :shared:embedAndSignAppleFrameworkForXcode
+        basedOnDependencyAnalysis: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.zhengnanli.sightline
+        PRODUCT_NAME: Sightline
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_USER_SCRIPT_SANDBOXING: false # Gradle writes outside of the folder of Xcode
+        FRAMEWORK_SEARCH_PATHS: $(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)
+        OTHER_LDFLAGS: -framework Shared
+    info:
+      path: build/Info.plist
+      properties:
+        CFBundleDisplayName: Sightline
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        CADisableMinimumFrameDurationOnPhone: true # Compose asks for it
+        NSLocalNetworkUsageDescription: Sightline talks to your camera over the local network.
+        NSPhotoLibraryAddUsageDescription: Sightline puts the files that you choose on the camera into your photos.

@@ -1,0 +1,20 @@
+[
+  {"file": "haru-air.NP3", "group": "Japanese light", "by": "Sightline", "about": "Spring air: bright, soft and clear. Best with +0.7 EV"},
+  {"file": "sakura-haze.NP3", "group": "Japanese light", "by": "Sightline", "about": "Milky light and pink blossoms. Best with +1 EV"},
+  {"file": "tokyo-summer.NP3", "group": "Japanese light", "by": "Sightline", "about": "Clean, bright colors under a high sun. Best with +0.3 EV"},
+  {"file": "ramune-sky.NP3", "group": "Japanese light", "by": "Sightline", "about": "Blue turns to sea green, like a bottle of soda. Best with +0.7 EV"},
+  {"file": "kissaten.NP3", "group": "Japanese light", "by": "Sightline", "about": "Soft browns and quiet whites, like an old coffee house"},
+  {"file": "yuki.NP3", "group": "Japanese light", "by": "Sightline", "about": "Black and white like fresh snow. Best with +1 EV"},
+  {"file": "harbor-morning.NP3", "group": "Color", "by": "Sightline", "about": "Soft light and open shadows, a little faded"},
+  {"file": "golden-hour.NP3", "group": "Color", "by": "Sightline", "about": "Rich orange and gentle highlights for low sun"},
+  {"file": "slide-projector.NP3", "group": "Color", "by": "Sightline", "about": "Deep blacks and strong colors, like a slide on the wall"},
+  {"file": "faded-postcard.NP3", "group": "Color", "by": "Sightline", "about": "Milky blacks and quiet whites"},
+  {"file": "city-rain.NP3", "group": "Color", "by": "Sightline", "about": "Dry colors with crisp detail"},
+  {"file": "deep-forest.NP3", "group": "Color", "by": "Sightline", "about": "Dark greens with room in the highlights"},
+  {"file": "summer-road.NP3", "group": "Color", "by": "Sightline", "about": "Bright, open and cheerful"},
+  {"file": "quiet-cinema.NP3", "group": "Color", "by": "Sightline", "about": "A long, calm scale for stories"},
+  {"file": "night-street.NP3", "group": "Black and white", "by": "Sightline", "about": "Hard black and white with an orange filter"},
+  {"file": "silver-print.NP3", "group": "Black and white", "by": "Sightline", "about": "A long gray scale with a yellow filter"},
+  {"file": "storm-front.NP3", "group": "Black and white", "by": "Sightline", "about": "A red filter turns blue skies dark"},
+  {"file": "family-album.NP3", "group": "Black and white", "by": "Sightline", "about": "Faded sepia, as if it lay in a drawer for years"}
+]

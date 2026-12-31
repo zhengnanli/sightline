@@ -1,0 +1,107 @@
+package sightline.ui
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.addPathNodes
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
+
+/** The dark colors of iOS. The grays are almost neutral, so that the eye sees the colors of the picture as they are. */
+object Tint {
+    val back = Color.Black
+    val panel = Color(0xFF1C1C1E)
+    val raised = Color(0xFF2C2C2E)
+    val thumb = Color(0xFF636366)
+    val line = Color(0xFF38383A)
+    val ink = Color.White
+    val dim = Color(0xFF98989F)
+    val accent = Color(0xFFFFD60A)
+    val record = Color(0xFFFF453A)
+    val good = Color(0xFF30D158)
+
+    /** Behind text on the picture, with a fine edge. */
+    val glass = Color(0x8C000000)
+    val darkGlass = Color(0xAD000000)
+    val edge = Color(0x47FFFFFF)
+    val dimOnGlass = Color(0xCCFFFFFF)
+
+    /** What floats above a screen: menus, notes and bars. */
+    val bar = Color(0xF52C2C2E)
+}
+
+/** The font is the one of the system, so it is San Francisco on an iPhone. With [shrink], long words get smaller letters. */
+@Composable
+fun Words(
+    text: String, modifier: Modifier = Modifier, size: Int = 16, color: Color = Tint.ink,
+    weight: FontWeight = FontWeight.Normal, lines: Int = Int.MAX_VALUE, align: TextAlign = TextAlign.Start, shrink: Boolean = false,
+) = BasicText(
+    text, modifier, maxLines = lines, overflow = TextOverflow.Ellipsis, autoSize = if (shrink) TextAutoSize.StepBased(10.sp, size.sp) else null,
+    style = TextStyle(
+        color = color, fontSize = size.sp, lineHeight = (size * 1.3f).sp, fontWeight = weight, textAlign = align,
+        fontFeatureSettings = "tnum", // digits of one width, so that the numbers do not jump
+    ),
+)
+
+@Composable
+fun Glyph(icon: ImageVector, name: String?, modifier: Modifier = Modifier, size: Dp = 24.dp, color: Color = Tint.ink) =
+    Image(icon, name, modifier.size(size), colorFilter = ColorFilter.tint(color))
+
+/** Icons as lines on a square of 24. */
+object Icons {
+    val connect = icon("M3.5 9.2a12.2 12.2 0 0 1 17 0 M6.7 12.7a7.5 7.5 0 0 1 10.6 0 M9.8 16a3.2 3.2 0 0 1 4.4 0 M12 19v.1")
+    val view = icon("M3.5 8V6.5a2 2 0 0 1 2-2H7 M20.5 8V6.5a2 2 0 0 0-2-2H17 M3.5 16v1.5a2 2 0 0 0 2 2H7 M20.5 16v1.5a2 2 0 0 1-2 2H17 M12 8.8a3.2 3.2 0 1 0 0 6.4a3.2 3.2 0 1 0 0-6.4")
+    val control = icon(
+        "M3.5 7h8 M16.5 7h4 M14 4.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5 " +
+            "M3.5 17h4 M12.5 17h8 M10 14.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5",
+    )
+    val recipes = icon("M12 3.5a8.5 8.5 0 0 0 0 17c1.7 0 2.1-1.1 1.6-2.3c-.6-1.5 .3-2.7 1.9-2.7h1.9a3.1 3.1 0 0 0 3.1-3.1C20.5 7.2 16.7 3.5 12 3.5z M7.7 12.5v.1 M9.3 8.6v.1 M13.2 7.3v.1 M16.6 9.9v.1")
+    val gallery = icon("M6 5h12a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 18 19H6a2.5 2.5 0 0 1-2.5-2.5v-9A2.5 2.5 0 0 1 6 5z M4 16.5l4.6-4.4 4.2 4 2.6-2.3 4.6 3.9 M15.6 9.2v.1")
+    val settings = icon(gear() + " M12 8.9a3.1 3.1 0 1 0 0 6.2a3.1 3.1 0 1 0 0-6.2")
+    val eye = icon("M2.5 12S6 6 12 6s9.5 6 9.5 6S18 18 12 18s-9.5-6-9.5-6z M12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5")
+    val eyeOff = icon("M2.5 12S6 6 12 6s9.5 6 9.5 6S18 18 12 18s-9.5-6-9.5-6z M4.5 19.5l15-15")
+    val check = icon("M5 12.5l4.5 4.5L19 7.5", 2.4f)
+    val play = icon("M8 5.5v13l10.5-6.5z")
+    val back = icon("M14.5 5l-7 7 7 7", 2.2f)
+    val forward = icon("M9.5 6l6 6-6 6", 2.2f)
+    val trash = icon("M4.5 7h15 M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2 M6.5 7l.8 11.6a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7 M10.3 10.8v5.4 M13.7 10.8v5.4")
+    val share = icon("M12 14.5V3.8 M8.3 7.3L12 3.6l3.7 3.7 M8 10.5H6.5V20h11v-9.5H16")
+    val turn = icon("M7 10.5h8.5V20H7z M10 4.2L7.2 6.6 10 9 M7.6 6.6H14a5 5 0 0 1 5 5v.6")
+    val close = icon("M6.5 6.5l11 11 M17.5 6.5l-11 11", 2.2f)
+    val upDown = icon("M8 9.5l4-4 4 4 M8 14.5l4 4 4-4", 2f)
+
+    /** Eight teeth: each one goes out, along, and in again. */
+    private fun gear(): String {
+        val points = (0 until 8).flatMap { tooth ->
+            listOf(-0.27 to 7.0, -0.17 to 9.4, 0.17 to 9.4, 0.27 to 7.0).map { (turn, far) ->
+                val angle = tooth * PI / 4 + turn
+                "${(12 + far * sin(angle)).toFloat()} ${(12 - far * cos(angle)).toFloat()}"
+            }
+        }
+        return "M" + points.joinToString("L") + "z"
+    }
+
+    private fun icon(path: String, width: Float = 1.7f) =
+        ImageVector.Builder(defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f)
+            .addPath(
+                addPathNodes(path), stroke = SolidColor(Color.White), strokeLineWidth = width,
+                strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round,
+            ).build()
+}
