@@ -74,7 +74,10 @@ final class WalkTest: XCTestCase {
 
         tap("DSC_0420 edited.jpg")
         tap("Share")
-        sleep(3)
+        let sheet = NSPredicate(format: "identifier IN {'ActivityListView', 'UIActivityContentView'} OR label == 'Copy'")
+        let shared = app.descendants(matching: .any).matching(sheet).firstMatch.waitForExistence(timeout: 60)
+        sleep(2)
         shot("share")
+        XCTAssert(shared, "No sheet for sharing:\n\(app.debugDescription)")
     }
 }
