@@ -64,11 +64,24 @@ jobs:
       - run: brew install xcodegen
       - run: python3 -m venv ~/camera && ~/camera/bin/pip install numpy pillow
       - run: cd iosApp && xcodegen generate
+      - name: Start the iPhone # its first start takes minutes of work, which can go on during the build
+        timeout-minutes: 5
+        run: |
+          until id=$(xcrun simctl list devices available | grep 'iPhone 17 (' | tail -1 | grep -oE '[0-9A-F-]{36}'); do sleep 5; done
+          xcrun simctl boot $id
+          echo "IPHONE=$id" >> $GITHUB_ENV
+      - name: Build
+        run: >
+          cd iosApp && xcodebuild build-for-testing -project Sightline.xcodeproj -scheme Sightline
+          -derivedDataPath build/derived -destination id=$IPHONE
       - name: Walk through the app
         run: |
+          pkill java || true # Gradle would keep the memory that the iPhone needs
+          xcrun simctl bootstatus $IPHONE
           ~/camera/bin/python tools/fake_zf.py --photo &
-          cd iosApp && xcodebuild test -project Sightline.xcodeproj -scheme Sightline -derivedDataPath build/derived \
-            -destination 'platform=iOS Simulator,name=iPhone 17' -resultBundlePath build/Walk.xcresult
+          while sleep 15; do echo "load $(date +%T) $(sysctl -n vm.loadavg vm.swapusage | xargs)"; ps -Aro pcpu,rss,comm | sed -n 2,5p; done &
+          cd iosApp && xcodebuild test-without-building -project Sightline.xcodeproj -scheme Sightline -derivedDataPath build/derived \
+            -destination id=$IPHONE -resultBundlePath build/Walk.xcresult
       - name: Take the screens out of the result
         if: always()
         run: cd iosApp && xcrun xcresulttool export attachments --path build/Walk.xcresult --output-path build/screens
