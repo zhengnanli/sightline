@@ -8,8 +8,9 @@ final class WalkTest: XCTestCase {
         app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", name)).firstMatch
     }
 
-    private func see(_ name: String, seconds: TimeInterval = 20) {
-        guard !find(name).waitForExistence(timeout: seconds) else { return }
+    /// The Macs of GitHub are slow, so each step has a minute.
+    private func see(_ name: String) {
+        guard !find(name).waitForExistence(timeout: 60) else { return }
         shot("missing \(name)")
         XCTFail("\(name) is not on the screen:\n\(app.debugDescription)")
     }
@@ -29,7 +30,8 @@ final class WalkTest: XCTestCase {
     /// The alerts of iOS belong to another app.
     private func answer(_ button: String) {
         let there = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons[button]
-        if there.waitForExistence(timeout: 10) { there.tap() }
+        guard there.waitForExistence(timeout: 60) else { return XCTFail("iOS did not ask: \(button)") }
+        there.tap()
     }
 
     func testFromTheCameraToAnEditedPhoto() {
@@ -47,7 +49,7 @@ final class WalkTest: XCTestCase {
         XCUIDevice.shared.press(.home)
         sleep(20)
         app.activate()
-        see("Live picture. Tap to focus", seconds: 60)
+        see("Live picture. Tap to focus")
 
         tap("Gallery")
         tap("DSC_0420.JPG")
@@ -64,7 +66,7 @@ final class WalkTest: XCTestCase {
         tap("+0.2") // on the dial of the exposure
         shot("edit")
         tap("Save a copy")
-        see("The copy is in your photos", seconds: 40)
+        see("The copy is in your photos")
         sleep(7) // the note covers the button for some seconds
         tap("Back")
         see("DSC_0420 edited.jpg")
