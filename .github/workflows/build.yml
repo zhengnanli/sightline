@@ -1,6 +1,8 @@
 name: Build
 # A push runs the tests on Linux and makes the app for Android. The rest:
 #   gh workflow run build.yml      also makes the app for the iPhone, and walks through it in a simulated one
+#   a tag like v1.1                makes a release with the APK and the IPA. The text of the tag is the text of the release:
+#                                  git tag -a v1.1 && git push origin v1.1
 on:
   push:
   workflow_dispatch:
@@ -12,12 +14,27 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      ANDROID_USER_HOME: /home/runner/.android # where Gradle looks for the key
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 21 }
+      - name: Compare the tag with the versions of the apps
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          grep -qF "versionName = \"${GITHUB_REF_NAME#v}\"" androidApp/build.gradle.kts
+          grep -qF "MARKETING_VERSION: \"${GITHUB_REF_NAME#v}\"" iosApp/project.yml
+      - name: Get the key of the releases # Android installs a new version over the old one only if both have the same key
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          KEY: ${{ secrets.ANDROID_KEY }}
+        run: |
+          [ -n "$KEY" ] || { echo "::error::The secret ANDROID_KEY is missing"; exit 1; }
+          mkdir -p "$ANDROID_USER_HOME"
+          base64 -d <<< "$KEY" > "$ANDROID_USER_HOME/debug.keystore"
       - run: pip install numpy pillow
-      - run: ./gradlew :shared:jvmTest :androidApp:assembleRelease
+      - run: ./gradlew jvmTest :androidApp:assembleRelease
       - uses: actions/upload-artifact@v7
         with:
           name: Sightline-apk
@@ -25,7 +42,7 @@ jobs:
 
   # An app without a signature: the tool that installs it signs it
   ipa:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
     needs: test
     runs-on: macos-26
     timeout-minutes: 45
@@ -90,3 +107,23 @@ jobs:
         with:
           name: Sightline-iPhone-screens
           path: iosApp/build/screens
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test, ipa]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: git fetch --force origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME" # with the text of the tag
+      - uses: actions/download-artifact@v8
+        with: { pattern: 'Sightline-*', path: files, merge-multiple: true }
+      - run: |
+          version=${GITHUB_REF_NAME#v}
+          mv files/*.apk "Sightline-$version.apk"
+          mv files/*.ipa "Sightline-$version.ipa"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Sightline $version" --notes-from-tag "Sightline-$version.apk" "Sightline-$version.ipa"
