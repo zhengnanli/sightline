@@ -69,20 +69,19 @@ Not there: Canon and Sony (the screens know no brand, so they can follow), USB, 
 
 ## Get it
 
-For Android 13 or later. Build it with a JDK 21 and the Android SDK:
+Download the app from the [latest release](../../releases/latest). The APK is for Android 13 or later. The IPA is for an iPhone or iPad with iOS 16.4 or
+later. It has no signature, so the tool that installs it, for example [AltStore](https://altstore.io), signs it with your Apple Account.
+
+When you copy the first file to an iPhone, allow full access to your photos. With *Add photos only*, the app copies files, but it cannot show them again.
+
+To build the APK, you need a JDK 21 and the Android SDK:
 
     git clone https://github.com/zhengnanli/sightline
     cd sightline
     ./gradlew :androidApp:assembleRelease     # androidApp/build/outputs/apk/release
 
-GitHub also builds an APK for each push. Open the latest run under [Actions](../../actions) and download *Sightline-apk*.
-
-For an iPhone or iPad with iOS 16.4 or later, a Mac has to build the app. GitHub has one:
-
-    gh workflow run build.yml                 # then download Sightline-ipa from the run
-
-The app in *Sightline-ipa* has no signature. The tool that installs it, for example [AltStore](https://altstore.io), signs it with your Apple Account.
-When you copy the first file, allow full access to your photos. With *Add photos only*, the app copies files, but it cannot show them again.
+GitHub also builds an APK for each push. Open the latest run under [Actions](../../actions) and download *Sightline-apk*. Its key is not the key of the
+releases, so Android does not install one over the other. The IPA needs a Mac, and GitHub has one: `gh workflow run build.yml` makes *Sightline-ipa*.
 
 ### Connect a Z f
 
