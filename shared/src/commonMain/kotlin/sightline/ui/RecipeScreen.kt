@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -29,6 +30,9 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -36,6 +40,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -51,6 +56,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.ShaderBrush
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.input.pointer.pointerInput
@@ -58,10 +64,12 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.github.vinceglb.filekit.dialogs.FileKitMode
 import io.github.vinceglb.filekit.dialogs.compose.rememberFilePickerLauncher
 import kotlin.math.roundToInt
@@ -69,10 +77,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.decodeToImageBitmap
 import sightline.Model
-import sightline.RECIPES_HOME
 import sightline.Note
+import sightline.OnBack
+import sightline.RECIPES_HOME
 import sightline.camera.Camera
 import sightline.camera.CameraState
+import sightline.camera.Choice
 import sightline.camera.Curve
 import sightline.camera.Recipe
 import sightline.camera.Setting
@@ -108,6 +118,9 @@ private class Chosen(val recipe: Recipe, val words: String?, val own: Boolean)
 fun RecipeScreen(model: Model, camera: Camera?, wide: Boolean) {
     var shelf by rememberSaveable { mutableStateOf(Shelf.Collection) }
     var chosen by remember { mutableStateOf<Chosen?>(null) }
+    var changes by remember { mutableStateOf<Map<String, Choice>?>(null) } // while the user adjusts the chosen one
+    val draft = remember(chosen, changes) { chosen?.let { changes?.let { new -> recipeFiles.tune(it.recipe, new) } } }
+    var saves by remember { mutableStateOf(false) }
     var doomed by remember { mutableStateOf<Recipe?>(null) } // on the phone
     var emptied by remember(camera) { mutableStateOf<Int?>(null) } // a slot of the camera
     val live = camera?.let { rememberLive(it, null, Curve.Rec709) }
@@ -128,19 +141,34 @@ fun RecipeScreen(model: Model, camera: Camera?, wide: Boolean) {
 
     val stage = @Composable { modifier: Modifier ->
         Column(modifier, Arrangement.spacedBy(8.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
-            Stage(model, camera, live, subject, onLive, chosen, { chosen = null }, { emptied = it }) { doomed = it }
+            if (draft == null) Stage(model, camera, live, subject, onLive, chosen, { chosen = null }, { recipe ->
+                if (chosen?.recipe != recipe) chosen = Chosen(recipe, null, false)
+                changes = emptyMap()
+            }, { emptied = it }) { doomed = it }
+            else {
+                Preview(camera, live, subject, onLive, draft) { changes = null }
+                Facts(draft.name, null, null)
+                Buttons {
+                    Push(tr("Reset"), enabled = draft != chosen?.recipe) { changes = emptyMap() }
+                    Push(tr("Save"), weight = Weight.Main, enabled = draft != chosen?.recipe) { saves = true }
+                }
+            }
+        }
+    }
+    val photos = @Composable {
+        Photos(stock, seen, if (onLive) null else picked ?: 0, camera != null) { new ->
+            if (new == null && !usable) model.note.value = Note(tr("The live picture shows N-Log, HLG or black and white now, so it cannot show other colors"))
+            else picked = new
+            if (new == null && usable) look()
         }
     }
     val shelves = @Composable { modifier: Modifier ->
-        Column(modifier) {
+        val now = changes
+        val start = chosen?.recipe
+        if (now != null && start != null) Knobs(start, now, photos, modifier) { name, choice -> changes = now + (name to choice) }
+        else Column(modifier) {
             Segments(if (camera?.recipes == null) Shelf.entries - Shelf.Slots else Shelf.entries, shelf, { tr(it.title) }, Modifier.fillMaxWidth().padding(vertical = 8.dp)) { shelf = it }
-            Cards(model, camera, shelf, subject, chosen?.recipe, { chosen = it }) {
-                Photos(stock, seen, if (onLive) null else picked ?: 0, camera != null) { new ->
-                    if (new == null && !usable) model.note.value = Note(tr("The live picture shows N-Log, HLG or black and white now, so it cannot show other colors"))
-                    else picked = new
-                    if (new == null && usable) look()
-                }
-            }
+            Cards(model, camera, shelf, subject, chosen?.recipe, { chosen = it }, photos)
         }
     }
     if (wide) Row(Modifier.padding(horizontal = 12.dp), Arrangement.spacedBy(14.dp)) {
@@ -149,6 +177,16 @@ fun RecipeScreen(model: Model, camera: Camera?, wide: Boolean) {
     } else Column {
         stage(Modifier.fillMaxWidth().padding(top = 6.dp))
         shelves(Modifier.weight(1f).padding(horizontal = 12.dp))
+    }
+    if (draft != null) OnBack { changes = null }
+    if (draft != null && saves) {
+        Name(model, draft, { saves = false }) { new, old ->
+            model.save(new, old)
+            shelf = Shelf.Phone
+            chosen = Chosen(new, null, true)
+            changes = null
+            saves = false
+        }
     }
     doomed?.let { recipe ->
         Ask(tr("Delete %1?", recipe.name), tr("It goes away from the phone. The camera keeps its own."), { doomed = null }) { width ->
@@ -176,22 +214,19 @@ fun RecipeScreen(model: Model, camera: Camera?, wide: Boolean) {
 @Composable
 private fun ColumnScope.Stage(
     model: Model, camera: Camera?, live: State<Live?>?, subject: Subject?, onLive: Boolean, chosen: Chosen?, onClose: () -> Unit,
-    onEmpty: (Int) -> Unit, onDelete: (Recipe) -> Unit,
+    onAdjust: (Recipe) -> Unit, onEmpty: (Int) -> Unit, onDelete: (Recipe) -> Unit,
 ) {
     val trial by model.trial.collectAsState()
     val now = trial
     if (chosen != null && now == null) {
-        Box(Modifier.aspectRatio(subject?.photo?.run { width / height.toFloat() } ?: 1.5f)) {
-            val now = live?.value?.takeIf { onLive }?.let { Subject(it.picture, camera?.state?.collectAsState()?.value?.look) } ?: subject
-            if (now != null) Compared(now, chosen.recipe)
-            OnPicture { RoundButton(Icons.close, tr("Close the preview"), Modifier.align(Alignment.TopEnd).padding(8.dp), onClick = onClose) }
-        }
+        Preview(camera, live, subject, onLive, chosen.recipe, onClose)
         Facts(chosen.recipe.name, chosen.words?.let { tr(it) }, label(chosen.recipe.about, recipeMaker))
         Buttons {
             if (camera?.recipes != null) {
                 val state by camera.state.collectAsState()
                 TryIt(state, camera::slotName) { slot -> model.tryOut(chosen.recipe, slot, camera) }
             }
+            RoundButton(Icons.control, tr("Adjust")) { onAdjust(chosen.recipe) }
             RoundButton(Icons.share, tr("Share")) { model.share(chosen.recipe) }
             if (chosen.own) RoundButton(Icons.trash, tr("Delete"), color = Tint.record) { onDelete(chosen.recipe) }
         }
@@ -214,6 +249,7 @@ private fun ColumnScope.Stage(
             Facts(label(state.label(Setting.Look).orEmpty()), tr("In use on the camera"), used?.about?.let(::label))
             if (used != null) Buttons {
                 if (used !in own) Push(tr("Copy to my recipes")) { model.act { model.keep(used) } }
+                RoundButton(Icons.control, tr("Adjust")) { onAdjust(used) }
                 RoundButton(Icons.share, tr("Share")) { model.share(used) }
                 RoundButton(Icons.trash, tr("Delete"), color = Tint.record) { onEmpty(state.recipeInUse!!) }
             }
@@ -222,6 +258,58 @@ private fun ColumnScope.Stage(
         subject?.photo?.let { Image(it, tr("A sample photo"), Modifier.aspectRatio(it.width / it.height.toFloat())) }
         Facts(tr("Recipes"), tr("Choose one to see about what it does. With a camera, the live picture shows it."), null)
     }
+}
+
+/** About how the recipe looks, on the live picture or on a photo. */
+@Composable
+private fun Preview(camera: Camera?, live: State<Live?>?, subject: Subject?, onLive: Boolean, recipe: Recipe, onClose: () -> Unit) =
+    Box(Modifier.aspectRatio(subject?.photo?.run { width / height.toFloat() } ?: 1.5f)) {
+        val now = live?.value?.takeIf { onLive }?.let { Subject(it.picture, camera?.state?.collectAsState()?.value?.look) } ?: subject
+        if (now != null) Compared(now, recipe)
+        OnPicture { RoundButton(Icons.close, tr("Close the preview"), Modifier.align(Alignment.TopEnd).padding(8.dp), onClick = onClose) }
+    }
+
+/** The values of a recipe, and the dial of one of them. The preview follows the dial. */
+@Composable
+private fun Knobs(start: Recipe, changes: Map<String, Choice>, photos: @Composable () -> Unit, modifier: Modifier, onTurn: (String, Choice) -> Unit) =
+    Column(modifier.verticalScroll(rememberScrollState()).padding(vertical = 8.dp), Arrangement.spacedBy(12.dp)) {
+        val values = remember(start, changes) { recipeFiles.tuning(start).mapValues { (name, value) -> value.copy(current = changes[name] ?: value.current) } }
+        var open by remember(start) { mutableStateOf(values.keys.first()) }
+        photos()
+        key(open) {
+            val name = open
+            Dial(values.getValue(name), Modifier.fillMaxWidth().glass(18.dp, back = Tint.darkGlass), onTurn = { onTurn(name, it) }) { onTurn(name, it) }
+        }
+        FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), Arrangement.spacedBy(6.dp)) {
+            for ((name, value) in values) ValueBox(label(value.current.label), tr(name), name == open, Modifier.tap { open = name })
+        }
+        Words(tr("The preview cannot show sharpening, mid-range and clarity. The camera does."), Modifier.padding(horizontal = 8.dp), size = 13, color = Tint.dim)
+    }
+
+/** Asks for the name of what the user made. One with the same name makes room for it. */
+@Composable
+private fun Name(model: Model, recipe: Recipe, onClose: () -> Unit, onSave: (new: Recipe, old: Recipe?) -> Unit) {
+    val own by model.recipes.collectAsState()
+    val name = rememberTextFieldState(remember { nextName(recipe, (own + model.collection.value.map { it.recipe }).map { it.name }) })
+    val new = recipeFiles.rename(recipe, name.text.toString())
+    val old = own.find { it.name == new?.name }
+    Ask(tr("Save your recipe"), tr("It goes to My recipes. From there you can try it on the camera or share it."), onClose, tr("Go on adjusting")) { width ->
+        BasicTextField(
+            name, width.semantics { contentDescription = tr("Name") }, lineLimits = TextFieldLineLimits.SingleLine,
+            inputTransformation = { if (length > 0 && recipeFiles.rename(recipe, toString()) == null) revertAllChanges() },
+            textStyle = TextStyle(color = Tint.ink, fontSize = 16.sp), cursorBrush = SolidColor(Tint.accent),
+            decorator = { field -> Box(Modifier.border(1.dp, Tint.faint, RoundedCornerShape(14.dp)).heightIn(min = 46.dp).padding(horizontal = 16.dp), Alignment.CenterStart) { field() } },
+        )
+        Push(if (old == null) tr("Save") else tr("Replace %1", old.name), width, Weight.Main, enabled = new != null) { onSave(new!!, old) }
+    }
+}
+
+/** "Velvet 2" after "Velvet", as short as a camera wants it. */
+private fun nextName(recipe: Recipe, taken: List<String>): String {
+    val plain = recipe.name.replace(Regex(" \\d+$"), "")
+    return generateSequence(2) { it + 1 }.map { number ->
+        (plain.length downTo 0).firstNotNullOf { length -> "${plain.take(length)} $number".takeIf { recipeFiles.rename(recipe, it) != null } }
+    }.first { it !in taken }
 }
 
 /** What the recipes show their colors on: the live picture, or a photo that came with the app. */

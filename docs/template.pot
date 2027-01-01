@@ -485,7 +485,7 @@ msgstr ""
 msgid "Choose"
 msgstr ""
 
-#: shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt
+#: shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
 msgid "Reset"
 msgstr ""
 
@@ -754,6 +754,10 @@ msgid "My recipes"
 msgstr ""
 
 #: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Save"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
 msgid "The live picture shows N-Log, HLG or black and white now, so it cannot show other colors"
 msgstr ""
 
@@ -770,7 +774,7 @@ msgid "It goes away from the camera, and the phone has no copy."
 msgstr ""
 
 #: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
-msgid "Close the preview"
+msgid "Adjust"
 msgstr ""
 
 #: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
@@ -803,6 +807,34 @@ msgstr ""
 
 #: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
 msgid "Choose one to see about what it does. With a camera, the live picture shows it."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Close the preview"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "The preview cannot show sharpening, mid-range and clarity. The camera does."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Save your recipe"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "It goes to My recipes. From there you can try it on the camera or share it."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Go on adjusting"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Name"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Replace %1"
 msgstr ""
 
 #: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt

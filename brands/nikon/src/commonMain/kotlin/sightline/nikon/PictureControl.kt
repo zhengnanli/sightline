@@ -1,5 +1,6 @@
 package sightline.nikon
 
+import kotlin.math.roundToInt
 import sightline.camera.CameraMessage
 import sightline.camera.Choice
 import sightline.camera.Recipe
@@ -15,6 +16,9 @@ internal object PictureControl {
     private const val CURVE = 578
 
     private const val AUTO = -128
+
+    /** The places of contrast and brightness. */
+    private val BENDS = 28..29
 
     /**
      * One value: its place in the data, its place in what [NikonOp.GetPicCtrlCapability] tells, and the kind of its
@@ -39,7 +43,7 @@ internal object PictureControl {
 
     /** What the user can change. Contrast and brightness have no say over a tone curve. */
     fun tuning(data: ByteArray, capability: ByteArray): Map<String, SettingState> = knobs.filter {
-        capability.getOrElse(it.capability) { 0 } < 0 && !(hasCurve(data) && it.place in 28..29)
+        capability.getOrElse(it.capability) { 0 } < 0 && !(hasCurve(data) && it.place in BENDS)
     }.associate { knob ->
         fun choice(value: Int) = Choice(value.toByte(), if (value == AUTO) "Auto" else knob.label(value))
         val now = data[knob.place].toInt()
@@ -48,12 +52,53 @@ internal object PictureControl {
         knob.name to SettingState(choice(if (now in values) now else values.minBy { kotlin.math.abs(it - now) }), values.map(::choice), true)
     }
 
+    /** The same for a recipe without a camera. First come the values that [taste] can show. For a tone curve, contrast and brightness say how to bend it. */
+    fun tuning(data: ByteArray): Map<String, SettingState> {
+        val mono = data[0].toInt() in MONO
+        return knobs.filter { if (it.place in 30..31) !mono else if (it.place in 32..33) mono else it.place > 22 }.sortedBy { it.place < 28 }.associate { knob ->
+            val now = if (hasCurve(data) && knob.place in BENDS) 0 else data[knob.place].toInt()
+            val choices = (listOfNotNull(AUTO.takeIf { it == now }) + knob.values).map { Choice(it.toByte(), if (it == AUTO) "Auto" else knob.label(it)) }
+            knob.name to SettingState(choices.find { it.id == now.toByte() } ?: choices.first { it.id == 0.toByte() }, choices, true)
+        }
+    }
+
+    fun tune(data: ByteArray, changes: Map<String, Choice>): Recipe {
+        val new = data.copyOf()
+        for ((name, choice) in changes) new[knobs.first { it.name == name }.place] = choice.id as Byte
+        if ("Toning" in changes) new[34] = if (new[33] <= 0) 0 else if (new[34] > 0) new[34] else 16 // without a density, a toning does nothing
+        if (hasCurve(data)) {
+            bend(new, if ("Contrast" in changes) new[28] / 12f else 0f, if ("Brightness" in changes) new[29] / 6f else 0f)
+            for (place in BENDS) new[place] = data[place]
+        }
+        return recipe(new)!!
+    }
+
+    /** Does to a tone curve what contrast and brightness do without one: to its points, and to its table. */
+    private fun bend(data: ByteArray, contrast: Float, brightness: Float) {
+        fun bent(y: Float) = (y + contrast * between(y * 10) { CONTRAST[it] } + brightness * between(y * 10) { BRIGHTNESS[it] }).coerceIn(0f, 1f)
+        if (contrast == 0f && brightness == 0f) return
+        for (point in 0 until data[SIZE + 8]) (SIZE + 10 + 2 * point).let { at -> data[at] = (bent((data[at].toInt() and 0xFF) / 255f) * 255).roundToInt().toByte() }
+        for (at in SIZE + 64 until SIZE + CURVE step 2) {
+            val level = (bent(((data[at].toInt() and 0xFF shl 8) or (data[at + 1].toInt() and 0xFF)) / 32767f) * 32767).roundToInt()
+            data[at] = (level shr 8).toByte()
+            data[at + 1] = level.toByte()
+        }
+    }
+
+    fun rename(data: ByteArray, name: String): Recipe? {
+        if (name.isBlank() || name.length > 19 || name.any { it !in ' '..'~' }) return null
+        return recipe(data.copyOf().also { new -> for (at in 0 until 20) new[2 + at] = name.trim().getOrNull(at)?.code?.toByte() ?: 0 })
+    }
+
     private fun hasCurve(data: ByteArray) = data[35].toInt() == 1
 
     /** The number of a base in the files, and in the camera. */
     private val bases = mapOf(1 to 1, 0x3C2 to 2, 0xC3 to 3, 0x64D to 4, 0x486 to 5, 0x4C7 to 6, 0x548 to 7, 0x802 to 11)
     private const val FLEXIBLE = 0x20
     private const val MONOCHROME = 4
+
+    /** Two of the creative ones are black and white, too. */
+    private val MONO = setOf(MONOCHROME, 9, 10)
 
     /** What the camera starts from when a file says nothing about it: 36 bytes with the usual sharpening. */
     fun plain(base: Int) = ByteArray(SIZE).also { data ->
@@ -91,7 +136,7 @@ internal object PictureControl {
         }
         return Taste(
             curve, (if (base == 3 || base == 5) 1.06f else 1f) * (1 - 0.09f * contrast) * (1 - 0.08f * brightness) * (1 + steps(30) * 0.14f), steps(31) * 1.8f,
-            FILTERS.getOrElse(data[32].toInt()) { FILTERS[0] }.takeIf { base in setOf(MONOCHROME, 9, 10) },
+            FILTERS.getOrElse(data[32].toInt()) { FILTERS[0] }.takeIf { base in MONO },
             TONINGS.getOrNull(data[33].toInt() - 1)?.let { (blue, red) -> blue * data[34] / 16 to red * data[34] / 16 },
         )
     }
@@ -168,7 +213,7 @@ internal object PictureControl {
         }
         val curve = records[2]?.takeIf { it.size == CURVE }
         data[35] = if (curve == null) 0 else 1
-        if (curve != null) for (place in 28..29) data[place] = 0
+        if (curve != null) for (place in BENDS) data[place] = 0
         return data + (curve ?: ByteArray(0))
     }
 

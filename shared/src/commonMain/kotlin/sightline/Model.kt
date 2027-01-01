@@ -528,7 +528,15 @@ class Model(
         this.trial.value = null
     }
 
-    fun forget(recipe: Recipe) = act {
+    fun forget(recipe: Recipe) = act { drop(recipe) }
+
+    /** Keeps what the user made, in the place of an [old] one with the same name. */
+    fun save(recipe: Recipe, old: Recipe?) = act {
+        keep(recipe)
+        if (old != null && old != recipe) drop(old)
+    }
+
+    private suspend fun drop(recipe: Recipe) {
         withContext(Dispatchers.IO) { file(recipe).delete() }
         recipes.update { it - recipe }
     }

@@ -487,7 +487,7 @@ msgstr "Hjulene styrer eksponeringen"
 msgid "Choose"
 msgstr "Velg"
 
-#: shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt
+#: shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
 msgid "Reset"
 msgstr "Nullstill"
 
@@ -756,6 +756,10 @@ msgid "My recipes"
 msgstr "Mine"
 
 #: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Save"
+msgstr "Lagre"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
 msgid "The live picture shows N-Log, HLG or black and white now, so it cannot show other colors"
 msgstr "Livebildet viser N-Log, HLG eller svart-hvitt nå, så det kan ikke vise andre farger"
 
@@ -772,8 +776,8 @@ msgid "It goes away from the camera, and the phone has no copy."
 msgstr "Den forsvinner fra kameraet, og telefonen har ingen kopi."
 
 #: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
-msgid "Close the preview"
-msgstr "Lukk forhåndsvisningen"
+msgid "Adjust"
+msgstr "Juster"
 
 #: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
 msgid "The live picture shows it from slot %1"
@@ -806,6 +810,34 @@ msgstr "Et eksempelbilde"
 #: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
 msgid "Choose one to see about what it does. With a camera, the live picture shows it."
 msgstr "Velg en for å se omtrent hva den gjør. Med et kamera viser livebildet det."
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Close the preview"
+msgstr "Lukk forhåndsvisningen"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "The preview cannot show sharpening, mid-range and clarity. The camera does."
+msgstr "Forhåndsvisningen viser ikke skarphet, mellomskarphet og klarhet. Det gjør kameraet."
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Save your recipe"
+msgstr "Lagre oppskriften din"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "It goes to My recipes. From there you can try it on the camera or share it."
+msgstr "Den havner under Mine. Derfra kan du prøve den på kameraet eller dele den."
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Go on adjusting"
+msgstr "Fortsett å justere"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Name"
+msgstr "Navn"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Replace %1"
+msgstr "Erstatt %1"
 
 #: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
 msgid "Live"

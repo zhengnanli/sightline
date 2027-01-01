@@ -140,9 +140,9 @@ fun RoundButton(icon: ImageVector, name: String, modifier: Modifier = Modifier, 
 fun Dot(color: Color, size: Dp = 8.dp, modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit = {}) =
     Box(modifier.size(size).clip(CircleShape).background(color), Alignment.Center, content = content)
 
-/** A question before something that nobody can undo by a tap. [answers] get the width for their buttons. */
+/** A question before something that nobody can undo by a tap. [answers] get the width for their buttons, and [no] does nothing. */
 @Composable
-fun Ask(title: String, about: String, onClose: () -> Unit, answers: @Composable ColumnScope.(Modifier) -> Unit) {
+fun Ask(title: String, about: String, onClose: () -> Unit, no: String = tr("Keep"), answers: @Composable ColumnScope.(Modifier) -> Unit) {
     OnBack(run = onClose)
     Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.5f)).clickable(null, null, onClick = onClose), Alignment.Center) {
         Column(
@@ -152,7 +152,7 @@ fun Ask(title: String, about: String, onClose: () -> Unit, answers: @Composable 
             Words(title, size = 18, weight = FontWeight.SemiBold, align = TextAlign.Center)
             Words(about, Modifier.padding(bottom = 6.dp), size = 14, color = Tint.dim, align = TextAlign.Center)
             answers(Modifier.fillMaxWidth())
-            Push(tr("Keep"), Modifier.fillMaxWidth(), onClick = onClose)
+            Push(no, Modifier.fillMaxWidth(), onClick = onClose)
         }
     }
 }

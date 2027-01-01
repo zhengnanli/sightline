@@ -5,6 +5,7 @@ import kotlinx.coroutines.delay
 import sightline.camera.Brand
 import sightline.camera.Camera
 import sightline.camera.CameraMessage
+import sightline.camera.Choice
 import sightline.camera.Maker
 import sightline.camera.MustPair
 import sightline.camera.Recipe
@@ -28,6 +29,9 @@ object Nikon : Brand, RecipeFiles {
     override val source = "nikonpc.com"
     override suspend fun recipe(file: ByteArray) = PictureControl.read(file) { PictureControl.plain(it) }
     override fun file(recipe: Recipe) = PictureControl.toFile(recipe.data)
+    override fun tuning(recipe: Recipe) = PictureControl.tuning(recipe.data)
+    override fun tune(recipe: Recipe, changes: Map<String, Choice>) = PictureControl.tune(recipe.data, changes)
+    override fun rename(recipe: Recipe, name: String) = PictureControl.rename(recipe.data, name)
 
     override fun makes(device: DeviceInfo) = device.maker.contains("nikon", ignoreCase = true)
 

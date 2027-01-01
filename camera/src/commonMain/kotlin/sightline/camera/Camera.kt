@@ -121,6 +121,15 @@ interface RecipeFiles {
     /** The recipe as a file that others can use. */
     fun file(recipe: Recipe): ByteArray
 
+    /** What the user can change in a recipe, as [CameraState.tuning] has it for the look in use. */
+    fun tuning(recipe: Recipe): Map<String, SettingState>
+
+    /** The recipe with other values for some of [tuning]. */
+    fun tune(recipe: Recipe, changes: Map<String, Choice>): Recipe
+
+    /** The recipe under another name, or null if a camera cannot show this name. */
+    fun rename(recipe: Recipe, name: String): Recipe?
+
     /** The endings of the files that the brand reads. The app writes the first one. */
     val endings: List<String>
 

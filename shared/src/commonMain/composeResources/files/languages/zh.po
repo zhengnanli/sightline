@@ -485,7 +485,7 @@ msgstr "由拨盘设置曝光"
 msgid "Choose"
 msgstr "选择"
 
-#: shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt
+#: shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
 msgid "Reset"
 msgstr "重置"
 
@@ -754,6 +754,10 @@ msgid "My recipes"
 msgstr "我的配方"
 
 #: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Save"
+msgstr "保存"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
 msgid "The live picture shows N-Log, HLG or black and white now, so it cannot show other colors"
 msgstr "实时画面目前为 N-Log、HLG 或黑白，因此无法显示其他色彩"
 
@@ -770,8 +774,8 @@ msgid "It goes away from the camera, and the phone has no copy."
 msgstr "它将从相机中删除，而手机中没有副本。"
 
 #: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
-msgid "Close the preview"
-msgstr "关闭预览"
+msgid "Adjust"
+msgstr "调整"
 
 #: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
 msgid "The live picture shows it from slot %1"
@@ -804,6 +808,34 @@ msgstr "示例照片"
 #: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
 msgid "Choose one to see about what it does. With a camera, the live picture shows it."
 msgstr "选择一个配方，查看大致效果。连接相机后，实时画面会直接显示效果。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Close the preview"
+msgstr "关闭预览"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "The preview cannot show sharpening, mid-range and clarity. The camera does."
+msgstr "预览无法显示锐化、中等锐化和清晰度，只有相机能呈现它们。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Save your recipe"
+msgstr "保存你的配方"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "It goes to My recipes. From there you can try it on the camera or share it."
+msgstr "它会保存到“我的配方”，你可以在那里将其用于相机或分享。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Go on adjusting"
+msgstr "继续调整"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Name"
+msgstr "名称"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Replace %1"
+msgstr "替换 %1"
 
 #: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
 msgid "Live"
