@@ -119,11 +119,13 @@ abstract class Screens {
     protected fun window(width: Int, height: Int, time: Duration, test: suspend ComposeUiTest.() -> Unit) =
         runDesktopComposeUiTest(width, height, effectContext = StandardTestDispatcher(), testTimeout = time, block = test)
 
+    /** The camera has 6 seconds, and the app has 6 seconds of its own clock. That one goes on with each frame, and a slow computer draws only a few in a second. */
     @OptIn(ExperimentalTestApi::class)
     protected fun ComposeUiTest.waitFor(name: String = "", what: () -> Boolean) {
         val end = System.nanoTime() + 6_000_000_000
+        val frames = mainClock.currentTime + 6000
         while (!what()) {
-            check(System.nanoTime() < end) { "It took too long: $name" }
+            check(System.nanoTime() < end || mainClock.currentTime < frames) { "It took too long: $name" }
             mainClock.advanceTimeByFrame()
             Thread.sleep(10)
         }
