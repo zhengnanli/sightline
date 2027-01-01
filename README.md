@@ -43,8 +43,8 @@ The app finds out which camera it talks to, and uses the words of that brand. It
 
 ![Five light pages: Connect in English, Recipes in Chinese, Control in Spanish, the gallery in Norwegian and the settings in Dutch](docs/light.webp)
 
-The app follows the phone, or you choose both under Settings. The live picture, the photos and the editor stay dark, because a bright frame changes how
-the eye sees a picture. The texts are in plain files, so [you can correct one or add a language](docs/languages.md).
+The app follows the phone, or you choose both under Settings. The photos, the editor and the controls on the live picture stay dark, because brightness
+beside a picture changes how the eye sees it. The texts are in plain files, so [you can correct one or add a language](docs/languages.md).
 
 ## Recipes
 
@@ -71,10 +71,11 @@ compared.
 
 | | |
 |---|---|
-| **View** | Live picture with LUT (.cube files too), false color, zebra, peaking, waveform, RGB parade, histogram, grid, frame lines, and on a Nikon the level and the sound. Tap to focus. The exposure meter goes from −3 to +3 stops, and beside it is how much of the picture is black or clipped. Drag the scope and the other small windows to where you want them |
+| **View** | Live picture with LUT (.cube files too), false color, zebra, peaking, waveform, RGB parade, histogram, grid, frame lines, and on a Nikon the level and the sound. Tap to focus. The exposure meter is there while the camera meters, which a Z f does in mode M. It goes from −3 to +3 stops, and beside it is how much of the picture is black or clipped. A switch in the settings turns it off. Drag the scope and the other small windows to where you want them |
 | **Shoot** | Photo and video. In a continuous release mode, the camera takes photos for as long as the button is down. A self-timer waits 2, 5 or 10 seconds. The ring around the button counts it down, and then the time of an exposure of a second or more |
 | **Control** | All settings that the camera offers now, for photo or video, with the shutter type. Each value on the picture opens a dial or a menu that the picture shines through. While you turn the dial for shutter, aperture, ISO or exposure compensation, the live picture shows the new exposure. *Auto* is the first value of the ISO dial, and a Nikon also tells which ISO it chose |
 | **Picture Controls** | On a Nikon: sharpening, contrast, saturation and the other values, changed on the live picture. Reset takes all changes back |
+| **Recipes** | Try one on the live picture or on a photo, put it into a slot of the camera, or share it as a file. *Adjust* changes its values while the picture follows, and saves your version. Delete what you do not need, on the phone and on the camera |
 | **Focus** | Magnifies 3, 6 and 12 times on the Z f, 5 and 10 times on a Canon, and as often as the camera offers on a Sony. The focus check opens a photo at 100% with a box around the focus point |
 | **Gallery** | The cards by day. Copy a day, a selection or one file to the phone. Delete files on the camera after a question |
 | **Editor** | Exposure, contrast, highlights, shadows, warmth, color, straighten, crop and turn. It saves a new file in full size with the camera data |
@@ -82,7 +83,7 @@ compared.
 | **Location** | The phone sends its place to a Nikon over Bluetooth while you do not use the app (Android, see below) |
 | **Power** | Without a touch for two minutes, the live picture stops, and the app asks the camera nothing |
 | **Language** | English, Chinese, Spanish, Norwegian and Dutch, with the words of the camera menus |
-| **Look of the app** | Dark, light, or like the phone |
+| **Look of the app** | Dark, light, or like the phone. *Night, all in red* shows all pages and pictures in dark red, so that your eyes stay used to the dark under the stars |
 | **About** | The version and the commit under Settings, for a report |
 
 ## State
@@ -91,11 +92,11 @@ Sightline is young. It works with one real camera, a Z f with firmware 3.01, and
 
 | | |
 |---|---|
-| Works with the Z f | Pairing, live view, settings, single photos and series, video, gallery, copy, delete, editor, magnifier, focus check, values of a Picture Control, simulated recipes on the live picture |
+| Works with the Z f | Pairing, live view, settings, single photos and series, video, gallery, copy, delete, editor, magnifier, focus check, values of a Picture Control, simulated recipes on the live picture, exposure meter, automatic ISO |
 | Tested in parts | The Z f took the first 18 recipes into a slot and gave them back with the same values and curves. The twelve newer ones have not been in a camera yet. The way there through the screens of the app was tested only with a camera in software |
-| Tested only with a camera in software | Copying rated photos automatically, the location, the exposure on the live picture while a dial turns, the exposure meter, the automatic ISO, the countdown of a long exposure |
+| Tested only with a camera in software | Copying rated photos automatically, the location, the exposure on the live picture while a dial turns, the countdown of a long exposure, deleting a recipe on the camera |
 | Canon, Sony | Written from the notes of other projects, and tested only with cameras in software. No real Canon or Sony has seen it yet. For Sony, the app also reads what other projects recorded from an a6700 |
-| Tested only on a computer | The light pages, and the languages other than English. The translations still need a look by people who speak these languages |
+| Tested only on a computer | The languages other than English. The translations still need a look by people who speak these languages |
 | Not tested | The hotspot of the phone, HEIF, MP4 and N-RAW files, a shared .NP3 file on the card of a camera, other Nikon Z cameras |
 | iPhone | Tested in a simulated iPhone with the camera in software: the live picture, leaving the app and coming back, copying a photo, the gallery of the phone and the editor. Not tested with a real camera |
 | Does not work | The location with the Z f, which did not connect over Bluetooth in the nine minutes after the app let it go. Flexible Color recipes over Wi-Fi, because their form there is unknown. The camera loads them only from a card |

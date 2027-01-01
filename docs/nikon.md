@@ -29,9 +29,9 @@ four digits as text, then for four digits in the last bytes, and otherwise asks 
   silent mode `0x0001D011` (0 off, 1 on). The app shows both as one setting.
 
 - The automatic ISO is a switch beside the ISO: `0xD054` for photos, `0xD0AD` for videos. `0xD0B5` (4 bytes) has the ISO in use, which
-  the camera changes without an event. From OpenCine. Not checked with a Z f yet.
+  the camera changes without an event. From OpenCine. *Z f*: works for photos in mode A.
 - `0xD1B1` (1 byte with a sign) is the exposure meter in sixths of a stop, and `0xD1B3` is 0 while it is lit. While it is not, the value
-  means nothing. From OpenCine and libgphoto2. Not checked with a Z f yet.
+  means nothing. From OpenCine and libgphoto2. *Z f*: in mode M it went from -5.7 to +5.7 stops with the light. In mode A, `0xD1B3` is 1 all the time.
 
 ## Photos
 
@@ -57,7 +57,7 @@ header and a JPEG. The numbers of the header are big-endian:
 | 840 | Roll in degrees, with 16 bits after the point |
 
 `0xD1A5` (1 byte) is the exposure preview in libgphoto2: with 1, the live picture of photos is as bright as the photo will be. The app turns it on
-if it is 0, and off again at the end. Not checked with a Z f yet.
+if it is 0, and off again at the end. *Z f*: does not know it (`0x200A`).
 
 The header has 1024 bytes on newer cameras. With 512 bytes, the app reads only the focus boxes.
 
