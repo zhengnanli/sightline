@@ -14,5 +14,8 @@ subprojects {
         }
         sourceSets.jvmTest.configure { kotlin.srcDir(rootDir.resolve("tools/test")) } // starts the software cameras
     }
-    tasks.withType<Test> { systemProperty("root", rootDir.path) }
+    tasks.withType<Test> {
+        systemProperty("root", rootDir.path)
+        testLogging { exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL } // GitHub keeps only the log
+    }
 }

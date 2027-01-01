@@ -84,4 +84,5 @@ tasks.withType<Test> {
     mustRunAfter(":brands:nikon:jvmTest", ":brands:canon:jvmTest", ":brands:sony:jvmTest") // those measure seconds with a real clock
     systemProperty("root", rootDir.path)
     systemProperty("java.awt.headless", "true") // the screenshots need no display
+    testLogging { exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL } // GitHub keeps only the log
 }
