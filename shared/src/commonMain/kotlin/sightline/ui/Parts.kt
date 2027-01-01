@@ -36,6 +36,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
@@ -219,7 +220,7 @@ fun <T> Segments(all: List<T>, now: T, name: (T) -> String, modifier: Modifier =
 // Menus that open at the button that the finger touched
 
 class MenuItem(val name: String, val on: Boolean, val onPick: () -> Unit)
-class Menu(val at: Rect, val items: List<MenuItem>)
+class Menu(val at: Rect, val items: List<MenuItem>, val tint: Tints)
 
 /** The menu that is open. [MenuLayer] draws it above all screens. */
 val LocalMenu = staticCompositionLocalOf<MutableState<Menu?>> { mutableStateOf(null) }
@@ -229,8 +230,9 @@ val LocalMenu = staticCompositionLocalOf<MutableState<Menu?>> { mutableStateOf(n
 fun Modifier.menu(enabled: Boolean = true, items: () -> List<MenuItem>): Modifier {
     val open = LocalMenu.current
     val place = remember { arrayOfNulls<LayoutCoordinates>(1) }
+    val tint = Tint
     return onGloballyPositioned { place[0] = it }.tap(enabled, Role.DropdownList) {
-        place[0]?.takeIf { it.isAttached }?.let { open.value = Menu(it.boundsInRoot(), items()) }
+        place[0]?.takeIf { it.isAttached }?.let { open.value = Menu(it.boundsInRoot(), items(), tint) }
     }
 }
 
@@ -240,12 +242,16 @@ fun MenuLine(title: String, value: String, about: String? = null, items: () -> L
     Glyph(Icons.upDown, null, size = 16.dp, color = Tint.dim)
 }
 
-/** [clear] lets the live picture shine through. */
+/** The menu has the colors of its button. If they are not the light ones, [clear] lets the live picture shine through. */
 @Composable
 fun MenuLayer(clear: Boolean) {
     val open = LocalMenu.current
     val menu = open.value ?: return
-    val close = { open.value = null }
+    CompositionLocalProvider(LocalTint provides menu.tint) { OpenMenu(menu, clear && menu.tint !== lightTints) { open.value = null } }
+}
+
+@Composable
+private fun OpenMenu(menu: Menu, clear: Boolean, close: () -> Unit) {
     OnBack(run = close)
     val grown = remember(menu) { Animatable(0f) }
     LaunchedEffect(menu) { grown.animateTo(1f, spring(0.82f, 500f)) }

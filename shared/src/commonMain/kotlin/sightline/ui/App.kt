@@ -82,15 +82,14 @@ fun App(model: Model) {
     val camera = (link as? Link.On)?.camera
     val photos = remember(camera) { mutableStateOf<Photos?>(null) }
     val edited = remember { mutableStateOf<CameraFile?>(null) }
-    val monitor = screen == Screen.View && camera != null
     val dark = if (prefs.appearance == Appearance.System) null else prefs.appearance == Appearance.Dark
     val system = LocaleList.current
     LaunchedEffect(prefs.language, system) { speak(prefs.language) }
     LaunchedEffect(camera) { maker = camera?.brand }
-    SystemParts(if (monitor || photos.value != null || edited.value != null) true else dark)
+    SystemParts(if (photos.value != null || edited.value != null) true else dark)
     CompositionLocalProvider(
         LocalMenu provides remember { mutableStateOf(null) },
-        LocalTint provides if (monitor || (dark ?: isSystemInDarkTheme())) darkTints else lightTints,
+        LocalTint provides if (dark ?: isSystemInDarkTheme()) darkTints else lightTints,
     ) { Screens(model, screen, link, camera, photos, edited) }
 }
 

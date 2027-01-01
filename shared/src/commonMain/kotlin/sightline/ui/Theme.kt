@@ -50,7 +50,7 @@ class Tints(
     val bar: Color,
 )
 
-/** The dark colors of iOS. The live picture, the photos and the editor always have them: a bright frame changes how the eye sees a picture. */
+/** The dark colors of iOS. The photos, the editor and what lies on the live picture always have them: brightness beside a picture changes how the eye sees it. */
 val darkTints = Tints(
     back = Color.Black, panel = Color(0xFF1C1C1E), raised = Color(0xFF2C2C2E), line = Color(0xFF38383A), thumb = Color(0xFF636366),
     ink = Color.White, dim = Color(0xFF98989F), faint = Color(0xFF636366), accent = Color(0xFFFFD60A), fill = Color(0xFFFFD60A),

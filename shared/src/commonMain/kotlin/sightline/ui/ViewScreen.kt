@@ -134,12 +134,13 @@ fun ViewScreen(model: Model, camera: Camera, wide: Boolean) {
     var pictureHeight by remember { mutableStateOf(0) }
     val windows = @Composable {
         val form = if (wide) "wide" else "tall"
+        val ground = if (wide) Tint.glass else Color(0xD9000000) // their traces are light, and the page below the picture can be light too
         Floating(model, "status $form", { if (wide) IntOffset.Zero else IntOffset(0, pictureHeight - 40.dp.roundToPx()) }) { StatusLine(state, live, Tool.Info in prefs.tools) }
         if (Tool.Scope in prefs.tools) Floating(model, "scope $form", { IntOffset(it.width - (if (wide) 32 else 40).dp.roundToPx(), it.height) }) {
-            ScopeView(live, if (wide) Modifier.size(208.dp, 104.dp) else Modifier.size(300.dp, 110.dp))
+            ScopeView(live, ground, if (wide) Modifier.size(208.dp, 104.dp) else Modifier.size(300.dp, 110.dp))
         }
         if (state.video && Tool.Sound in prefs.tools) Floating(model, "sound $form", { IntOffset(it.width, it.height) }) {
-            Sound(live, Modifier.size(24.dp, if (wide) 104.dp else 110.dp))
+            Sound(live, ground, Modifier.size(24.dp, if (wide) 104.dp else 110.dp))
         }
         if (Tool.FalseColor in prefs.tools) Floating(model, "key $form", { if (wide) IntOffset(it.width, it.height - 112.dp.roundToPx()) else IntOffset.Zero }) { FalseColorKey() }
     }
@@ -147,14 +148,16 @@ fun ViewScreen(model: Model, camera: Camera, wide: Boolean) {
     if (wide) Row(Modifier.fillMaxSize()) {
         Box(Modifier.weight(1f).fillMaxHeight()) {
             Picture(model, camera, live, prefs, lut, state, Modifier.align(Alignment.Center))
-            if (!clean) Column(Modifier.padding(8.dp), Arrangement.spacedBy(8.dp)) {
-                Tools(model, prefs, Tool.entries.size)
-                Box(Modifier.weight(1f).fillMaxWidth()) { windows() }
-                dial()
-                Meter(state, live, Modifier.align(Alignment.CenterHorizontally).widthIn(max = 440.dp))
-                Row(
-                    Modifier.fillMaxWidth().fadeEdges(10.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp), Arrangement.spacedBy(6.dp),
-                ) { Values(state, open, onDial, set) }
+            if (!clean) OnPicture {
+                Column(Modifier.padding(8.dp), Arrangement.spacedBy(8.dp)) {
+                    Tools(model, prefs, Tool.entries.size)
+                    Box(Modifier.weight(1f).fillMaxWidth()) { windows() }
+                    dial()
+                    Meter(state, live, Modifier.align(Alignment.CenterHorizontally).widthIn(max = 440.dp))
+                    Row(
+                        Modifier.fillMaxWidth().fadeEdges(10.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp), Arrangement.spacedBy(6.dp),
+                    ) { Values(state, open, onDial, set) }
+                }
             }
         }
         Column(Modifier.width(92.dp).fillMaxHeight().padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -176,7 +179,7 @@ fun ViewScreen(model: Model, camera: Camera, wide: Boolean) {
     } else Column(Modifier.fillMaxSize()) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             Picture(model, camera, live, prefs, lut, state, Modifier.align(Alignment.TopCenter).onSizeChanged { pictureHeight = it.height })
-            Box(Modifier.fillMaxSize().padding(horizontal = 8.dp)) { windows() }
+            OnPicture { Box(Modifier.fillMaxSize().padding(horizontal = 8.dp)) { windows() } }
         }
         Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp), Arrangement.spacedBy(8.dp)) {
             Tools(model, prefs, 5)
@@ -411,9 +414,9 @@ private fun clock(seconds: Int): String {
 }
 
 @Composable
-private fun ScopeView(live: State<Live?>, modifier: Modifier) {
+private fun ScopeView(live: State<Live?>, ground: Color, modifier: Modifier) {
     val scope = live.value?.scope ?: return
-    Box(modifier.glass(12.dp)) {
+    Box(modifier.glass(12.dp, back = ground)) {
         Canvas(Modifier.fillMaxSize()) {
             for (quarter in 1..3) drawLine(Color.White.copy(alpha = 0.14f), Offset(0f, size.height * quarter / 4), Offset(size.width, size.height * quarter / 4))
         }
@@ -423,9 +426,9 @@ private fun ScopeView(live: State<Live?>, modifier: Modifier) {
 
 /** Two bars from below, green, then orange, and a line at the peak. */
 @Composable
-private fun Sound(live: State<Live?>, modifier: Modifier) {
+private fun Sound(live: State<Live?>, ground: Color, modifier: Modifier) {
     val sound = live.value?.frame?.sound ?: return
-    Canvas(modifier.glass(8.dp).padding(5.dp).semantics { contentDescription = tr("Sound level") }) {
+    Canvas(modifier.glass(8.dp, back = ground).padding(5.dp).semantics { contentDescription = tr("Sound level") }) {
         val wide = size.width * 0.42f
         for (side in 0..1) {
             val x = if (side == 0) 0f else size.width - wide
@@ -530,12 +533,13 @@ private fun CameraFacts(model: Model, camera: Camera, state: CameraState, live: 
 
 @Composable
 private fun Battery(percent: Int) = Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
+    val tint = Tint
     Canvas(Modifier.size(24.dp, 11.dp).semantics { contentDescription = tr("Battery") }) {
         val one = 1.dp.toPx()
         val case = Size(size.width - 2.5f * one, size.height)
-        drawRoundRect(darkTints.dim, Offset(one / 2, one / 2), Size(case.width - one, case.height - one), CornerRadius(3 * one), style = Stroke(one))
-        drawRoundRect(darkTints.dim, Offset(size.width - 1.5f * one, size.height * 0.33f), Size(1.5f * one, size.height * 0.34f), CornerRadius(one))
-        val color = if (percent <= 15) darkTints.record else darkTints.ink
+        drawRoundRect(tint.dim, Offset(one / 2, one / 2), Size(case.width - one, case.height - one), CornerRadius(3 * one), style = Stroke(one))
+        drawRoundRect(tint.dim, Offset(size.width - 1.5f * one, size.height * 0.33f), Size(1.5f * one, size.height * 0.34f), CornerRadius(one))
+        val color = if (percent <= 15) tint.record else tint.ink
         drawRoundRect(color, Offset(2 * one, 2 * one), Size((case.width - 4 * one) * percent / 100, case.height - 4 * one), CornerRadius(1.5f * one))
     }
     Words("$percent%", size = 12, color = Tint.dim, lines = 1)
@@ -574,7 +578,7 @@ private fun SelfTimer(model: Model, prefs: Prefs) {
 }
 
 /**
- * Red for video, and square while it records. White for photos. In a continuous release mode it works for as long as it is down.
+ * Red for video, and square while it records. White for photos, or black on a light page. In a continuous release mode it works for as long as it is down.
  * The ring runs down counterclockwise, with the seconds inside: the self-timer, and then the time of a long exposure.
  */
 @Composable
@@ -615,6 +619,7 @@ private fun Release(model: Model, camera: Camera, state: CameraState, prefs: Pre
             }
         }
     }
+    val tint = Tint
     val counts = waits ?: state.exposes
     val left by produceState(1f, counts) {
         value = 1f
@@ -628,12 +633,12 @@ private fun Release(model: Model, camera: Camera, state: CameraState, prefs: Pre
             fun ring(color: Color, part: Float, wide: Float) = drawArc(
                 color, -90f, 360 * part, false, Offset(wide / 2, wide / 2), Size(size.width - wide, size.height - wide), style = Stroke(wide),
             )
-            ring(if (counts == null) darkTints.ink else darkTints.line, 1f, 3.5.dp.toPx())
-            if (counts != null) ring(darkTints.accent, left, 5.dp.toPx())
+            ring(if (counts == null) tint.ink else tint.line, 1f, 3.5.dp.toPx())
+            if (counts != null) ring(tint.accent, left, 5.dp.toPx())
         }.clip(CircleShape).then(press).semantics { contentDescription = name },
         Alignment.Center,
     ) {
         Box(Modifier.size(inner).clip(RoundedCornerShape(round)).background(if (state.video) Tint.record else if (busy) Tint.dim else Tint.ink))
-        if (seconds > 0) Words("$seconds", size = 26, weight = FontWeight.Bold, color = if (state.video) Color.White else Color.Black)
+        if (seconds > 0) Words("$seconds", size = 26, weight = FontWeight.Bold, color = if (state.video) Color.White else Tint.back)
     }
 }
