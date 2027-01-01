@@ -10,7 +10,7 @@ android {
         applicationId = "io.github.zhengnanli.sightline"
         minSdk = 33
         targetSdk = 36
-        versionCode = 3
+        versionCode = 4
         versionName = version.toString()
     }
     buildTypes {
