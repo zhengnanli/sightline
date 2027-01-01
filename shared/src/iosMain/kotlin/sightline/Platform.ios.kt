@@ -28,6 +28,7 @@ import platform.Foundation.NSURL
 import platform.Foundation.NSURLRequest
 import platform.Foundation.NSURLRequestUseProtocolCachePolicy
 import platform.Foundation.NSURLSession
+import platform.Foundation.NSUserDefaults
 import platform.Foundation.dataTaskWithRequest
 import platform.UIKit.UIApplication
 import platform.UIKit.UIUserInterfaceStyle
@@ -78,7 +79,8 @@ actual fun KeepScreenOn() = DisposableEffect(Unit) {
 }
 
 @Composable
-actual fun SystemParts(dark: Boolean?) {
+actual fun SystemParts(dark: Boolean?, night: Boolean) {
+    LaunchedEffect(night) { NSUserDefaults.standardUserDefaults.setBool(night, "night") } // App.swift reads it
     val controller = LocalUIViewController.current
     LaunchedEffect(controller, dark) {
         while (controller.view.window == null) delay(20.milliseconds) // at the start, the screens are there before the window

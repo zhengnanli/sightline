@@ -158,6 +158,10 @@ msgid "Dark"
 msgstr "深色"
 
 #: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Night, all in red"
+msgstr "夜间（全红）"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
 msgid "Another device uses the camera"
 msgstr "另一台设备正在使用相机"
 
@@ -902,8 +906,8 @@ msgid "Appearance"
 msgstr "外观"
 
 #: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
-msgid "The live picture, the photos and the editor stay dark, because a bright frame changes how the eye sees a picture."
-msgstr "实时画面、照片和编辑界面始终为深色，因为明亮的边框会影响眼睛对画面的判断。"
+msgid "The photos and the editor stay dark, because a bright frame changes how the eye sees a picture. Night shows all in dark red, also the pictures, so that your eyes see the stars."
+msgstr "照片和编辑界面始终为深色，因为明亮的边框会影响眼睛对画面的判断。夜间模式将所有内容（包括画面）显示为暗红色，让眼睛保持暗适应，看清星空。"
 
 #: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
 msgid "Language"

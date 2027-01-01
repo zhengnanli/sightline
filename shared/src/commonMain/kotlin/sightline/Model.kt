@@ -78,8 +78,8 @@ data class Place(val x: Float, val y: Float)
 const val HOME = "https://github.com/zhengnanli/sightline"
 const val RECIPES_HOME = "$HOME-recipes"
 
-/** The live picture, the photos and the editor are always dark. */
-enum class Appearance(val title: String) { System("System"), Light("Light"), Dark("Dark") }
+/** The photos and the editor are dark with [Light], too. [Night] is for eyes that are used to the dark: all is dark red, and the pictures are as well. */
+enum class Appearance(val title: String) { System("System"), Light("Light"), Dark("Dark"), Night("Night, all in red") }
 
 /** What the app remembers. */
 @Serializable

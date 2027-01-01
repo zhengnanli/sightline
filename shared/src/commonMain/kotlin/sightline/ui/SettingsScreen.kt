@@ -54,14 +54,12 @@ fun Page(title: String, plate: Plate?, vararg columns: @Composable () -> Unit) =
 private fun Picture(model: Model) {
     val prefs by model.prefs.collectAsState()
     val picker = rememberFilePickerLauncher { file -> if (file != null) model.addLut(file, file.name) }
-    Group(tr("Appearance"), tr("The live picture, the photos and the editor stay dark, because a bright frame changes how the eye sees a picture.")) {
+    Group(tr("Appearance"), tr("The photos and the editor stay dark, because a bright frame changes how the eye sees a picture. Night shows all in dark red, also the pictures, so that your eyes see the stars.")) {
         val system = tr("System")
         MenuLine(tr("Language"), languages[prefs.language] ?: system) {
             pick(model, listOf(null) + languages.keys, prefs.language, { languages[it] ?: system }) { copy(language = it) }
         }
-        Line(tr("Colors")) {
-            Segments(Appearance.entries, prefs.appearance, { tr(it.title) }, Modifier.width(210.dp)) { new -> model.change { it.copy(appearance = new) } }
-        }
+        MenuLine(tr("Colors"), tr(prefs.appearance.title)) { pick(model, Appearance.entries, prefs.appearance, { tr(it.title) }) { copy(appearance = it) } }
     }
     Group(tr("Color"), tr("The LUT of Sightline turns N-Log into Rec.709. Your own .cube file applies to all pictures.")) {
         MenuLine(tr("LUT"), prefs.lut ?: OWN_LUT) {

@@ -158,6 +158,10 @@ msgid "Dark"
 msgstr ""
 
 #: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Night, all in red"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
 msgid "Another device uses the camera"
 msgstr ""
 
@@ -902,7 +906,7 @@ msgid "Appearance"
 msgstr ""
 
 #: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
-msgid "The live picture, the photos and the editor stay dark, because a bright frame changes how the eye sees a picture."
+msgid "The photos and the editor stay dark, because a bright frame changes how the eye sees a picture. Night shows all in dark red, also the pictures, so that your eyes see the stars."
 msgstr ""
 
 #: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt

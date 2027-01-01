@@ -9,18 +9,24 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
+import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
+import androidx.compose.ui.graphics.withSaveLayer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.font.FontSynthesis
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -30,8 +36,8 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 import org.jetbrains.compose.resources.Font
-import sightline.language
 import sightline.camera.Setting
+import sightline.language
 import sightline.resources.Res
 import sightline.resources.lens
 
@@ -66,12 +72,27 @@ val lightTints = Tints(
     glass = Color(0xD9FFFFFF), darkGlass = Color(0xF2FFFFFF), edge = Color(0x29000000), dimOnGlass = Color(0xFF636366), bar = Color(0xFAFFFFFF),
 )
 
+/** For the night. [onlyRed] makes red of their brightness, and red is hard to read, so they differ less than the dark ones. */
+val nightTints = Tints(
+    back = Color.Black, panel = Color(0xFF242424), raised = Color(0xFF383838), line = Color(0xFF505050), thumb = Color(0xFF787878),
+    ink = Color(0xFFE6E6E6), dim = Color(0xFFB4B4B4), faint = Color(0xFF8C8C8C), accent = Color.White, fill = Color(0xFFC8C8C8),
+    record = Color(0xFF8C8C8C), good = Color(0xFFC8C8C8),
+    glass = Color(0xA6000000), darkGlass = Color(0xBF000000), edge = Color(0x40FFFFFF), dimOnGlass = Color(0xFFC8C8C8), bar = Color(0xF52C2C2C),
+)
+
+/** Makes a dark red of all colors: what comes out has no green and no blue. */
+private val red = Paint().apply {
+    colorFilter = ColorFilter.colorMatrix(ColorMatrix(floatArrayOf(0.30f, 0.42f, 0.10f, 0f, 0f) + FloatArray(10) + floatArrayOf(0f, 0f, 0f, 1f, 0f)))
+}
+
+fun Modifier.onlyRed() = drawWithContent { drawContext.canvas.withSaveLayer(Rect(Offset.Zero, size), red) { drawContent() } }
+
 val LocalTint = staticCompositionLocalOf { darkTints }
 val Tint: Tints @Composable @ReadOnlyComposable get() = LocalTint.current
 
 /** What lies on a picture. */
 @Composable
-fun OnPicture(content: @Composable () -> Unit) = CompositionLocalProvider(LocalTint provides darkTints, content = content)
+fun OnPicture(content: @Composable () -> Unit) = CompositionLocalProvider(LocalTint provides if (Tint === nightTints) nightTints else darkTints, content = content)
 
 /** The font is the one of the system, so it is San Francisco on an iPhone. With [shrink], long words get smaller letters. */
 @Composable

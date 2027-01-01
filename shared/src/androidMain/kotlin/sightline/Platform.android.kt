@@ -2,8 +2,10 @@ package sightline
 
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.content.res.Configuration
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.view.WindowInsets
 import android.view.WindowInsetsController
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
@@ -11,6 +13,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
 import androidx.core.content.FileProvider
 import io.github.vinceglb.filekit.FileKit
@@ -75,12 +78,20 @@ actual fun KeepScreenOn() {
 }
 
 @Composable
-actual fun SystemParts(dark: Boolean?) {
+actual fun SystemParts(dark: Boolean?, night: Boolean) {
     val window = LocalActivity.current?.window ?: return
     val light = !(dark ?: isSystemInDarkTheme())
     LaunchedEffect(window, light) {
         val both = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
         window.insetsController?.setSystemBarsAppearance(if (light) both else 0, both)
+    }
+    // There is more room for the picture, too, while the phone lies on its side
+    val hidden = night || LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    LaunchedEffect(window, hidden) {
+        window.insetsController?.run {
+            systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            if (hidden) hide(WindowInsets.Type.systemBars()) else show(WindowInsets.Type.systemBars())
+        }
     }
 }
 

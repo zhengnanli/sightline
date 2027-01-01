@@ -60,6 +60,7 @@ import sightline.ui.App
 abstract class Screens {
     protected val folder = createTempDirectory("sightline").toFile()
     protected var light = false
+    protected var night = false
     protected var code = "en"
     protected val livePicture = "Live picture. Tap to focus"
     protected val photos = java.util.concurrent.CopyOnWriteArrayList<String>()
@@ -80,7 +81,7 @@ abstract class Screens {
             photos += it.name
             File(folder, it.name).copyTo(File(phone.folder, it.name))
         }, share = share).also { runBlocking { it.begin() } }.also { model ->
-            model.change { it.copy(appearance = if (light) Appearance.Light else Appearance.Dark, language = code) }
+            model.change { it.copy(appearance = if (night) Appearance.Night else if (light) Appearance.Light else Appearance.Dark, language = code) }
             runBlocking { speak(code) }
         }
     }
@@ -199,6 +200,28 @@ class LightScreensTest : Screens() {
     fun theLightOnes() {
         light = true
         screens(wide = false, name = "light")
+    }
+
+    @Test
+    fun theLightWideOnes() {
+        light = true
+        screens(wide = true, name = "light-wide")
+    }
+}
+
+/** All is dark red: the pages, the live picture with its false color, and the photos. */
+class NightScreensTest : Screens() {
+    @Test
+    fun allInRed() {
+        night = true
+        screens(wide = false, name = "night")
+        screens(wide = true, name = "night-wide")
+        for (file in out.listFiles()!!.filter { it.name.contains("night") }) {
+            val picture = javax.imageio.ImageIO.read(file)
+            val pixels = picture.getRGB(0, 0, picture.width, picture.height, null, 0, picture.width)
+            assertTrue(pixels.all { it and 0xFFFF == 0 }, "${file.name} has green or blue")
+            assertTrue(pixels.any { it shr 16 and 0xFF > 100 }, "${file.name} is black")
+        }
     }
 }
 

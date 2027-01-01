@@ -24,9 +24,9 @@ internal const val SMALL = 1 shl 18
 @Composable
 expect fun KeepScreenOn()
 
-/** Lets the clock and the questions of the system fit to the app. Null follows the setting of the system. */
+/** Lets the clock and the questions of the system fit to the app. Null follows the setting of the system. By [night], the white clock goes away. */
 @Composable
-expect fun SystemParts(dark: Boolean?)
+expect fun SystemParts(dark: Boolean?, night: Boolean)
 
 /** The back gesture of Android. An iPhone has none for the whole system. */
 @Composable

@@ -1,10 +1,7 @@
 package sightline
 
-import android.content.res.Configuration
 import android.graphics.Color
 import android.os.Bundle
-import android.view.WindowInsets
-import android.view.WindowInsetsController
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -26,19 +23,6 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent { App(model) }
         resumeLocation(this, model.link)
-        roomForThePicture(resources.configuration)
-    }
-
-    override fun onConfigurationChanged(newConfig: Configuration) {
-        super.onConfigurationChanged(newConfig)
-        roomForThePicture(newConfig)
-    }
-
-    /** No system bars while the phone lies on its side. */
-    private fun roomForThePicture(configuration: Configuration) = window.insetsController?.run {
-        systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-        if (configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) hide(WindowInsets.Type.systemBars())
-        else show(WindowInsets.Type.systemBars())
     }
 
     private companion object {
