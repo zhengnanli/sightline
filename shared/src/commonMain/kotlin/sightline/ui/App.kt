@@ -103,8 +103,8 @@ private fun Screens(model: Model, screen: Screen, link: Link, camera: Camera?, o
         if (!resting) KeepScreenOn()
     }
     LifecycleStartEffect(model) {
-        model.visible.value = true
-        onStopOrDispose { model.visible.value = false }
+        model.window(comes = true)
+        onStopOrDispose { model.window(comes = false) }
     }
     BoxWithConstraints(Modifier.fillMaxSize().background(Tint.back).pointerInput(model) { countTouches(model) }.windowInsetsPadding(WindowInsets.safeDrawing)) {
         val wide = maxWidth > maxHeight

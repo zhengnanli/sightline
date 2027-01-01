@@ -12,9 +12,9 @@ import androidx.activity.enableEdgeToEdge
 import kotlin.time.Duration.Companion.minutes
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -27,25 +27,6 @@ class MainActivity : ComponentActivity() {
         setContent { App(model) }
         resumeLocation(this, model.link)
         roomForThePicture(resources.configuration)
-    }
-
-    override fun onStart() {
-        super.onStart()
-        leaving?.cancel()
-        left?.let(model::connectTo)
-        left = null
-    }
-
-    /** With the location on, the app goes on after the user leaves it. But the camera takes the location only when no app uses it. */
-    override fun onStop() {
-        super.onStop()
-        leaving = scope.launch {
-            delay(1.minutes)
-            if (!LocationService.on) return@launch
-            model.queue.first { it.isEmpty() }
-            left = (model.link.value as? Link.On)?.host ?: return@launch
-            model.disconnect()
-        }
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
@@ -64,10 +45,28 @@ class MainActivity : ComponentActivity() {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
         /** It outlives the activity, and so does the link to the camera. */
-        val model by lazy { Model(scope).also { runBlocking { it.begin() } } }
-        var leaving: Job? = null
+        val model by lazy {
+            Model(scope).also {
+                runBlocking { it.begin() }
+                scope.launch { makeRoomForTheLocation(it) }
+            }
+        }
 
-        /** The camera that the app let go when the user left it. */
-        var left: String? = null
+        /** With the location on, the app goes on after the user leaves it. But the camera takes the location only when no app uses it. */
+        suspend fun makeRoomForTheLocation(model: Model) {
+            var left: String? = null // the camera that the app let go
+            model.visible.collectLatest { visible ->
+                if (visible) {
+                    left?.let(model::connectTo)
+                    left = null
+                } else {
+                    delay(1.minutes)
+                    if (!LocationService.on) return@collectLatest
+                    model.queue.first { it.isEmpty() }
+                    left = (model.link.value as? Link.On)?.host ?: return@collectLatest
+                    model.disconnect()
+                }
+            }
+        }
     }
 }

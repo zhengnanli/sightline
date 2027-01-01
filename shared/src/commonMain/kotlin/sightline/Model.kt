@@ -149,6 +149,7 @@ class Model(
     /** Whether the app is on the screen, and how often a finger touched it. */
     val visible = MutableStateFlow(true)
     val touches = MutableStateFlow(0)
+    private var windows = 0
 
     /** Nobody looks at the app. */
     private val idle = MutableStateFlow(false)
@@ -195,6 +196,12 @@ class Model(
                 }
         }
         scope.launch { for (change in toSave) withContext(Dispatchers.IO) { prefsFile.writeString(json.encodeToString(prefs.value)) } }
+    }
+
+    /** A window of the app comes, or goes. Android can start a new one before it stops the old one, so the last word alone does not count. */
+    fun window(comes: Boolean) {
+        windows += if (comes) 1 else -1
+        visible.value = windows > 0
     }
 
     fun change(how: (Prefs) -> Prefs) {

@@ -42,6 +42,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -612,15 +613,20 @@ class PhotosTest : Screens() {
     fun theLivePictureRestsWhenNobodyLooks() = Fake().use { fake ->
         runBlocking<Unit> {
             val model = model()
+            model.window(comes = true)
             model.connectTo("127.0.0.1:${fake.port}")
             val camera = model.connected()
             withTimeout(5.seconds) { camera.frame.first { it != null } }
-            model.visible.value = false
+            model.window(comes = true) // Android starts a new window, and then it stops the old one
+            model.window(comes = false)
+            delay(2.seconds)
+            assertEquals(false, model.resting.value, "somebody still looks at the new window")
+            model.window(comes = false)
             withTimeout(5.seconds) { camera.frame.first { it == null } }
             assertEquals(true, model.resting.value)
-            model.visible.value = true
+            model.window(comes = true)
             withTimeout(5.seconds) { camera.frame.first { it != null } }
-            model.visible.value = false
+            model.window(comes = false)
             withTimeout(5.seconds) { model.resting.first { it } }
             fake.close() // the camera goes to standby
             withTimeout(15.seconds) { model.link.first { it == Link.Working("The camera sleeps") } }
