@@ -81,6 +81,7 @@ compose.desktop.application { mainClass = "sightline.MainKt" }
 
 tasks.withType<Test> {
     maxParallelForks = 4
+    mustRunAfter(":brands:nikon:jvmTest", ":brands:canon:jvmTest", ":brands:sony:jvmTest") // those measure seconds with a real clock
     systemProperty("root", rootDir.path)
     systemProperty("java.awt.headless", "true") // the screenshots need no display
 }
