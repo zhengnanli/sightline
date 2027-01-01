@@ -153,7 +153,7 @@ fun ViewScreen(model: Model, camera: Camera, wide: Boolean) {
                     Tools(model, prefs, Tool.entries.size)
                     Box(Modifier.weight(1f).fillMaxWidth()) { windows() }
                     dial()
-                    Meter(state, live, Modifier.align(Alignment.CenterHorizontally).widthIn(max = 440.dp))
+                    if (prefs.meter) Meter(state, live, Modifier.align(Alignment.CenterHorizontally).widthIn(max = 440.dp))
                     Row(
                         Modifier.fillMaxWidth().fadeEdges(10.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp), Arrangement.spacedBy(6.dp),
                     ) { Values(state, open, onDial, set) }
@@ -184,7 +184,7 @@ fun ViewScreen(model: Model, camera: Camera, wide: Boolean) {
         Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp), Arrangement.spacedBy(8.dp)) {
             Tools(model, prefs, 5)
             dial()
-            Meter(state, live, Modifier)
+            if (prefs.meter) Meter(state, live, Modifier)
             FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), Arrangement.spacedBy(6.dp)) { Values(state, open, onDial, set) }
         }
         Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -467,50 +467,54 @@ private fun Values(state: CameraState, open: Setting?, onDial: (Setting) -> Unit
 
 /** The exposure meter of the camera, from 3 stops too dark to 3 too bright. Beside it is how much of the picture is black, and how much is clipped. */
 @Composable
-private fun Meter(state: CameraState, live: State<Live?>, modifier: Modifier) = Row(
-    modifier.fillMaxWidth().glass(12.dp, back = Tint.darkGlass).height(34.dp).padding(horizontal = 8.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically,
-) {
-    val black by remember(live) { derivedStateOf { live.value?.black ?: 0 } }
-    val clipped by remember(live) { derivedStateOf { live.value?.clipped ?: 0 } }
-    val side = @Composable { percent: Int, name: String, color: Color ->
-        Column(Modifier.width(66.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            if (percent > 0) {
-                Words("$percent%", size = 12, weight = FontWeight.SemiBold, lines = 1, color = color)
-                Words(name, size = 10, lines = 1, color = color)
+private fun Meter(state: CameraState, live: State<Live?>, modifier: Modifier) {
+    var meters by remember(state.label(Setting.Mode)) { mutableStateOf(false) } // it stays until the mode changes, because what comes and goes moves all around it
+    LaunchedEffect(state.meter != null, meters) { if (state.meter != null) meters = true }
+    if (!meters) return
+    Row(modifier.fillMaxWidth().glass(12.dp, back = Tint.darkGlass).height(34.dp).padding(horizontal = 8.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
+        val black by remember(live) { derivedStateOf { live.value?.black ?: 0 } }
+        val clipped by remember(live) { derivedStateOf { live.value?.clipped ?: 0 } }
+        val side = @Composable { percent: Int, name: String, color: Color ->
+            Column(Modifier.width(66.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                if (percent > 0) {
+                    Words("$percent%", size = 12, weight = FontWeight.SemiBold, lines = 1, color = color)
+                    Words(name, size = 10, lines = 1, color = color)
+                }
             }
         }
-    }
-    val text = rememberTextMeasurer()
-    val numbers = remember(text) { (-3..3).associateWith { text.measure(stops(it.toDouble()).dropLast(2), wordStyle(9, FontWeight.Medium, null)) } }
-    side(black, tr("black"), Color(0xFFB894FF))
-    Canvas(
-        Modifier.weight(1f).fillMaxHeight().semantics {
-            contentDescription = tr("Exposure meter")
-            stateDescription = state.meter?.let { stops(it.toDouble()) } ?: "--"
-        },
-    ) {
-        val one = (size.width - 18.dp.toPx()) / 6
-        val bottom = size.height - 5.dp.toPx()
-        fun place(stops: Float) = center.x + stops * one
-        for (third in -9..9) {
-            val long = if (third == 0) 9.dp else if (third % 3 == 0) 7.dp else 3.5.dp
-            drawLine(darkTints.ink.copy(alpha = if (third % 3 == 0) 0.9f else 0.5f), Offset(place(third / 3f), bottom - long.toPx()), Offset(place(third / 3f), bottom), 1.2.dp.toPx())
+        val tint = Tint
+        val text = rememberTextMeasurer()
+        val numbers = remember(text) { (-3..3).associateWith { text.measure(stops(it.toDouble()).dropLast(2), wordStyle(9, FontWeight.Medium, null)) } }
+        side(black, tr("black"), if (tint === lightTints) Color(0xFF6A3DC8) else Color(0xFFB894FF))
+        Canvas(
+            Modifier.weight(1f).fillMaxHeight().semantics {
+                contentDescription = tr("Exposure meter")
+                stateDescription = state.meter?.let { stops(it.toDouble()) } ?: "--"
+            },
+        ) {
+            val one = (size.width - 18.dp.toPx()) / 6
+            val bottom = size.height - 5.dp.toPx()
+            fun place(stops: Float) = center.x + stops * one
+            for (third in -9..9) {
+                val long = if (third == 0) 9.dp else if (third % 3 == 0) 7.dp else 3.5.dp
+                drawLine(tint.ink.copy(alpha = if (third % 3 == 0) 0.9f else 0.5f), Offset(place(third / 3f), bottom - long.toPx()), Offset(place(third / 3f), bottom), 1.2.dp.toPx())
+            }
+            for ((stops, number) in numbers) drawText(number, tint.dimOnGlass, Offset(place(stops.toFloat()) - number.size.width / 2, 2.dp.toPx()))
+            val meter = state.meter ?: return@Canvas
+            val right = abs(meter) < 1 / 6f
+            val color = if (right) tint.good else tint.accent
+            val end = place(meter.coerceIn(-3f, 3f))
+            val line = 4.dp.toPx()
+            drawLine(color, Offset(if (right) center.x - line else center.x, bottom), Offset(if (right) center.x + line else end, bottom), line)
+            if (abs(meter) > 3) Path().apply { // it goes on
+                val way = if (meter > 0) line else -line
+                moveTo(end, bottom - line * 1.4f)
+                lineTo(end + way * 1.8f, bottom)
+                lineTo(end, bottom + line * 1.4f)
+            }.let { drawPath(it, color) }
         }
-        for ((stops, number) in numbers) drawText(number, darkTints.dimOnGlass, Offset(place(stops.toFloat()) - number.size.width / 2, 2.dp.toPx()))
-        val meter = state.meter ?: return@Canvas
-        val right = abs(meter) < 1 / 6f
-        val color = if (right) darkTints.good else darkTints.accent
-        val end = place(meter.coerceIn(-3f, 3f))
-        val line = 4.dp.toPx()
-        drawLine(color, Offset(if (right) center.x - line else center.x, bottom), Offset(if (right) center.x + line else end, bottom), line)
-        if (abs(meter) > 3) Path().apply { // it goes on
-            val way = if (meter > 0) line else -line
-            moveTo(end, bottom - line * 1.4f)
-            lineTo(end + way * 1.8f, bottom)
-            lineTo(end, bottom + line * 1.4f)
-        }.let { drawPath(it, color) }
+        side(clipped, tr("clipped"), tint.record)
     }
-    side(clipped, tr("clipped"), darkTints.record)
 }
 
 /** Shorter names, because all values share one line. */

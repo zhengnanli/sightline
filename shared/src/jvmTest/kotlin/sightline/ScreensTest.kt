@@ -645,7 +645,7 @@ class WindowsTest : Screens() {
             mainClock.autoAdvance = false
             setContent { App(model) }
             val scope = hasContentDescription("Scope of the picture")
-            waitFor { onAllNodes(scope).fetchSemanticsNodes().isNotEmpty() }
+            waitFor("all is there") { listOf(scope, hasContentDescription("Exposure meter")).all { onAllNodes(it).fetchSemanticsNodes().isNotEmpty() } }
             val place = { onNode(scope).fetchSemanticsNode().positionInRoot }
             val home = place()
             onNode(scope).performTouchInput {

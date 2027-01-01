@@ -70,11 +70,12 @@ private fun Picture(model: Model) {
                 MenuItem(tr("Choose a .cube file"), false) { picker.launch() }
         }
     }
-    Group(tr("Exposure and focus"), tr("The zebra counts in percent of the signal of the camera, before the LUT.")) {
+    Group(tr("Exposure and focus"), tr("The zebra counts in percent of the signal of the camera, before the LUT. The exposure meter is there while the camera meters, for example in mode M.")) {
         MenuLine(tr("Zebra starts at"), "${prefs.zebra}%") { pick(model, listOf(60, 70, 80, 90, 95, 100), prefs.zebra, { "$it%" }) { copy(zebra = it) } }
         Line(tr("Peaking")) {
             Segments(listOf(1, 2, 3), prefs.peaking, { tr(peakingNames[it - 1]) }, Modifier.width(210.dp)) { level -> model.change { it.copy(peaking = level) } }
         }
+        SwitchLine(tr("Exposure meter"), null, prefs.meter) { on -> model.change { it.copy(meter = on) } }
         MenuLine(tr("Scope"), tr(prefs.scope.title)) { pick(model, Scope.entries, prefs.scope, { tr(it.title) }) { copy(scope = it) } }
     }
 }

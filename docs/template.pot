@@ -930,11 +930,15 @@ msgid "Exposure and focus"
 msgstr ""
 
 #: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
-msgid "The zebra counts in percent of the signal of the camera, before the LUT."
+msgid "The zebra counts in percent of the signal of the camera, before the LUT. The exposure meter is there while the camera meters, for example in mode M."
 msgstr ""
 
 #: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
 msgid "Zebra starts at"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Exposure meter"
 msgstr ""
 
 #: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
@@ -1027,10 +1031,6 @@ msgstr ""
 
 #: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt camera/src/commonMain/kotlin/sightline/camera/Camera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
 msgid "Color temperature"
-msgstr ""
-
-#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
-msgid "Exposure meter"
 msgstr ""
 
 #: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt

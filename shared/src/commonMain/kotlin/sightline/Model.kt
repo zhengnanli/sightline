@@ -92,6 +92,7 @@ data class Prefs(
     val lut: String? = null,
     val scope: Scope = Scope.Waveform,
     val zebra: Int = 95,
+    val meter: Boolean = true,
     /** How many seconds the shutter button waits. */
     val timer: Int = 0,
     val peaking: Int = 2,
