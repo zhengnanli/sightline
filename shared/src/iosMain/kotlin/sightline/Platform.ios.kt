@@ -2,11 +2,14 @@ package sightline
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.uikit.LocalUIViewController
 import io.github.vinceglb.filekit.FileKit
 import io.github.vinceglb.filekit.PlatformFile
 import io.github.vinceglb.filekit.dialogs.shareFile
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.cinterop.ByteVar
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.allocArray
@@ -17,6 +20,7 @@ import kotlinx.cinterop.ptr
 import kotlinx.cinterop.reinterpret
 import kotlinx.cinterop.toKString
 import kotlinx.cinterop.value
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.io.IOException
 import platform.Foundation.NSHTTPURLResponse
@@ -26,6 +30,7 @@ import platform.Foundation.NSURLRequestUseProtocolCachePolicy
 import platform.Foundation.NSURLSession
 import platform.Foundation.dataTaskWithRequest
 import platform.UIKit.UIApplication
+import platform.UIKit.UIUserInterfaceStyle
 import platform.darwin.freeifaddrs
 import platform.darwin.getifaddrs
 import platform.darwin.ifaddrs
@@ -70,6 +75,19 @@ actual suspend fun download(url: String): ByteArray = suspendCancellableCoroutin
 actual fun KeepScreenOn() = DisposableEffect(Unit) {
     UIApplication.sharedApplication.idleTimerDisabled = true
     onDispose { UIApplication.sharedApplication.idleTimerDisabled = false }
+}
+
+@Composable
+actual fun SystemParts(dark: Boolean?) {
+    val controller = LocalUIViewController.current
+    LaunchedEffect(controller, dark) {
+        while (controller.view.window == null) delay(20.milliseconds) // at the start, the screens are there before the window
+        controller.view.window?.overrideUserInterfaceStyle = when (dark) {
+            null -> UIUserInterfaceStyle.UIUserInterfaceStyleUnspecified
+            true -> UIUserInterfaceStyle.UIUserInterfaceStyleDark
+            false -> UIUserInterfaceStyle.UIUserInterfaceStyleLight
+        }
+    }
 }
 
 @Composable

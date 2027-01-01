@@ -6,7 +6,7 @@ import SwiftUI
 struct SightlineApp: App {
     var body: some Scene {
         WindowGroup {
-            Screens().ignoresSafeArea().persistentSystemOverlays(.hidden).preferredColorScheme(.dark)
+            Screens().ignoresSafeArea().persistentSystemOverlays(.hidden)
         }
     }
 }

@@ -167,7 +167,7 @@ private fun ColumnScope.Stage(
         Box(Modifier.aspectRatio(subject?.photo?.run { width / height.toFloat() } ?: 1.5f)) {
             val now = live?.value?.takeIf { onLive }?.let { Subject(it.picture, camera?.state?.collectAsState()?.value?.look) } ?: subject
             if (now != null) Compared(now, chosen.recipe)
-            RoundButton(Icons.close, "Close the preview", Modifier.align(Alignment.TopEnd).padding(8.dp), onClick = onClose)
+            OnPicture { RoundButton(Icons.close, "Close the preview", Modifier.align(Alignment.TopEnd).padding(8.dp), onClick = onClose) }
         }
         Facts(chosen.recipe.name, chosen.words, chosen.recipe.about)
         Buttons {
@@ -219,7 +219,7 @@ private fun Photos(stock: List<Subject>, live: Subject?, now: Int?, camera: Bool
         Alignment.Center,
     ) {
         photo?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
-        if (new == null) Words("Live", Modifier.clip(CircleShape).background(Color.Black.copy(alpha = 0.55f)).padding(horizontal = 8.dp, vertical = 1.dp), size = 12, weight = FontWeight.SemiBold)
+        if (new == null) Words("Live", Modifier.clip(CircleShape).background(Color.Black.copy(alpha = 0.55f)).padding(horizontal = 8.dp, vertical = 1.dp), size = 12, color = Color.White, weight = FontWeight.SemiBold)
     }
     if (camera) Pick(live?.photo, "Show the recipes on the live picture", now == null, null)
     stock.forEachIndexed { at, one -> Pick(one.photo, "Show the recipes on the photo ${STOCK[at]}", now == at, at) }
@@ -262,7 +262,7 @@ private fun Compared(subject: Subject, recipe: Recipe) {
     }
     Row(Modifier.fillMaxSize().padding(8.dp), Arrangement.SpaceBetween, Alignment.Bottom) {
         for ((side, seen) in listOf("Original" to (line > 0.25f), "Simulated" to (line < 0.75f))) {
-            Words(side, Modifier.alpha(if (seen) 1f else 0f).clip(CircleShape).background(Color.Black.copy(alpha = 0.55f)).padding(horizontal = 10.dp, vertical = 4.dp), size = 12)
+            Words(side, Modifier.alpha(if (seen) 1f else 0f).clip(CircleShape).background(Color.Black.copy(alpha = 0.55f)).padding(horizontal = 10.dp, vertical = 4.dp), size = 12, color = Color.White)
         }
     }
 }
@@ -281,7 +281,7 @@ private fun Buttons(content: @Composable () -> Unit) = Row(horizontalArrangement
 private fun TryIt(state: CameraState, slotName: (Int) -> String, onPick: (Int) -> Unit) = Box(
     Modifier.menu {
         state.recipes.mapIndexed { slot, old -> MenuItem("${slotName(slot)}  " + (old?.let { "replaces ${it.name}" } ?: "is empty"), false) { onPick(slot) } }
-    }.clip(CircleShape).background(Tint.accent).heightIn(min = 46.dp).padding(horizontal = 20.dp),
+    }.clip(CircleShape).background(Tint.fill).heightIn(min = 46.dp).padding(horizontal = 20.dp),
     Alignment.Center,
 ) { Words("Try on the camera", color = Color.Black, weight = FontWeight.SemiBold, lines = 1) }
 

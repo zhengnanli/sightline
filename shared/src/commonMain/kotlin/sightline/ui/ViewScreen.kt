@@ -266,7 +266,7 @@ internal fun Picture(
     )
     Canvas(
         modifier.aspectRatio(picture.width * prefs.squeeze / picture.height)
-            .then(if (state.recording) Modifier.border(2.dp, Tint.record) else Modifier)
+            .then(if (state.recording) Modifier.border(2.dp, darkTints.record) else Modifier)
             .semantics { contentDescription = "Live picture. Tap to focus" }
             .pointerInput(camera) {
                 detectTapGestures { model.act { camera.focusAt(it.x / size.width, it.y / size.height) } }
@@ -279,7 +279,7 @@ internal fun Picture(
         if (Tool.Grid in prefs.tools) grid()
         if (Tool.Level in prefs.tools) now.frame.roll?.let { level(it) }
         for (box in now.frame.boxes) drawRect(
-            if (now.frame.inFocus) Tint.good else Tint.ink,
+            if (now.frame.inFocus) darkTints.good else darkTints.ink,
             Offset((box.x - box.width / 2) * size.width, (box.y - box.height / 2) * size.height),
             Size(box.width * size.width, box.height * size.height), style = Stroke(1.6.dp.toPx()),
         )
@@ -294,7 +294,7 @@ private fun DrawScope.frameLines(ratio: Float) {
     val bar = if (wider) Size(size.width, corner.y) else Size(corner.x, size.height)
     drawRect(mask, size = bar)
     drawRect(mask, if (wider) Offset(0f, corner.y + inner.height) else Offset(corner.x + inner.width, 0f), bar)
-    drawRect(Tint.ink.copy(alpha = 0.8f), corner, inner, style = Stroke(1.dp.toPx()))
+    drawRect(darkTints.ink.copy(alpha = 0.8f), corner, inner, style = Stroke(1.dp.toPx()))
 }
 
 private fun DrawScope.grid() {
@@ -307,7 +307,7 @@ private fun DrawScope.grid() {
 
 /** The line stays with the horizon. The short marks are the camera. */
 private fun DrawScope.level(roll: Float) {
-    val color = if (abs(roll) < 0.5f) Tint.good else Tint.accent
+    val color = if (abs(roll) < 0.5f) darkTints.good else darkTints.accent
     val inside = 46.dp.toPx()
     val outside = 110.dp.toPx()
     val mark = { ink: Color, from: Offset, to: Offset -> // with an edge, for bright pictures
@@ -315,7 +315,7 @@ private fun DrawScope.level(roll: Float) {
         drawLine(ink, from, to, 2.dp.toPx())
     }
     for (side in listOf(-1, 1)) {
-        mark(Tint.ink, center + Offset(side * (outside + 4.dp.toPx()), 0f), center + Offset(side * (outside + 16.dp.toPx()), 0f))
+        mark(darkTints.ink, center + Offset(side * (outside + 4.dp.toPx()), 0f), center + Offset(side * (outside + 16.dp.toPx()), 0f))
         rotate(-roll) { mark(color, center + Offset(side * inside, 0f), center + Offset(side * outside, 0f)) }
     }
 }
@@ -405,11 +405,11 @@ private fun Sound(live: State<Live?>, modifier: Modifier) {
             val x = if (side == 0) 0f else size.width - wide
             val steps = 14
             for (step in 0 until steps) if (sound[side] * steps > step) drawRect(
-                if (step >= 12) Tint.record else if (step >= 10) Tint.accent else Tint.good,
+                if (step >= 12) darkTints.record else if (step >= 10) darkTints.accent else darkTints.good,
                 Offset(x, size.height * (steps - 1 - step) / steps + 1), Size(wide, size.height / steps - 2),
             )
             val peak = size.height * (1 - sound[2 + side])
-            drawRect(Tint.ink, Offset(x, peak), Size(wide, 1.6.dp.toPx()))
+            drawRect(darkTints.ink, Offset(x, peak), Size(wide, 1.6.dp.toPx()))
         }
     }
 }
@@ -458,9 +458,9 @@ private fun Battery(percent: Int) = Row(horizontalArrangement = Arrangement.spac
     Canvas(Modifier.size(24.dp, 11.dp).semantics { contentDescription = "Battery" }) {
         val one = 1.dp.toPx()
         val case = Size(size.width - 2.5f * one, size.height)
-        drawRoundRect(Tint.dim, Offset(one / 2, one / 2), Size(case.width - one, case.height - one), CornerRadius(3 * one), style = Stroke(one))
-        drawRoundRect(Tint.dim, Offset(size.width - 1.5f * one, size.height * 0.33f), Size(1.5f * one, size.height * 0.34f), CornerRadius(one))
-        val color = if (percent <= 15) Tint.record else Tint.ink
+        drawRoundRect(darkTints.dim, Offset(one / 2, one / 2), Size(case.width - one, case.height - one), CornerRadius(3 * one), style = Stroke(one))
+        drawRoundRect(darkTints.dim, Offset(size.width - 1.5f * one, size.height * 0.33f), Size(1.5f * one, size.height * 0.34f), CornerRadius(one))
+        val color = if (percent <= 15) darkTints.record else darkTints.ink
         drawRoundRect(color, Offset(2 * one, 2 * one), Size((case.width - 4 * one) * percent / 100, case.height - 4 * one), CornerRadius(1.5f * one))
     }
     Words("$percent%", size = 12, color = Tint.dim, lines = 1)

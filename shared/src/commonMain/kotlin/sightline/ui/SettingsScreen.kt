@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import io.github.vinceglb.filekit.dialogs.compose.rememberFilePickerLauncher
 import io.github.vinceglb.filekit.name
+import sightline.Appearance
 import sightline.Model
 import sightline.Prefs
 import sightline.camera.LiveQuality
@@ -46,6 +47,11 @@ fun Page(title: String, vararg columns: @Composable () -> Unit) = BoxWithConstra
 private fun Picture(model: Model) {
     val prefs by model.prefs.collectAsState()
     val picker = rememberFilePickerLauncher { file -> if (file != null) model.addLut(file, file.name) }
+    Group("Appearance", "The live picture, the photos and the editor stay dark, because a bright frame changes how the eye sees a picture.") {
+        Line("Colors") {
+            Segments(Appearance.entries, prefs.appearance, { it.name }, Modifier.width(210.dp)) { new -> model.change { it.copy(appearance = new) } }
+        }
+    }
     Group("Color", "The LUT of Sightline turns N-Log into Rec.709. Your own .cube file applies to all pictures.") {
         MenuLine("LUT", prefs.lut ?: OWN_LUT) {
             listOf(MenuItem(OWN_LUT, prefs.lut == null) { model.change { it.copy(lut = null) } }) +

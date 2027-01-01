@@ -74,6 +74,9 @@ data class SavedCamera(val host: String, val name: String)
 @Serializable
 data class Place(val x: Float, val y: Float)
 
+/** The live picture, the photos and the editor are always dark. */
+enum class Appearance { System, Light, Dark }
+
 /** What the app remembers. */
 @Serializable
 data class Prefs(
@@ -92,6 +95,7 @@ data class Prefs(
     /** Minutes without a touch until the live picture rests, or 0 for never. */
     val restAfter: Int = 2,
     val getMarked: Boolean = false,
+    val appearance: Appearance = Appearance.System,
     /** How large the pictures in the gallery are, from -2 to 2. */
     val tiles: Int = 0,
     /** The small windows that the user moved. */

@@ -5,6 +5,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -30,28 +33,43 @@ import sightline.camera.Setting
 import sightline.resources.Res
 import sightline.resources.lens
 
-/** The dark colors of iOS. The grays are almost neutral, so that the eye sees the colors of the picture as they are. */
-object Tint {
-    val back = Color.Black
-    val panel = Color(0xFF1C1C1E)
-    val raised = Color(0xFF2C2C2E)
-    val thumb = Color(0xFF636366)
-    val line = Color(0xFF38383A)
-    val ink = Color.White
-    val dim = Color(0xFF98989F)
-    val accent = Color(0xFFFFD60A)
-    val record = Color(0xFFFF453A)
-    val good = Color(0xFF30D158)
-
+/** The colors of the screens. The grays are almost neutral, so that the eye sees the colors of the picture as they are. */
+class Tints(
+    val back: Color, val panel: Color, val raised: Color, val line: Color,
+    /** The choice in a row of choices. */
+    val thumb: Color,
+    val ink: Color, val dim: Color, val faint: Color,
+    /** For words, lines and icons. [fill] is the ground of the main button, with black words on it. */
+    val accent: Color, val fill: Color,
+    val record: Color, val good: Color,
     /** Behind text on the picture, with a fine edge. */
-    val glass = Color(0x8C000000)
-    val darkGlass = Color(0xAD000000)
-    val edge = Color(0x47FFFFFF)
-    val dimOnGlass = Color(0xCCFFFFFF)
-
+    val glass: Color, val darkGlass: Color, val edge: Color, val dimOnGlass: Color,
     /** What floats above a screen: menus, notes and bars. */
-    val bar = Color(0xF52C2C2E)
-}
+    val bar: Color,
+)
+
+/** The dark colors of iOS. The live picture, the photos and the editor always have them: a bright frame changes how the eye sees a picture. */
+val darkTints = Tints(
+    back = Color.Black, panel = Color(0xFF1C1C1E), raised = Color(0xFF2C2C2E), line = Color(0xFF38383A), thumb = Color(0xFF636366),
+    ink = Color.White, dim = Color(0xFF98989F), faint = Color(0xFF636366), accent = Color(0xFFFFD60A), fill = Color(0xFFFFD60A),
+    record = Color(0xFFFF453A), good = Color(0xFF30D158),
+    glass = Color(0x8C000000), darkGlass = Color(0xAD000000), edge = Color(0x47FFFFFF), dimOnGlass = Color(0xCCFFFFFF), bar = Color(0xF52C2C2E),
+)
+
+/** The light colors of iOS. Words in yellow would be too pale on white, so they are brown. */
+val lightTints = Tints(
+    back = Color(0xFFF2F2F7), panel = Color.White, raised = Color(0xFFE5E5EA), line = Color(0xFFDCDCE0), thumb = Color.White,
+    ink = Color.Black, dim = Color(0xFF636366), faint = Color(0xFFAEAEB2), accent = Color(0xFF855800), fill = Color(0xFFFFD60A),
+    record = Color(0xFFD70015), good = Color(0xFF1E7A34),
+    glass = Color(0xD9FFFFFF), darkGlass = Color(0xF2FFFFFF), edge = Color(0x29000000), dimOnGlass = Color(0xFF636366), bar = Color(0xFAFFFFFF),
+)
+
+val LocalTint = staticCompositionLocalOf { darkTints }
+val Tint: Tints @Composable @ReadOnlyComposable get() = LocalTint.current
+
+/** What lies on a picture. */
+@Composable
+fun OnPicture(content: @Composable () -> Unit) = CompositionLocalProvider(LocalTint provides darkTints, content = content)
 
 /** The font is the one of the system, so it is San Francisco on an iPhone. With [shrink], long words get smaller letters. */
 @Composable

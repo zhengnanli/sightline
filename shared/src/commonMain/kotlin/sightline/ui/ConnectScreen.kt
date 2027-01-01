@@ -88,7 +88,7 @@ private fun Find(model: Model, onForget: (SavedCamera) -> Unit) {
             decorator = { field ->
                 Row(Modifier.heightIn(min = 50.dp).padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.weight(1f)) {
-                        if (address.text.isEmpty()) Words("192.168.1.10", color = Tint.thumb, lines = 1)
+                        if (address.text.isEmpty()) Words("192.168.1.10", color = Tint.faint, lines = 1)
                         field()
                     }
                     if (address.text.isNotBlank()) WordButton("Connect") { connect() }
@@ -102,7 +102,7 @@ private fun Find(model: Model, onForget: (SavedCamera) -> Unit) {
 private fun CameraLine(camera: SavedCamera, about: String, onForget: ((SavedCamera) -> Unit)?, onClick: () -> Unit) =
     Line(camera.name, Modifier.tap(onClick = onClick), camera.host) {
         Words(about, size = 15, color = if (about == "Found") Tint.good else Tint.dim)
-        if (onForget == null) Glyph(Icons.forward, null, size = 16.dp, color = Tint.thumb)
+        if (onForget == null) Glyph(Icons.forward, null, size = 16.dp, color = Tint.faint)
         else Box(Modifier.tap { onForget(camera) }.size(40.dp), Alignment.Center) { Glyph(Icons.trash, "Forget ${camera.name}", size = 19.dp, color = Tint.dim) }
     }
 

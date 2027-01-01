@@ -229,16 +229,16 @@ private fun Thumb(
     ) {
         thumbs[file.id]?.let { Image(it, file.name, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
         if (!file.jpeg && !small) Row(
-            Modifier.align(Alignment.BottomStart).padding(5.dp).clip(RoundedCornerShape(5.dp)).background(Tint.glass).padding(horizontal = 5.dp, vertical = 1.dp),
+            Modifier.align(Alignment.BottomStart).padding(5.dp).clip(RoundedCornerShape(5.dp)).background(darkTints.glass).padding(horizontal = 5.dp, vertical = 1.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (file.video) Glyph(Icons.play, null, size = 13.dp)
-            Words(file.kind, size = 11, weight = FontWeight.SemiBold)
+            if (file.video) Glyph(Icons.play, null, size = 13.dp, color = Color.White)
+            Words(file.kind, size = 11, color = Color.White, weight = FontWeight.SemiBold)
         }
-        if (saved) Dot(Tint.good, 18.dp, Modifier.align(Alignment.TopEnd).padding(1.dp)) { Glyph(Icons.check, "On the phone", size = 12.dp, color = Color.Black) }
-        else if (waiting) Dot(Tint.accent, 12.dp, Modifier.align(Alignment.TopEnd).padding(2.dp))
+        if (saved) Dot(darkTints.good, 18.dp, Modifier.align(Alignment.TopEnd).padding(1.dp)) { Glyph(Icons.check, "On the phone", size = 12.dp, color = Color.Black) }
+        else if (waiting) Dot(Tint.fill, 12.dp, Modifier.align(Alignment.TopEnd).padding(2.dp))
         if (selected) Box(Modifier.fillMaxSize().background(Color.White.copy(alpha = 0.3f))) {
-            Dot(Tint.accent, 24.dp, Modifier.align(Alignment.BottomEnd).padding(1.dp)) { Glyph(Icons.check, "Selected", size = 16.dp, color = Color.Black) }
+            Dot(Tint.fill, 24.dp, Modifier.align(Alignment.BottomEnd).padding(1.dp)) { Glyph(Icons.check, "Selected", size = 16.dp, color = Color.Black) }
         }
     }
 }
@@ -276,7 +276,7 @@ private fun Copying(model: Model, queue: List<CameraFile>, modifier: Modifier) {
     Row(modifier.padding(start = 20.dp, end = 7.dp, top = 7.dp, bottom = 7.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
         Column(Modifier.weight(1f), Arrangement.spacedBy(6.dp)) {
             Words(if (queue.size == 1) queue[0].name else "${queue[0].name} and ${queue.size - 1} more", size = 14, weight = FontWeight.Medium, lines = 1)
-            Box(Modifier.fillMaxWidth().height(4.dp).clip(CircleShape).background(Tint.thumb)) {
+            Box(Modifier.fillMaxWidth().height(4.dp).clip(CircleShape).background(Tint.faint)) {
                 Box(Modifier.fillMaxWidth(progress).height(4.dp).background(Tint.accent))
             }
         }
@@ -347,7 +347,7 @@ private fun Zoomable(picture: ImageBitmap?, name: String, focus: FocusBox?, chec
             val corner = center + at - Offset(size.width / 2, size.height / 2)
             drawImage(picture, dstOffset = corner.round(), dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()), filterQuality = FilterQuality.Medium)
             if (checked && focus != null) drawRect(
-                Tint.accent, corner + Offset((focus.x - focus.width / 2) * size.width, (focus.y - focus.height / 2) * size.height),
+                darkTints.accent, corner + Offset((focus.x - focus.width / 2) * size.width, (focus.y - focus.height / 2) * size.height),
                 Size(focus.width * size.width, focus.height * size.height), style = Stroke(1.2.dp.toPx()),
             )
         }

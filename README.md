@@ -51,6 +51,7 @@ compared.
 | **Connect** | Finds cameras in the network, pairs, and connects again when the link breaks. One switch copies all photos that you give stars on the camera |
 | **Location** | The phone sends its place to a Nikon over Bluetooth while you do not use the app (Android, see below) |
 | **Power** | Without a touch for two minutes, the live picture stops, and the app asks the camera nothing |
+| **Light and dark** | The app follows the phone, or you choose one under Settings. The live picture, the photos and the editor are always dark |
 
 ## State
 

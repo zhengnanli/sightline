@@ -7,6 +7,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -27,6 +28,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,11 +51,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.delay
+import sightline.Appearance
 import sightline.KeepScreenOn
 import sightline.Link
 import sightline.Model
 import sightline.Note
 import sightline.Screen
+import sightline.SystemParts
+import sightline.camera.Camera
 import sightline.camera.CameraFile
 
 private val Screen.icon: ImageVector get() = when (this) {
@@ -66,12 +71,26 @@ private val Screen.icon: ImageVector get() = when (this) {
 }
 
 @Composable
-fun App(model: Model) = CompositionLocalProvider(LocalMenu provides remember { mutableStateOf(null) }) {
+fun App(model: Model) {
+    val prefs by model.prefs.collectAsState()
     val screen by model.screen.collectAsState()
     val link by model.link.collectAsState()
     val camera = (link as? Link.On)?.camera
-    var photos by remember(camera) { mutableStateOf<Photos?>(null) }
-    var edited by remember { mutableStateOf<CameraFile?>(null) }
+    val photos = remember(camera) { mutableStateOf<Photos?>(null) }
+    val edited = remember { mutableStateOf<CameraFile?>(null) }
+    val monitor = screen == Screen.View && camera != null
+    val dark = if (prefs.appearance == Appearance.System) null else prefs.appearance == Appearance.Dark
+    SystemParts(if (monitor || photos.value != null || edited.value != null) true else dark)
+    CompositionLocalProvider(
+        LocalMenu provides remember { mutableStateOf(null) },
+        LocalTint provides if (monitor || (dark ?: isSystemInDarkTheme())) darkTints else lightTints,
+    ) { Screens(model, screen, link, camera, photos, edited) }
+}
+
+@Composable
+private fun Screens(model: Model, screen: Screen, link: Link, camera: Camera?, openPhotos: MutableState<Photos?>, openEditor: MutableState<CameraFile?>) {
+    var photos by openPhotos
+    var edited by openEditor
     if (camera != null) {
         val resting by model.resting.collectAsState()
         if (!resting) KeepScreenOn()
@@ -105,8 +124,10 @@ fun App(model: Model) = CompositionLocalProvider(LocalMenu provides remember { m
                 for (item in Screen.entries) Tab(item, item == screen, Modifier.weight(1f).fillMaxHeight()) { model.screen.value = item }
             }
         }
-        photos?.let { PhotoScreen(model, it, onEdit = { file -> edited = file }) { photos = null } }
-        edited?.let { file -> EditScreen(model, model.phone!!, file) { edited = null } }
+        OnPicture {
+            photos?.let { PhotoScreen(model, it, onEdit = { file -> edited = file }) { photos = null } }
+            edited?.let { file -> EditScreen(model, model.phone!!, file) { edited = null } }
+        }
         Banner(model, Modifier.align(Alignment.TopCenter).padding(top = 8.dp))
     }
     MenuLayer(clear = screen == Screen.View) // it covers the whole window

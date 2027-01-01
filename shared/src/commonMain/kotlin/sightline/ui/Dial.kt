@@ -112,11 +112,12 @@ fun Dial(setting: SettingState, modifier: Modifier = Modifier, font: FontFamily?
         val widest = remember(measurer, font) {
             setting.choices.filter { !it.long }.maxOfOrNull { measurer.measure(it.label, wordStyle(19, FontWeight.Bold, font)).size.width } ?: 0
         }
+        val tint = Tint
         val step = with(LocalDensity.current) { maxOf(STEP, widest.toDp() + 10.dp) }
 
         BoxWithConstraints(modifier.height(62.dp).fadeEdges(90.dp).drawWithContent {
             drawContent()
-            mark()
+            mark(tint.accent)
         }) {
             LazyRow(
                 state = list, flingBehavior = rememberSnapFlingBehavior(list),
@@ -126,7 +127,7 @@ fun Dial(setting: SettingState, modifier: Modifier = Modifier, font: FontFamily?
                     val here = index == middle
                     Box(
                         Modifier.width(step).fillMaxHeight().clickable(null, null) { scope.launch { goTo(index, Mover.Tap) } }
-                            .drawBehind { notches(here) }.padding(bottom = 8.dp),
+                            .drawBehind { notches(here, tint) }.padding(bottom = 8.dp),
                         Alignment.BottomCenter,
                     ) {
                         Words(
@@ -142,18 +143,18 @@ fun Dial(setting: SettingState, modifier: Modifier = Modifier, font: FontFamily?
 /** Words get two lines. */
 private val Choice.long get() = label.length > 7
 
-private fun DrawScope.notches(here: Boolean) {
+private fun DrawScope.notches(here: Boolean, tint: Tints) {
     for (part in 0..4) {
         val x = size.width * (part + 0.5f) / 5
         val main = part == 2
         drawLine(
-            if (main && here) Tint.accent else Color.White.copy(alpha = if (main) 0.8f else 0.35f),
+            if (main && here) tint.accent else tint.ink.copy(alpha = if (main) 0.8f else 0.35f),
             Offset(x, 10.dp.toPx()), Offset(x, (if (main) 21 else 16).dp.toPx()), (if (main) 1.6f else 1f).dp.toPx(),
         )
     }
 }
 
-private fun DrawScope.mark() {
+private fun DrawScope.mark(color: Color) {
     val half = 5.dp.toPx()
     val path = Path().apply {
         moveTo(center.x - half, 0f)
@@ -161,5 +162,5 @@ private fun DrawScope.mark() {
         lineTo(center.x, half * 1.4f)
         close()
     }
-    drawPath(path, Tint.accent)
+    drawPath(path, color)
 }

@@ -17,7 +17,7 @@
         android:allowBackup="false"
         android:icon="@mipmap/icon"
         android:label="Sightline"
-        android:theme="@style/Dark">
+        android:theme="@style/App">
         <activity
             android:name="sightline.MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|density|uiMode"

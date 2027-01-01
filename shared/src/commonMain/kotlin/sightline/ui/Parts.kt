@@ -91,6 +91,7 @@ fun Modifier.fadeEdges(edge: Dp = 18.dp) = graphicsLayer(compositingStrategy = C
 }
 
 /** The ground of a control on the picture. */
+@Composable
 fun Modifier.glass(round: Dp, edge: Color = Tint.edge, back: Color = Tint.glass) =
     clip(RoundedCornerShape(round)).background(back).border(0.7.dp, edge, RoundedCornerShape(round))
 
@@ -103,7 +104,7 @@ enum class Weight { Main, Quiet, Danger }
 fun Push(text: String, modifier: Modifier = Modifier, weight: Weight = Weight.Quiet, enabled: Boolean = true, onClick: () -> Unit) {
     val main = weight == Weight.Main && enabled
     Box(
-        modifier.tap(enabled, onClick = onClick).clip(CircleShape).background(if (main) Tint.accent else Tint.raised)
+        modifier.tap(enabled, onClick = onClick).clip(CircleShape).background(if (main) Tint.fill else Tint.raised)
             .heightIn(min = 46.dp).padding(horizontal = 20.dp),
         Alignment.Center,
     ) { Words(text, color = if (!enabled) Tint.dim else if (main) Color.Black else if (weight == Weight.Danger) Tint.record else Tint.ink, weight = FontWeight.SemiBold, align = TextAlign.Center, lines = 1) }
@@ -168,7 +169,11 @@ fun Line(
 }
 
 /** The thin line that parts a row from the one above. */
-fun Modifier.line() = drawBehind { drawLine(Tint.line, Offset(16.dp.toPx(), 0f), Offset(size.width - 16.dp.toPx(), 0f), 1.dp.toPx()) }
+@Composable
+fun Modifier.line(): Modifier {
+    val color = Tint.line
+    return drawBehind { drawLine(color, Offset(16.dp.toPx(), 0f), Offset(size.width - 16.dp.toPx(), 0f), 1.dp.toPx()) }
+}
 
 @Composable
 fun SwitchLine(title: String, about: String?, on: Boolean, enabled: Boolean = true, onChange: (Boolean) -> Unit) =

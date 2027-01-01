@@ -44,6 +44,9 @@ actual suspend fun download(url: String): ByteArray = withContext(Dispatchers.IO
 actual fun KeepScreenOn() {}
 
 @Composable
+actual fun SystemParts(dark: Boolean?) {}
+
+@Composable
 actual fun OnBack(run: () -> Unit) {}
 
 @Composable

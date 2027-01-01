@@ -53,6 +53,7 @@ import sightline.ui.App
 /** Runs the whole app without a window against tools/fake_zf.py, and saves its screens in shared/build/screens. The classes run side by side. */
 abstract class Screens {
     protected val folder = createTempDirectory("sightline").toFile()
+    protected open val appearance = Appearance.Dark
     protected val livePicture = "Live picture. Tap to focus"
     protected val photos = java.util.concurrent.CopyOnWriteArrayList<String>()
     protected val phone = FolderAlbum(createTempDirectory("sightline-phone").toFile())
@@ -71,7 +72,7 @@ abstract class Screens {
         return Model(scope, PlatformFile(folder), phone = phone, save = {
             photos += it.name
             File(folder, it.name).copyTo(File(phone.folder, it.name))
-        }, share = share).also { runBlocking { it.begin() } }
+        }, share = share).also { runBlocking { it.begin() } }.also { it.change { old -> old.copy(appearance = appearance) } }
     }
 
     protected inner class Phone(model: Model, wide: Boolean) : AutoCloseable {
@@ -130,8 +131,8 @@ abstract class Screens {
         javax.imageio.ImageIO.write(onRoot().captureToImage().toAwtImage(), "png", File(out, "$name.png"))
     }
 
-    protected fun screens(wide: Boolean) = runBlocking<Unit> {
-        val form = if (wide) "wide" else "tall"
+    protected fun screens(wide: Boolean, name: String = if (wide) "wide" else "tall") = runBlocking<Unit> {
+        val form = name
         Fake().use { fake ->
             val model = model()
             Phone(model, wide).use { phone ->
@@ -162,6 +163,14 @@ abstract class Screens {
 class WideScreensTest : Screens() {
     @Test
     fun wide() = screens(wide = true)
+}
+
+/** The same screens with the light colors. */
+class LightScreensTest : Screens() {
+    override val appearance = Appearance.Light
+
+    @Test
+    fun light() = screens(wide = false, name = "light")
 }
 
 class TallScreensTest : Screens() {
