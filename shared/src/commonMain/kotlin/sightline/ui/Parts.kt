@@ -71,6 +71,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import sightline.OnBack
+import sightline.tr
 
 // The parts of iOS that the screens are made of
 
@@ -135,7 +136,7 @@ fun Ask(title: String, about: String, onClose: () -> Unit, answers: @Composable 
             Words(title, size = 18, weight = FontWeight.SemiBold, align = TextAlign.Center)
             Words(about, Modifier.padding(bottom = 6.dp), size = 14, color = Tint.dim, align = TextAlign.Center)
             answers(Modifier.fillMaxWidth())
-            Push("Keep", Modifier.fillMaxWidth(), onClick = onClose)
+            Push(tr("Keep"), Modifier.fillMaxWidth(), onClick = onClose)
         }
     }
 }
@@ -234,7 +235,7 @@ fun MenuLayer(clear: Boolean) {
     val grown = remember(menu) { Animatable(0f) }
     LaunchedEffect(menu) { grown.animateTo(1f, spring(0.82f, 500f)) }
     val rowHeight = 44.dp
-    BoxWithConstraints(Modifier.fillMaxSize().pointerInput(menu) { detectTapGestures { close() } }.semantics { contentDescription = "Close the menu" }) {
+    BoxWithConstraints(Modifier.fillMaxSize().pointerInput(menu) { detectTapGestures { close() } }.semantics { contentDescription = tr("Close the menu") }) {
         val room = maxHeight - 24.dp
         val down = menu.at.center.y < constraints.maxHeight / 2 // where there is more room
         Box(

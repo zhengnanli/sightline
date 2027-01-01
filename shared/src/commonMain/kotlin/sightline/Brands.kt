@@ -11,3 +11,4 @@ val makers = brands.map { it.maker }
 
 /** The collection of the app has recipes of this kind. */
 val recipeFiles = brands.firstNotNullOf { it.recipes }
+val recipeMaker = brands.first { it.recipes != null }.name

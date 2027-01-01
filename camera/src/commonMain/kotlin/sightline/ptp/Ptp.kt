@@ -60,8 +60,12 @@ suspend fun PtpLink.must(op: Int, vararg params: Long, data: ByteArray? = null):
 class DeviceInfo(
     val operations: Set<Int>, val maker: String, val model: String, val firmware: String,
 ) {
-    /** The model in the words for the user. */
-    val name get() = model.replace('_', ' ').trim()
+    /** The maker and the model in the words for the user. A Canon has its maker in the model already. */
+    val name: String get() {
+        val own = model.replace('_', ' ').trim()
+        val who = maker.substringBefore(' ').substringBefore('.')
+        return if (own.startsWith(who, ignoreCase = true)) own else "$who $own"
+    }
 
     companion object {
         fun parse(data: ByteArray): DeviceInfo = with(Reader(data)) {

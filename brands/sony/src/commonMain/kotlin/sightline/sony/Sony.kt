@@ -24,7 +24,7 @@ object Sony : Brand {
     /** Three steps, with a question about the version before the last. The older cameras know only version 200. */
     override suspend fun start(link: PtpLink, device: DeviceInfo): Camera {
         if (listOf(SonyOp.Connect, SonyOp.GetExtDeviceInfo, SonyOp.GetAllProps).any { it !in device.operations }) {
-            throw CameraMessage("The ${device.model} does not let a phone control it this way. Turn on PC Remote in its Network menu")
+            throw CameraMessage("The %1 does not let a phone control it this way. Turn on PC Remote in its Network menu", device.name)
         }
         link.must(SonyOp.Connect, 1, 0, 0)
         link.must(SonyOp.Connect, 2, 0, 0)

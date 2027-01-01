@@ -1,0 +1,4 @@
+/* tools/languages.py makes this file */
+NSLocalNetworkUsageDescription = "Sightline praat met je camera via het lokale netwerk.";
+NSPhotoLibraryAddUsageDescription = "Sightline zet de bestanden die je op de camera kiest in je foto's.";
+NSPhotoLibraryUsageDescription = "Sightline zet de bestanden die je op de camera kiest in je foto's, en toont, bewerkt en verwijdert alleen die.";

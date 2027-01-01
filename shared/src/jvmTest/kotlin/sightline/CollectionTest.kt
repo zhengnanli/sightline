@@ -6,7 +6,6 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.percentOffset
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.runDesktopComposeUiTest
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.swipeUp
 import io.github.vinceglb.filekit.PlatformFile
@@ -46,7 +45,7 @@ class CollectionTest : Screens() {
         val model = model()
         model.connectTo("127.0.0.1:${fake.port}")
         val camera = runBlocking { model.connected() }
-        runDesktopComposeUiTest(480, 1040, testTimeout = 40.seconds) {
+        window(480, 1040, 40.seconds) {
             mainClock.autoAdvance = false
             setContent { App(model) }
             val live = hasContentDescription("Show the recipes on the live picture")
@@ -75,7 +74,7 @@ class CollectionTest : Screens() {
         val shared = mutableListOf<PlatformFile>()
         val model = model { shared += it }
         model.screen.value = Screen.Recipes
-        runDesktopComposeUiTest(480, 1040, testTimeout = 30.seconds) {
+        window(480, 1040, 30.seconds) {
             mainClock.autoAdvance = false
             setContent { App(model) }
             waitFor { model.collection.value.isNotEmpty() }

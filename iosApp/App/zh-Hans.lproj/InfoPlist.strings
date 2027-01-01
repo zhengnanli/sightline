@@ -1,0 +1,4 @@
+/* tools/languages.py makes this file */
+NSLocalNetworkUsageDescription = "Sightline 通过本地网络与相机通信。";
+NSPhotoLibraryAddUsageDescription = "Sightline 会将在相机上选择的文件存入照片库。";
+NSPhotoLibraryUsageDescription = "Sightline 会将在相机上选择的文件存入照片库，并且只显示、编辑和删除这些文件。";

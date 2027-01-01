@@ -12,6 +12,9 @@ import sightline.ptp.PtpLink
  */
 interface Camera {
     val name: String
+
+    /** The name of the [Brand]. */
+    val brand: String
     val firmware: String
     val state: StateFlow<CameraState>
     val frame: StateFlow<Frame?>
@@ -116,11 +119,14 @@ interface RecipeFiles {
 /** The [camera] with this name shows a code on its screen. [answer] tells it whether the user saw the same code here, and ends the link. */
 class MustPair(val camera: String, val code: String?, val answer: suspend (same: Boolean) -> Unit) : Exception("The camera wants to pair")
 
-/** Something that the user should read, in the words for the user. */
-open class CameraMessage(message: String) : Exception(message)
+/** Something that the user should read, in English. The app translates it, so the [values] for %1 and so on stand beside the [text]. */
+open class CameraMessage(val text: String, vararg val values: String) : Exception(fill(text, *values))
+
+/** Puts the values into the places %1, %2 and so on. */
+fun fill(text: String, vararg values: String) = Regex("%([1-9])").replace(text) { values.getOrNull(it.groupValues[1].toInt() - 1) ?: it.value }
 
 /** A dial of the camera decides this setting. [Camera.takeDials] changes that. */
-class OnTheDial(val setting: Setting) : CameraMessage("${setting.title} is on a dial of the camera")
+class OnTheDial(val setting: Setting) : CameraMessage("%1 is on a dial of the camera", setting.title)
 
 /** The order is the order on the control screen. */
 enum class Setting(val title: String) {
@@ -204,7 +210,7 @@ enum class Detail { Small, Screen, Full }
 class Preview(val jpeg: ByteArray, val turns: Int)
 
 /** Less detail in the live picture gives more pictures a second on a weak link. */
-enum class LiveQuality { Fast, Normal, Fine }
+enum class LiveQuality(val title: String) { Fast("Fast"), Normal("Normal"), Fine("Fine") }
 
 enum class Curve { Rec709, NLog, Hlg }
 

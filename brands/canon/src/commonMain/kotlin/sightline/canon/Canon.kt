@@ -24,7 +24,7 @@ object Canon : Brand {
     /** The two ways into a Canon: like its app on a phone, and like its program on a computer. The camera offers more after that. */
     override suspend fun start(link: PtpLink, device: DeviceInfo): Camera {
         if (listOf(CanonOp.SetRemoteMode, CanonOp.GetEvent, CanonOp.SetPropValueEx).any { it !in device.operations }) {
-            throw CameraMessage("The ${device.model} does not let a phone control it this way")
+            throw CameraMessage("The %1 does not let a phone control it this way", device.name)
         }
         val phone = link.run(CanonOp.SetRemoteMode, 0x15).ok
         if (!phone) link.must(CanonOp.SetRemoteMode, 1)

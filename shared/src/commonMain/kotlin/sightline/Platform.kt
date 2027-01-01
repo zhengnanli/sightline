@@ -33,7 +33,7 @@ expect fun SystemParts(dark: Boolean?)
 expect fun OnBack(run: () -> Unit)
 
 /** Whether the phone serves as the GPS of a camera, the camera that knows it, and what goes on. */
-data class CameraLocation(val on: Boolean, val camera: String?, val what: String)
+class CameraLocation(val on: Boolean, val camera: String?, val what: () -> String)
 
 class CameraLocationControl(val now: CameraLocation, val turn: (Boolean) -> Unit, val pair: () -> Unit)
 

@@ -82,6 +82,7 @@ import sightline.camera.Camera
 import sightline.camera.CameraFile
 import sightline.camera.Detail
 import sightline.camera.FocusBox
+import sightline.tr
 
 private enum class Kind(val title: String, val has: (CameraFile) -> Boolean) {
     All("All", { true }), Jpeg("JPEG", { it.jpeg }), Raw("RAW", { !it.jpeg && !it.video }), Video("Video", { it.video }),
@@ -100,7 +101,7 @@ fun GalleryScreen(model: Model, camera: Camera?, wide: Boolean, onOpen: (Photos)
     val prefs by model.prefs.collectAsState()
     key(chosen) {
         AlbumGrid(model, chosen, if (chosen == card) state?.newFiles else prefs.saved, wide, onOpen) { modifier ->
-            if (albums.size > 1) Segments(albums, chosen, { if (it == card) "Camera" else "Phone" }, modifier) { chosen = it }
+            if (albums.size > 1) Segments(albums, chosen, { if (it == card) tr("Camera") else tr("Phone") }, modifier) { chosen = it }
         }
     }
 }
@@ -132,11 +133,11 @@ private fun AlbumGrid(model: Model, album: Album, news: Any?, wide: Boolean, onO
     }
     val files = all.filter(kind.has)
 
-    val kinds = @Composable { modifier: Modifier -> Segments(Kind.entries, kind, { it.title }, modifier) { kind = it } }
+    val kinds = @Composable { modifier: Modifier -> Segments(Kind.entries, kind, { tr(it.title) }, modifier) { kind = it } }
     Box(Modifier.fillMaxSize()) {
         LazyVerticalGrid(
             GridCells.Adaptive((if (wide) 122.dp else 96.dp) * tileSizes[prefs.tiles + 2]),
-            Modifier.fillMaxSize().semantics { contentDescription = "The files" }.pointerInput(Unit) {
+            Modifier.fillMaxSize().semantics { contentDescription = tr("The files") }.pointerInput(Unit) {
                 pinch { step -> model.change { it.copy(tiles = (it.tiles + step).coerceIn(-2, 2)) } }
             },
             contentPadding = PaddingValues(bottom = 84.dp),
@@ -146,8 +147,8 @@ private fun AlbumGrid(model: Model, album: Album, news: Any?, wide: Boolean, onO
                 Column(Modifier.padding(start = 20.dp, end = 16.dp, top = 16.dp), Arrangement.spacedBy(10.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Title("Gallery")
-                            Words(if (reading) "Reading" else count(files), size = 14, color = Tint.dim, lines = 1)
+                            Title(tr("Gallery"))
+                            Words(if (reading) tr("Reading") else count(files), size = 14, color = Tint.dim, lines = 1)
                         }
                         albums(Modifier.width(170.dp))
                         if (wide) kinds(Modifier.padding(start = 10.dp).width(270.dp))
@@ -159,10 +160,10 @@ private fun AlbumGrid(model: Model, album: Album, news: Any?, wide: Boolean, onO
                 item(key = day, span = { GridItemSpan(maxLineSpan) }) {
                     val missing = if (onPhone) emptyList() else ofDay.filter { !model.isSaved(it, prefs) && it !in queue }
                     Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 10.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Words(dayName(day), Modifier.weight(1f), size = 17, weight = FontWeight.SemiBold, lines = 1)
-                        if (missing.isNotEmpty()) WordButton("Get ${missing.size} new") { model.get(missing) }
+                        Words(dayName(day), Modifier.weight(1f), size = 17, weight = FontWeight.SemiBold, lines = 1, shrink = true)
+                        if (missing.isNotEmpty()) WordButton(tr("Get %1 new", missing.size)) { model.get(missing) }
                         val whole = selected.containsAll(ofDay)
-                        WordButton(if (whole) "Deselect day" else "Select day") { selected = if (whole) selected - ofDay.toSet() else selected + ofDay }
+                        WordButton(if (whole) tr("Deselect day") else tr("Select day")) { selected = if (whole) selected - ofDay.toSet() else selected + ofDay }
                     }
                 }
                 items(ofDay, key = { it.id }) { file ->
@@ -173,14 +174,14 @@ private fun AlbumGrid(model: Model, album: Album, news: Any?, wide: Boolean, onO
                 }
             }
         }
-        if (files.isEmpty() && !reading) Words(if (onPhone) "What you get from the camera comes here" else "No files of this kind are on the card", Modifier.align(Alignment.Center), color = Tint.dim)
+        if (files.isEmpty() && !reading) Words(if (onPhone) tr("What you get from the camera comes here") else tr("No files of this kind are on the card"), Modifier.align(Alignment.Center), color = Tint.dim)
         val bar = Modifier.align(Alignment.BottomCenter).padding(12.dp).widthIn(max = 520.dp).clip(RoundedCornerShape(30.dp)).background(Tint.bar)
         if (queue.isNotEmpty()) Copying(model, queue, bar)
         else if (selected.isNotEmpty()) Row(bar.padding(7.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
             Words(count(selected), Modifier.weight(1f).padding(start = 14.dp), weight = FontWeight.SemiBold, lines = 1)
-            RoundButton(Icons.close, "Clear") { selected = emptySet() }
-            RoundButton(Icons.trash, "Delete", color = Tint.record) { asked = selected.toList() }
-            Push(if (onPhone) "Share" else "Get", weight = Weight.Main) {
+            RoundButton(Icons.close, tr("Clear")) { selected = emptySet() }
+            RoundButton(Icons.trash, tr("Delete"), color = Tint.record) { asked = selected.toList() }
+            Push(if (onPhone) tr("Share") else tr("Get"), weight = Weight.Main) {
                 val chosen = selected.toList()
                 if (onPhone) model.act { model.phone.share(chosen) } else model.get(chosen)
                 selected = emptySet()
@@ -196,7 +197,7 @@ private fun AskToDelete(model: Model, album: Album, files: List<CameraFile>, all
     val scope = rememberCoroutineScope()
     if (files.isEmpty()) return
     val shots = files.map { it.shot }.toSet()
-    val them = if (files.size == 1) "it" else "them"
+    val one = files.size == 1
     val twins = all.filter { it.shot in shots && it !in files }
     val delete = { chosen: List<CameraFile> ->
         onClose()
@@ -207,12 +208,16 @@ private fun AskToDelete(model: Model, album: Album, files: List<CameraFile>, all
         Unit
     }
     Ask(
-        if (files.size == 1) "Delete ${files[0].name}?" else "Delete ${files.size} files?",
-        if (album == model.phone) "The phone keeps $them in its trash for 30 days. The camera keeps its own files." else "This deletes $them from all cards of the camera, and nothing brings $them back.",
+        if (one) tr("Delete %1?", files[0].name) else tr("Delete %1 files?", files.size),
+        tr(
+            if (album == model.phone) {
+                if (one) "The phone keeps it in its trash for 30 days. The camera keeps its own file." else "The phone keeps them in its trash for 30 days. The camera keeps its own files."
+            } else if (one) "This deletes it from all cards of the camera, and nothing brings it back." else "This deletes them from all cards of the camera, and nothing brings them back.",
+        ),
         onClose,
     ) { wide ->
-        Push("Delete", wide, Weight.Danger) { delete(files) }
-        if (twins.isNotEmpty()) Push("Delete with " + twins.map { it.kind }.distinct().joinToString(" and "), wide, Weight.Danger) { delete(files + twins) }
+        Push(tr("Delete"), wide, Weight.Danger) { delete(files) }
+        if (twins.isNotEmpty()) Push(tr("Delete with %1", tr(twins.map { it.kind }.distinct())), wide, Weight.Danger) { delete(files + twins) }
     }
 }
 
@@ -225,7 +230,7 @@ private fun Thumb(
     LaunchedEffect(file) { if (file.id !in thumbs) thumbs[file.id] = load(album, file, Detail.Small) }
     Box(
         Modifier.aspectRatio(1.5f).background(Tint.panel)
-            .combinedClickable(null, null, onClickLabel = "Open ${file.name}", onLongClickLabel = "Select", onLongClick = onLong, onClick = onClick),
+            .combinedClickable(null, null, onClickLabel = tr("Open %1", file.name), onLongClickLabel = tr("Select"), onLongClick = onLong, onClick = onClick),
     ) {
         thumbs[file.id]?.let { Image(it, file.name, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
         if (!file.jpeg && !small) Row(
@@ -235,10 +240,10 @@ private fun Thumb(
             if (file.video) Glyph(Icons.play, null, size = 13.dp, color = Color.White)
             Words(file.kind, size = 11, color = Color.White, weight = FontWeight.SemiBold)
         }
-        if (saved) Dot(darkTints.good, 18.dp, Modifier.align(Alignment.TopEnd).padding(1.dp)) { Glyph(Icons.check, "On the phone", size = 12.dp, color = Color.Black) }
+        if (saved) Dot(darkTints.good, 18.dp, Modifier.align(Alignment.TopEnd).padding(1.dp)) { Glyph(Icons.check, tr("On the phone"), size = 12.dp, color = Color.Black) }
         else if (waiting) Dot(Tint.fill, 12.dp, Modifier.align(Alignment.TopEnd).padding(2.dp))
         if (selected) Box(Modifier.fillMaxSize().background(Color.White.copy(alpha = 0.3f))) {
-            Dot(Tint.fill, 24.dp, Modifier.align(Alignment.BottomEnd).padding(1.dp)) { Glyph(Icons.check, "Selected", size = 16.dp, color = Color.Black) }
+            Dot(Tint.fill, 24.dp, Modifier.align(Alignment.BottomEnd).padding(1.dp)) { Glyph(Icons.check, tr("Selected"), size = 16.dp, color = Color.Black) }
         }
     }
 }
@@ -275,12 +280,12 @@ private fun Copying(model: Model, queue: List<CameraFile>, modifier: Modifier) {
     val progress by model.progress.collectAsState()
     Row(modifier.padding(start = 20.dp, end = 7.dp, top = 7.dp, bottom = 7.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
         Column(Modifier.weight(1f), Arrangement.spacedBy(6.dp)) {
-            Words(if (queue.size == 1) queue[0].name else "${queue[0].name} and ${queue.size - 1} more", size = 14, weight = FontWeight.Medium, lines = 1)
+            Words(if (queue.size == 1) queue[0].name else tr("%1 and %2 more", queue[0].name, queue.size - 1), size = 14, weight = FontWeight.Medium, lines = 1)
             Box(Modifier.fillMaxWidth().height(4.dp).clip(CircleShape).background(Tint.faint)) {
                 Box(Modifier.fillMaxWidth(progress).height(4.dp).background(Tint.accent))
             }
         }
-        if (queue.size > 1) Push("Stop after this") { model.queue.value = queue.take(1) }
+        if (queue.size > 1) Push(tr("Stop after this")) { model.queue.value = queue.take(1) }
     }
 }
 
@@ -392,7 +397,7 @@ fun PhotoScreen(model: Model, photos: Photos, onEdit: (CameraFile) -> Unit, onCl
             }) { alone = !alone }
         }
         if (!alone) {
-            RoundButton(Icons.back, "Back", Modifier.align(Alignment.TopStart).padding(12.dp), onClick = onClose)
+            RoundButton(Icons.back, tr("Back"), Modifier.align(Alignment.TopStart).padding(12.dp), onClick = onClose)
             Column(Modifier.align(Alignment.TopCenter).padding(12.dp).glass(22.dp).padding(horizontal = 18.dp, vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 val time = file.date.substringAfter('T', "").let { if (it.length >= 4) "${it.take(2)}:${it.substring(2, 4)}" else null }
                 Words(file.name, size = 15, weight = FontWeight.SemiBold, lines = 1)
@@ -400,15 +405,15 @@ fun PhotoScreen(model: Model, photos: Photos, onEdit: (CameraFile) -> Unit, onCl
             }
             val queue by model.queue.collectAsState()
             Row(Modifier.align(Alignment.BottomEnd).padding(16.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
-                if (focus != null) RoundButton(Icons.view, "Check the focus", color = if (checked) Tint.accent else Tint.ink) { checked = !checked }
-                if (file !in queue) RoundButton(Icons.trash, "Delete", color = Tint.record) { asked = listOf(file) }
+                if (focus != null) RoundButton(Icons.view, tr("Check the focus"), color = if (checked) Tint.accent else Tint.ink) { checked = !checked }
+                if (file !in queue) RoundButton(Icons.trash, tr("Delete"), color = Tint.record) { asked = listOf(file) }
                 val phone = model.phone
                 if (album == phone) {
-                    RoundButton(Icons.share, "Share") { model.act { phone.share(listOf(file)) } }
-                    if (file.video) Push("Play", weight = Weight.Main) { model.act { phone.play(file) } } else if (file.jpeg) Push("Edit", weight = Weight.Main) { onEdit(file) }
+                    RoundButton(Icons.share, tr("Share")) { model.act { phone.share(listOf(file)) } }
+                    if (file.video) Push(tr("Play"), weight = Weight.Main) { model.act { phone.play(file) } } else if (file.jpeg) Push(tr("Edit"), weight = Weight.Main) { onEdit(file) }
                 } else {
                     val saved = model.isSaved(file, prefs)
-                    Push(if (saved) "On the phone" else if (file in queue) "On its way" else "Get", weight = Weight.Main, enabled = !saved && file !in queue) { model.get(listOf(file)) }
+                    Push(if (saved) tr("On the phone") else if (file in queue) tr("On its way") else tr("Get"), weight = Weight.Main, enabled = !saved && file !in queue) { model.get(listOf(file)) }
                 }
             }
         }
@@ -419,7 +424,7 @@ fun PhotoScreen(model: Model, photos: Photos, onEdit: (CameraFile) -> Unit, onCl
     }
 }
 
-private fun count(files: Collection<CameraFile>) = if (files.size == 1) "1 file" else "${files.size} files"
+private fun count(files: Collection<CameraFile>) = if (files.size == 1) tr("1 file") else tr("%1 files", files.size)
 
 private fun megabytes(bytes: Long): String {
     val tenths = bytes / 100_000
@@ -428,7 +433,11 @@ private fun megabytes(bytes: Long): String {
 
 /** Wednesday, December 30. Another year than this one stands behind it. */
 private fun dayName(day: String): String {
-    val date = runCatching { LocalDate(day.take(4).toInt(), day.substring(4, 6).toInt(), day.drop(6).toInt()) }.getOrNull() ?: return "No date"
-    fun word(name: String) = name.lowercase().replaceFirstChar { it.uppercase() }
-    return "${word(date.dayOfWeek.name)}, ${word(date.month.name)} ${date.day}" + if (date.year == Clock.System.todayIn(TimeZone.currentSystemDefault()).year) "" else ", ${date.year}"
+    val date = runCatching { LocalDate(day.take(4).toInt(), day.substring(4, 6).toInt(), day.drop(6).toInt()) }.getOrNull() ?: return tr("No date")
+    val weekday = tr(weekdays[date.dayOfWeek.ordinal])
+    val month = tr(months[date.month.ordinal])
+    return if (date.year == Clock.System.todayIn(TimeZone.currentSystemDefault()).year) tr("%1, %2 %3", weekday, month, date.day) else tr("%1, %2 %3, %4", weekday, month, date.day, date.year)
 }
+
+private val weekdays = listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+private val months = listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")

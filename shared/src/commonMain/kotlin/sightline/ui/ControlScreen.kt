@@ -41,6 +41,8 @@ import sightline.camera.Choice
 import sightline.camera.OnTheDial
 import sightline.camera.Setting
 import sightline.camera.SettingState
+import sightline.label
+import sightline.tr
 
 /** These are scales, so they get the dial. The others are names, and get a menu. */
 private val scales = setOf(Setting.Aperture, Setting.Shutter, Setting.Iso, Setting.Compensation, Setting.Kelvin)
@@ -49,7 +51,7 @@ private val scales = setOf(Setting.Aperture, Setting.Shutter, Setting.Iso, Setti
 @Composable
 fun Modifier.choose(setting: Setting, state: SettingState, hasScales: Boolean, onDial: () -> Unit, onPick: (Choice) -> Unit) =
     if (setting in scales || setting == Setting.Look && hasScales) tap(state.writable, onClick = onDial)
-    else menu(state.writable) { state.choices.map { MenuItem(it.label, it == state.current) { onPick(it) } } }
+    else menu(state.writable) { state.choices.map { MenuItem(label(it.label), it == state.current) { onPick(it) } } }
 
 @Composable
 fun ControlScreen(model: Model, camera: Camera) {
@@ -64,19 +66,21 @@ fun ControlScreen(model: Model, camera: Camera) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Row(Modifier.padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Title("Control")
+                        Title(tr("Control"))
                         Words(
-                            (if (state.video) "Video" else "Photo") +
-                                if (state.phoneHasDials) "  ·  The phone sets the exposure" else if (state.dialsDecide) "  ·  The dials set the exposure" else "",
+                            listOfNotNull(
+                                if (state.video) tr("Video") else tr("Photo"),
+                                if (state.phoneHasDials) tr("The phone sets the exposure") else if (state.dialsDecide) tr("The dials set the exposure") else null,
+                            ).joinToString("  ·  "),
                             size = 14, color = Tint.dim,
                         )
                     }
-                    if (state.recipes.isNotEmpty()) WordButton("Recipes") { model.screen.value = Screen.Recipes }
+                    if (state.recipes.isNotEmpty()) WordButton(tr("Recipes")) { model.screen.value = Screen.Recipes }
                 }
             }
             items(Setting.entries.filter { it in state.settings }) { setting ->
                 val value = state.settings.getValue(setting)
-                Tile(setting, camera.title(setting), value, setting == open, Modifier.choose(setting, value, state.tuning.isNotEmpty(), { open = if (open == setting) null else setting }) { set(setting, it) })
+                Tile(setting, label(camera.title(setting)), value, setting == open, Modifier.choose(setting, value, state.tuning.isNotEmpty(), { open = if (open == setting) null else setting }) { set(setting, it) })
             }
         }
         DialPanel(model, camera, state, open, Modifier.fillMaxWidth().padding(12.dp))
@@ -91,7 +95,7 @@ private fun Tile(setting: Setting, title: String, state: SettingState, open: Boo
     Column(Modifier.weight(1f)) {
         Words(title, size = 13, color = Tint.dim, lines = 1)
         val color = if (open) Tint.accent else if (state.writable) Tint.ink else Tint.dim
-        Words(state.current.label, size = 18, weight = FontWeight.SemiBold, lines = 1, color = color, shrink = true, font = fontOf(setting))
+        Words(label(state.current.label), size = 18, weight = FontWeight.SemiBold, lines = 1, color = color, shrink = true, font = fontOf(setting))
     }
     if (state.writable) Glyph(Icons.upDown, null, size = 18.dp, color = Tint.dim)
 }
@@ -129,11 +133,11 @@ private fun Tuning(model: Model, camera: Camera, state: CameraState, control: Se
         key(open) { Dial(value, Modifier.fillMaxWidth().glass(18.dp, back = Tint.darkGlass)) { model.act { camera.recipes?.tune(open!!, it) } } }
     }
     Row(Modifier.fillMaxWidth().fadeEdges(10.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp), Arrangement.spacedBy(6.dp)) {
-        ValueBox(control.current.label, "Choose", false, Modifier.menu(control.writable) {
-            control.choices.map { MenuItem(it.label, it == control.current) { model.act { camera.set(Setting.Look, it) } } }
+        ValueBox(label(control.current.label), tr("Choose"), false, Modifier.menu(control.writable) {
+            control.choices.map { MenuItem(label(it.label), it == control.current) { model.act { camera.set(Setting.Look, it) } } }
         })
-        if (state.tuned) ValueBox("Reset", "All", false, Modifier.tap { model.act { camera.recipes?.tune("", null) } })
-        for ((name, value) in state.tuning) ValueBox(value.current.label, name, name == open, Modifier.tap { open = if (open == name) null else name })
+        if (state.tuned) ValueBox(tr("Reset"), tr("All"), false, Modifier.tap { model.act { camera.recipes?.tune("", null) } })
+        for ((name, value) in state.tuning) ValueBox(label(value.current.label), tr(name), name == open, Modifier.tap { open = if (open == name) null else name })
     }
 }
 

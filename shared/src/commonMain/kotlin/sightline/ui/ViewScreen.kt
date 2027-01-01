@@ -87,12 +87,14 @@ import sightline.camera.Choice
 import sightline.camera.Curve
 import sightline.camera.Frame
 import sightline.camera.Setting
+import sightline.label
 import sightline.picture.Look
 import sightline.picture.Monitor
 import sightline.picture.Scope
 import sightline.picture.Scopes
 import sightline.picture.bitmapOf
 import sightline.picture.falseColorKey
+import sightline.tr
 
 /** A live picture that is ready for the screen. */
 internal class Live(val picture: ImageBitmap, val frame: Frame, val scope: ImageBitmap?, val rate: Int)
@@ -149,7 +151,7 @@ fun ViewScreen(model: Model, camera: Camera, wide: Boolean) {
                 Shots(state, Modifier.padding(top = 10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     Magnifier(model, camera, state, live)
-                    RoundButton(if (clean) Icons.eyeOff else Icons.eye, if (clean) "Show the overlays" else "Hide the overlays") { clean = !clean }
+                    RoundButton(if (clean) Icons.eyeOff else Icons.eye, if (clean) tr("Show the overlays") else tr("Hide the overlays")) { clean = !clean }
                 }
             }
         }
@@ -256,8 +258,8 @@ internal fun Picture(
     val now = live.value
     val resting by model.resting.collectAsState()
     if (now == null || resting) return Column(modifier.aspectRatio(16 / 9f), Arrangement.spacedBy(4.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
-        Words(if (resting) "The live picture rests" else "Waiting for the live picture", weight = FontWeight.SemiBold)
-        if (resting) Words("The camera saves its battery. Tap to go on", size = 14, color = Tint.dim)
+        Words(if (resting) tr("The live picture rests") else tr("Waiting for the live picture"), weight = FontWeight.SemiBold)
+        if (resting) Words(tr("The camera saves its battery. Tap to go on"), size = 14, color = Tint.dim)
     }
     val picture = now.picture
     val look = Look(
@@ -267,7 +269,7 @@ internal fun Picture(
     Canvas(
         modifier.aspectRatio(picture.width * prefs.squeeze / picture.height)
             .then(if (state.recording) Modifier.border(2.dp, darkTints.record) else Modifier)
-            .semantics { contentDescription = "Live picture. Tap to focus" }
+            .semantics { contentDescription = tr("Live picture. Tap to focus") }
             .pointerInput(camera) {
                 detectTapGestures { model.act { camera.focusAt(it.x / size.width, it.y / size.height) } }
             },
@@ -331,8 +333,8 @@ private fun Tools(model: Model, prefs: Prefs, inOneRow: Int) = Column(verticalAr
                     .semantics { selected = on }.glass(12.dp, if (on) Tint.accent else Tint.edge).height(44.dp).padding(horizontal = 3.dp),
                 Arrangement.Center, Alignment.CenterHorizontally,
             ) {
-                Words(tool.title, size = 12, weight = FontWeight.SemiBold, color = if (on) Tint.accent else Tint.ink, lines = 1, shrink = true)
-                Words(if (on) prefs.about(tool) else "Off", size = 10, color = Tint.dimOnGlass, lines = 1)
+                Words(tr(tool.title), size = 12, weight = FontWeight.SemiBold, color = if (on) Tint.accent else Tint.ink, lines = 1, shrink = true)
+                Words(if (on) prefs.about(tool) else tr("Off"), size = 10, color = Tint.dimOnGlass, lines = 1)
             }
         }
         repeat(inOneRow - row.size) { Box(Modifier.weight(1f)) }
@@ -342,10 +344,10 @@ private fun Tools(model: Model, prefs: Prefs, inOneRow: Int) = Column(verticalAr
 private fun Prefs.about(tool: Tool) = when (tool) {
     Tool.Lut -> lut?.substringBeforeLast('.') ?: "N-Log"
     Tool.Zebra -> "$zebra%"
-    Tool.Peaking -> peakingNames[peaking - 1]
-    Tool.Scope -> scope.title
+    Tool.Peaking -> tr(peakingNames[peaking - 1])
+    Tool.Scope -> tr(scope.title)
     Tool.FrameLines -> frameRatios.nameOf(frameLines)
-    Tool.FalseColor, Tool.Grid, Tool.Level, Tool.Sound, Tool.Info -> "On"
+    Tool.FalseColor, Tool.Grid, Tool.Level, Tool.Sound, Tool.Info -> tr("On")
 }
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -355,7 +357,7 @@ private fun StatusLine(state: CameraState, live: State<Live?>, info: Boolean) = 
     if (info) Row(Modifier.glass(12.dp).padding(horizontal = 10.dp, vertical = 4.dp), Arrangement.spacedBy(9.dp)) {
         for (setting in listOf(Setting.FrameSize, Setting.FileType, Setting.Tone, Setting.ImageArea)) state.label(setting)?.let {
             val tone = setting == Setting.Tone && state.curve != Curve.Rec709
-            Words(it, Modifier.alignByBaseline(), size = 12, lines = 1, weight = FontWeight.Medium, color = if (tone) Tint.accent else Tint.ink)
+            Words(label(it), Modifier.alignByBaseline(), size = 12, lines = 1, weight = FontWeight.Medium, color = if (tone) Tint.accent else Tint.ink)
         }
     }
 }
@@ -375,7 +377,7 @@ private fun RecordTime(left: Int?) {
     ) {
         Dot(Color.White)
         Words(clock(seconds), size = 13, color = Color.White, weight = FontWeight.SemiBold)
-        if (left != null) Words("${clock(left)} left", size = 12, color = Color.White)
+        if (left != null) Words(tr("%1 left", clock(left)), size = 12, color = Color.White)
     }
 }
 
@@ -391,7 +393,7 @@ private fun ScopeView(live: State<Live?>, modifier: Modifier) {
         Canvas(Modifier.fillMaxSize()) {
             for (quarter in 1..3) drawLine(Color.White.copy(alpha = 0.14f), Offset(0f, size.height * quarter / 4), Offset(size.width, size.height * quarter / 4))
         }
-        Image(scope, "Scope of the picture", Modifier.fillMaxSize().padding(vertical = 3.dp), contentScale = ContentScale.FillBounds)
+        Image(scope, tr("Scope of the picture"), Modifier.fillMaxSize().padding(vertical = 3.dp), contentScale = ContentScale.FillBounds)
     }
 }
 
@@ -399,7 +401,7 @@ private fun ScopeView(live: State<Live?>, modifier: Modifier) {
 @Composable
 private fun Sound(live: State<Live?>, modifier: Modifier) {
     val sound = live.value?.frame?.sound ?: return
-    Canvas(modifier.glass(8.dp).padding(5.dp).semantics { contentDescription = "Sound level" }) {
+    Canvas(modifier.glass(8.dp).padding(5.dp).semantics { contentDescription = tr("Sound level") }) {
         val wide = size.width * 0.42f
         for (side in 0..1) {
             val x = if (side == 0) 0f else size.width - wide
@@ -430,8 +432,8 @@ private fun Values(state: CameraState, open: Setting?, onDial: (Setting) -> Unit
     for (setting in shown) {
         val value = state.settings[setting] ?: continue
         if (setting == Setting.Kelvin && state.label(Setting.WhiteBalance) != "Color temperature") continue
-        val label = if (value.current.label == "Color temperature") "Kelvin" else value.current.label
-        ValueBox(label, names[setting] ?: setting.title, setting == open, Modifier.choose(setting, value, state.tuning.isNotEmpty(), { onDial(setting) }) { onPick(setting, it) }, value.writable, fontOf(setting))
+        val words = if (value.current.label == "Color temperature") "Kelvin" else value.current.label
+        ValueBox(label(words), label(names[setting] ?: setting.title), setting == open, Modifier.choose(setting, value, state.tuning.isNotEmpty(), { onDial(setting) }) { onPick(setting, it) }, value.writable, fontOf(setting))
     }
 }
 
@@ -448,14 +450,14 @@ private fun CameraFacts(model: Model, camera: Camera, state: CameraState, live: 
         val resting by model.resting.collectAsState()
         val rate = live.value?.rate ?: 0
         Dot(if (resting) Tint.dim else if (rate >= 15) Tint.good else if (rate > 0) Tint.accent else Tint.record, 7.dp)
-        Words(if (resting) "Resting" else "$rate fps", size = 12, color = Tint.dim, lines = 1)
+        Words(if (resting) tr("Resting") else tr("%1 fps", rate), size = 12, color = Tint.dim, lines = 1)
     }
     state.battery?.let { Battery(it) }
 }
 
 @Composable
 private fun Battery(percent: Int) = Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
-    Canvas(Modifier.size(24.dp, 11.dp).semantics { contentDescription = "Battery" }) {
+    Canvas(Modifier.size(24.dp, 11.dp).semantics { contentDescription = tr("Battery") }) {
         val one = 1.dp.toPx()
         val case = Size(size.width - 2.5f * one, size.height)
         drawRoundRect(darkTints.dim, Offset(one / 2, one / 2), Size(case.width - one, case.height - one), CornerRadius(3 * one), style = Stroke(one))
@@ -470,7 +472,7 @@ private fun Battery(percent: Int) = Row(horizontalArrangement = Arrangement.spac
 private fun Shots(state: CameraState, modifier: Modifier) = Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
     if (!state.video) state.shotsLeft?.let {
         Words("$it", size = 15, weight = FontWeight.SemiBold)
-        Words("shots left", size = 11, color = Tint.dim)
+        Words(tr("shots left"), size = 11, color = Tint.dim)
     }
 }
 
@@ -481,7 +483,7 @@ private fun Magnifier(model: Model, camera: Camera, state: CameraState, live: St
     val zoom = (live.value?.frame?.zoom ?: 1f).roundToInt()
     Box(
         Modifier.tap { model.act { camera.zoom((state.zoom + 1) % (state.zooms + 1)) } }.size(44.dp).glass(22.dp, if (zoom > 1) Tint.accent else Tint.edge)
-            .semantics { contentDescription = "Magnify at the focus point" },
+            .semantics { contentDescription = tr("Magnify at the focus point") },
         Alignment.Center,
     ) { Words("$zoom×", size = 14, weight = FontWeight.Bold, color = if (zoom > 1) Tint.accent else Tint.ink) }
 }
@@ -491,7 +493,7 @@ private fun Magnifier(model: Model, camera: Camera, state: CameraState, live: St
 private fun Release(model: Model, camera: Camera, state: CameraState) {
     var busy by remember { mutableStateOf(false) }
     val held = remember { MutableStateFlow(false) }
-    val name = if (state.continuous) "Hold to take photos" else if (!state.video) "Take a photo" else if (state.recording) "Stop recording" else "Record"
+    val name = if (state.continuous) tr("Hold to take photos") else if (!state.video) tr("Take a photo") else if (state.recording) tr("Stop recording") else tr("Record")
     val run = {
         busy = true
         model.act {

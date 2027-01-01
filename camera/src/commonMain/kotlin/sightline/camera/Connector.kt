@@ -14,7 +14,7 @@ suspend fun List<Brand>.connect(host: String, port: Int, guid: ByteArray, asks: 
         val opened = link.run(Op.OpenSession, 1)
         if (!opened.ok && opened.code != Answer.SessionAlreadyOpen) throw Refused(Op.OpenSession, opened.code)
         val device = DeviceInfo.parse(link.must(Op.GetDeviceInfo).data)
-        val brand = find { it.makes(device) } ?: throw CameraMessage("Sightline has no driver for ${device.maker} ${device.model} yet")
+        val brand = find { it.makes(device) } ?: throw CameraMessage("Sightline has no driver for the %1 yet", device.name)
         return brand.start(link, device)
     } catch (e: MustPair) {
         throw e // the link stays open: the camera waits on it for the answer

@@ -48,6 +48,8 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 import sightline.camera.Choice
 import sightline.camera.SettingState
+import sightline.label
+import sightline.language
 
 private val STEP = 62.dp
 
@@ -109,8 +111,8 @@ fun Dial(setting: SettingState, modifier: Modifier = Modifier, font: FontFamily?
 
         // The letters of an iPhone are wider than those of Android, and the user can make them larger
         val measurer = rememberTextMeasurer()
-        val widest = remember(measurer, font) {
-            setting.choices.filter { !it.long }.maxOfOrNull { measurer.measure(it.label, wordStyle(19, FontWeight.Bold, font)).size.width } ?: 0
+        val widest = remember(measurer, font, language) {
+            setting.choices.filter { !it.long }.maxOfOrNull { measurer.measure(label(it.label), wordStyle(19, FontWeight.Bold, font)).size.width } ?: 0
         }
         val tint = Tint
         val step = with(LocalDensity.current) { maxOf(STEP, widest.toDp() + 10.dp) }
@@ -131,7 +133,7 @@ fun Dial(setting: SettingState, modifier: Modifier = Modifier, font: FontFamily?
                         Alignment.BottomCenter,
                     ) {
                         Words(
-                            choice.label, size = if (choice.long) 12 else if (here) 19 else 15, lines = if (choice.long) 2 else 1, align = TextAlign.Center, font = font,
+                            label(choice.label), size = if (choice.long) 12 else if (here) 19 else 15, lines = if (choice.long) 2 else 1, align = TextAlign.Center, font = font,
                             color = if (here) Tint.accent else Tint.accent.copy(alpha = 0.65f), weight = if (here) FontWeight.Bold else FontWeight.Medium,
                         )
                     }
@@ -140,8 +142,8 @@ fun Dial(setting: SettingState, modifier: Modifier = Modifier, font: FontFamily?
         }
     }
 
-/** Words get two lines. */
-private val Choice.long get() = label.length > 7
+/** Words get two lines. The characters of Chinese are twice as wide as letters. */
+private val Choice.long get() = label(label).sumOf { (if (it > '\u2E80') 2 else 1).toInt() } > 7
 
 private fun DrawScope.notches(here: Boolean, tint: Tints) {
     for (part in 0..4) {

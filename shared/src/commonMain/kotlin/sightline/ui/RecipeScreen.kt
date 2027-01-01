@@ -76,13 +76,16 @@ import sightline.camera.Curve
 import sightline.camera.Recipe
 import sightline.camera.Setting
 import sightline.camera.Taste
+import sightline.label
 import sightline.picture.Look
 import sightline.picture.Monitor
 import sightline.picture.bitmapOf
 import sightline.picture.draw
 import sightline.picture.lut
 import sightline.recipeFiles
+import sightline.recipeMaker
 import sightline.resources.Res
+import sightline.tr
 
 private val STOCK = listOf("Ibis", "Spoonbill", "Heron", "Sunset", "Egret")
 
@@ -128,10 +131,10 @@ fun RecipeScreen(model: Model, camera: Camera?, wide: Boolean) {
     }
     val shelves = @Composable { modifier: Modifier ->
         Column(modifier) {
-            Segments(if (camera?.recipes == null) Shelf.entries - Shelf.Slots else Shelf.entries, shelf, { it.title }, Modifier.fillMaxWidth().padding(vertical = 8.dp)) { shelf = it }
+            Segments(if (camera?.recipes == null) Shelf.entries - Shelf.Slots else Shelf.entries, shelf, { tr(it.title) }, Modifier.fillMaxWidth().padding(vertical = 8.dp)) { shelf = it }
             Cards(model, camera, shelf, subject, chosen?.recipe, { chosen = it }) {
                 Photos(stock, seen, if (onLive) null else picked ?: 0, camera != null) { new ->
-                    if (new == null && !usable) model.note.value = Note("The live picture shows N-Log, HLG or black and white now, so it cannot show other colors")
+                    if (new == null && !usable) model.note.value = Note(tr("The live picture shows N-Log, HLG or black and white now, so it cannot show other colors"))
                     else picked = new
                     if (new == null && usable) look()
                 }
@@ -146,8 +149,8 @@ fun RecipeScreen(model: Model, camera: Camera?, wide: Boolean) {
         shelves(Modifier.weight(1f).padding(horizontal = 12.dp))
     }
     doomed?.let { recipe ->
-        Ask("Delete ${recipe.name}?", "It goes away from the phone. The camera keeps its own.", { doomed = null }) { width ->
-            Push("Delete", width, Weight.Danger) {
+        Ask(tr("Delete %1?", recipe.name), tr("It goes away from the phone. The camera keeps its own."), { doomed = null }) { width ->
+            Push(tr("Delete"), width, Weight.Danger) {
                 model.forget(recipe)
                 chosen = null
                 doomed = null
@@ -167,26 +170,26 @@ private fun ColumnScope.Stage(
         Box(Modifier.aspectRatio(subject?.photo?.run { width / height.toFloat() } ?: 1.5f)) {
             val now = live?.value?.takeIf { onLive }?.let { Subject(it.picture, camera?.state?.collectAsState()?.value?.look) } ?: subject
             if (now != null) Compared(now, chosen.recipe)
-            OnPicture { RoundButton(Icons.close, "Close the preview", Modifier.align(Alignment.TopEnd).padding(8.dp), onClick = onClose) }
+            OnPicture { RoundButton(Icons.close, tr("Close the preview"), Modifier.align(Alignment.TopEnd).padding(8.dp), onClick = onClose) }
         }
-        Facts(chosen.recipe.name, chosen.words, chosen.recipe.about)
+        Facts(chosen.recipe.name, chosen.words?.let { tr(it) }, label(chosen.recipe.about, recipeMaker))
         Buttons {
             if (camera?.recipes != null) {
                 val state by camera.state.collectAsState()
                 TryIt(state, camera::slotName) { slot -> model.tryOut(chosen.recipe, slot, camera) }
             }
-            RoundButton(Icons.share, "Share") { model.share(chosen.recipe) }
-            if (chosen.own) RoundButton(Icons.trash, "Delete", color = Tint.record) { onDelete(chosen.recipe) }
+            RoundButton(Icons.share, tr("Share")) { model.share(chosen.recipe) }
+            if (chosen.own) RoundButton(Icons.trash, tr("Delete"), color = Tint.record) { onDelete(chosen.recipe) }
         }
     } else if (camera != null && live != null) {
         val state by camera.state.collectAsState()
         val prefs by model.prefs.collectAsState()
         Picture(model, camera, live, prefs.copy(tools = emptySet()), null, state, Modifier)
         if (now != null) {
-            Facts(now.new.name, "The live picture shows it from slot ${camera.slotName(now.slot)}", null)
+            Facts(now.new.name, tr("The live picture shows it from slot %1", camera.slotName(now.slot)), null)
             Buttons {
-                Push(if (now.old == null) "Use the one before" else "Put the old one back") { model.undo(now, camera) }
-                Push("Keep it", weight = Weight.Main) {
+                Push(if (now.old == null) tr("Use the one before") else tr("Put the old one back")) { model.undo(now, camera) }
+                Push(tr("Keep it"), weight = Weight.Main) {
                     model.trial.value = null
                     onClose()
                 }
@@ -194,15 +197,15 @@ private fun ColumnScope.Stage(
         } else {
             val used = state.recipeInUse?.let { state.recipes.getOrNull(it) }
             val own by model.recipes.collectAsState()
-            Facts(state.label(Setting.Look) ?: "", "In use on the camera", used?.about)
+            Facts(label(state.label(Setting.Look).orEmpty()), tr("In use on the camera"), used?.about?.let(::label))
             if (used != null) Buttons {
-                if (used !in own) Push("Copy to my recipes") { model.act { model.keep(used) } }
-                RoundButton(Icons.share, "Share") { model.share(used) }
+                if (used !in own) Push(tr("Copy to my recipes")) { model.act { model.keep(used) } }
+                RoundButton(Icons.share, tr("Share")) { model.share(used) }
             }
         }
     } else {
-        subject?.photo?.let { Image(it, "A sample photo", Modifier.aspectRatio(it.width / it.height.toFloat())) }
-        Facts("Recipes", "Choose one to see about what it does. With a camera, the live picture shows it.", null)
+        subject?.photo?.let { Image(it, tr("A sample photo"), Modifier.aspectRatio(it.width / it.height.toFloat())) }
+        Facts(tr("Recipes"), tr("Choose one to see about what it does. With a camera, the live picture shows it."), null)
     }
 }
 
@@ -219,10 +222,10 @@ private fun Photos(stock: List<Subject>, live: Subject?, now: Int?, camera: Bool
         Alignment.Center,
     ) {
         photo?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
-        if (new == null) Words("Live", Modifier.clip(CircleShape).background(Color.Black.copy(alpha = 0.55f)).padding(horizontal = 8.dp, vertical = 1.dp), size = 12, color = Color.White, weight = FontWeight.SemiBold)
+        if (new == null) Words(tr("Live"), Modifier.clip(CircleShape).background(Color.Black.copy(alpha = 0.55f)).padding(horizontal = 8.dp, vertical = 1.dp), size = 12, color = Color.White, weight = FontWeight.SemiBold)
     }
-    if (camera) Pick(live?.photo, "Show the recipes on the live picture", now == null, null)
-    stock.forEachIndexed { at, one -> Pick(one.photo, "Show the recipes on the photo ${STOCK[at]}", now == at, at) }
+    if (camera) Pick(live?.photo, tr("Show the recipes on the live picture"), now == null, null)
+    stock.forEachIndexed { at, one -> Pick(one.photo, tr("Show the recipes on the photo %1", STOCK[at]), now == at, at) }
 }
 
 /** The photo on the left, and about what the recipe makes of it on the right. A finger moves the line between them. */
@@ -234,7 +237,7 @@ private fun Compared(subject: Subject, recipe: Recipe) {
     }
     var line by rememberSaveable { mutableStateOf(0.5f) }
     Canvas(
-        Modifier.fillMaxSize().clipToBounds().semantics { contentDescription = "Original on the left, ${recipe.name} simulated on the right. Drag to compare" }
+        Modifier.fillMaxSize().clipToBounds().semantics { contentDescription = tr("Original on the left, %1 simulated on the right. Drag to compare", recipe.name) }
             .pointerInput(Unit) {
                 awaitEachGesture {
                     var finger = awaitFirstDown()
@@ -262,7 +265,7 @@ private fun Compared(subject: Subject, recipe: Recipe) {
     }
     Row(Modifier.fillMaxSize().padding(8.dp), Arrangement.SpaceBetween, Alignment.Bottom) {
         for ((side, seen) in listOf("Original" to (line > 0.25f), "Simulated" to (line < 0.75f))) {
-            Words(side, Modifier.alpha(if (seen) 1f else 0f).clip(CircleShape).background(Color.Black.copy(alpha = 0.55f)).padding(horizontal = 10.dp, vertical = 4.dp), size = 12, color = Color.White)
+            Words(tr(side), Modifier.alpha(if (seen) 1f else 0f).clip(CircleShape).background(Color.Black.copy(alpha = 0.55f)).padding(horizontal = 10.dp, vertical = 4.dp), size = 12, color = Color.White)
         }
     }
 }
@@ -280,10 +283,10 @@ private fun Buttons(content: @Composable () -> Unit) = Row(horizontalArrangement
 @Composable
 private fun TryIt(state: CameraState, slotName: (Int) -> String, onPick: (Int) -> Unit) = Box(
     Modifier.menu {
-        state.recipes.mapIndexed { slot, old -> MenuItem("${slotName(slot)}  " + (old?.let { "replaces ${it.name}" } ?: "is empty"), false) { onPick(slot) } }
+        state.recipes.mapIndexed { slot, old -> MenuItem("${slotName(slot)}  " + (old?.let { tr("replaces %1", it.name) } ?: tr("is empty")), false) { onPick(slot) } }
     }.clip(CircleShape).background(Tint.fill).heightIn(min = 46.dp).padding(horizontal = 20.dp),
     Alignment.Center,
-) { Words("Try on the camera", color = Color.Black, weight = FontWeight.SemiBold, lines = 1) }
+) { Words(tr("Try on the camera"), color = Color.Black, weight = FontWeight.SemiBold, lines = 1) }
 
 private fun Camera.slotName(slot: Int) = recipes?.slotName(slot).orEmpty()
 
@@ -295,30 +298,30 @@ private fun Cards(model: Model, camera: Camera?, shelf: Shelf, subject: Subject?
     val web = LocalUriHandler.current
     val slots = camera?.state?.collectAsState()?.value
     LazyVerticalGrid(
-        GridCells.Fixed(2), Modifier.semantics { contentDescription = "The recipes" }, contentPadding = PaddingValues(bottom = 14.dp),
+        GridCells.Fixed(2), Modifier.semantics { contentDescription = tr("The recipes") }, contentPadding = PaddingValues(bottom = 14.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         whole(photos)
         when (shelf) {
             Shelf.Collection -> {
                 for ((group, some) in collection.groupBy { it.group }) {
-                    whole { Words(group, Modifier.padding(top = 4.dp), size = 17, weight = FontWeight.Bold) }
+                    whole { Words(tr(group), Modifier.padding(top = 4.dp), size = 17, weight = FontWeight.Bold) }
                     items(some) { one ->
-                        Card(one.recipe, subject, one.recipe == chosen, one.recipe.name) { onChoose(Chosen(one.recipe, if (one.by == "Sightline") one.about else "${one.about}  ·  by ${one.by}", false)) }
+                        Card(one.recipe, subject, one.recipe == chosen, one.recipe.name) { onChoose(Chosen(one.recipe, if (one.by == "Sightline") tr(one.about) else tr(one.about) + "  ·  " + tr("by %1", one.by), false)) }
                     }
                 }
                 whole {
-                    Group(about = "The cards show about how a recipe looks. The collection is on GitHub, and everybody can add to it.") {
-                        Line("Look for new recipes", Modifier.tap { model.renewCollection() }, color = Tint.accent)
+                    Group(about = tr("The cards show about how a recipe looks. The collection is on GitHub, and everybody can add to it.")) {
+                        Line(tr("Look for new recipes"), Modifier.tap { model.renewCollection() }, color = Tint.accent)
                     }
                 }
             }
             Shelf.Phone -> {
                 items(own) { recipe -> Card(recipe, subject, recipe == chosen, recipe.name) { onChoose(Chosen(recipe, null, true)) } }
                 whole {
-                    Group(about = "Open ${recipeFiles.endings.joinToString(" and ") { ".$it" }} files here. Your recipes also keep each one that a new one replaces on the camera.") {
-                        Line("Open files", Modifier.tap { picker.launch() }, color = Tint.accent)
-                        Line("Find more on ${recipeFiles.source}", Modifier.tap { web.openUri("https://${recipeFiles.source}") }, color = Tint.accent)
+                    Group(about = tr("Open %1 files here. Your recipes also keep each one that a new one replaces on the camera.", tr(recipeFiles.endings.map { ".$it" }))) {
+                        Line(tr("Open files"), Modifier.tap { picker.launch() }, color = Tint.accent)
+                        Line(tr("Find more on %1", recipeFiles.source), Modifier.tap { web.openUri("https://${recipeFiles.source}") }, color = Tint.accent)
                     }
                 }
             }
@@ -326,7 +329,7 @@ private fun Cards(model: Model, camera: Camera?, shelf: Shelf, subject: Subject?
                 item {
                     if (recipe == null) Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
                         Box(Modifier.fillMaxWidth().aspectRatio(1.5f).clip(RoundedCornerShape(14.dp)).background(Tint.panel))
-                        Words("${camera.slotName(slot)}  Empty", Modifier.padding(horizontal = 4.dp), size = 14, color = Tint.dim)
+                        Words("${camera.slotName(slot)}  " + tr("Empty"), Modifier.padding(horizontal = 4.dp), size = 14, color = Tint.dim)
                     }
                     else Card(recipe, subject, slot == slots.recipeInUse, "${camera.slotName(slot)}  ${recipe.name}") {
                         onChoose(null)

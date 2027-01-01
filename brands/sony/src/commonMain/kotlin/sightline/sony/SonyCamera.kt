@@ -36,6 +36,7 @@ import sightline.ptp.numbers
  * A wrong command can crash a Sony until somebody takes out its battery. So the driver sends only values that the camera offers itself.
  */
 internal class SonyCamera(link: PtpLink, device: DeviceInfo, private val takesValues: Boolean) : PtpCamera(link, device) {
+    override val brand get() = Sony.name
     override val maker get() = SonyMaker
     override val kinds = setOf("JPG", "ARW", "HIF", "MP4")
 

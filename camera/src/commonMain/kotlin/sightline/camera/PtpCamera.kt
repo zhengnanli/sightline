@@ -150,13 +150,11 @@ abstract class PtpCamera(protected val link: PtpLink, protected val device: Devi
         val answer = change(setting, choice) ?: return@withContext
         if (answer == Answer.Ok) return@withContext
         if (!state.value.phoneHasDials && isOnTheDial(setting, answer)) throw OnTheDial(setting)
-        throw CameraMessage(
-            when (answer) {
-                Answer.Busy -> "The camera is busy. Try again"
-                Answer.AccessDenied -> "The camera does not allow a change of ${title(setting)} now"
-                else -> "The camera did not take ${choice.label}"
-            },
-        )
+        throw when (answer) {
+            Answer.Busy -> CameraMessage("The camera is busy. Try again")
+            Answer.AccessDenied -> CameraMessage("The camera does not allow a change of %1 now", title(setting))
+            else -> CameraMessage("The camera did not take %1", choice.label)
+        }
     }
 
     final override suspend fun takeDials(on: Boolean) = withContext(thread) {
@@ -262,8 +260,8 @@ abstract class PtpCamera(protected val link: PtpLink, protected val device: Devi
     override suspend fun delete(files: List<CameraFile>, gone: (CameraFile) -> Unit) = files.forEach { file ->
         for (id in listOf(file.id) + file.copies) when (remove(id)) {
             Answer.Ok -> {}
-            Answer.WriteProtected -> throw CameraMessage("${file.name} is protected on the camera")
-            else -> throw CameraMessage("The camera did not delete ${file.name}")
+            Answer.WriteProtected -> throw CameraMessage("%1 is protected on the camera", file.name)
+            else -> throw CameraMessage("The camera did not delete %1", file.name)
         }
         gone(file)
     }
@@ -284,7 +282,7 @@ abstract class PtpCamera(protected val link: PtpLink, protected val device: Devi
         var done = 0L
         while (done < size) {
             val part = part(file, from + done, minOf(CHUNK, size - done).toInt())
-            if (part.isEmpty()) throw CameraMessage("The camera did not send all of ${file.name}")
+            if (part.isEmpty()) throw CameraMessage("The camera did not send all of %1", file.name)
             done += part.size
             each(part, done / size.toFloat())
         }

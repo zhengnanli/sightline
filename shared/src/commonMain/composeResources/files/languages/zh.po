@@ -1,0 +1,2370 @@
+# Simplified Chinese. The words of the cameras are those of the Chinese manuals of Nikon, Canon and Sony.
+msgid ""
+msgstr ""
+"Project-Id-Version: Sightline\n"
+"Language: zh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: shared/src/androidMain/kotlin/sightline/Album.android.kt shared/src/iosMain/kotlin/sightline/Album.ios.kt
+msgid "%1 is not on the phone"
+msgstr "手机上没有 %1"
+
+#: shared/src/androidMain/kotlin/sightline/Album.android.kt
+msgid "The phone took no photo"
+msgstr "手机没有保存照片"
+
+#: shared/src/androidMain/kotlin/sightline/Album.android.kt
+msgid "The phone did not delete %1"
+msgstr "手机没有删除 %1"
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Allow location and nearby devices in the settings of the phone"
+msgstr "请在手机设置中允许使用位置信息和附近的设备"
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Ready"
+msgstr "就绪"
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Waits while the app uses the camera"
+msgstr "应用正在使用相机，暂停发送位置"
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Location for the camera"
+msgstr "为相机提供位置"
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "No camera is paired yet"
+msgstr "尚未配对相机"
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Bluetooth is off"
+msgstr "蓝牙已关闭"
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Waits for the %1"
+msgstr "正在等待 %1"
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "The %1 waits for another phone. Choose this one there under Paired devices"
+msgstr "%1 正在等待另一部手机。请在相机的“已配对设备”中选择本机"
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Connected to the %1, no place yet"
+msgstr "已连接 %1，尚未定位"
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Sends the place to the %1"
+msgstr "正在向 %1 发送位置"
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Looks for a camera that wants to pair"
+msgstr "正在查找等待配对的相机"
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "camera"
+msgstr "相机"
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Found the %1"
+msgstr "已找到 %1"
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Compare the number on both screens"
+msgstr "请核对两个屏幕上的数字"
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Paired with the %1"
+msgstr "已与 %1 配对"
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "No camera was paired. Start the pairing on the camera, and try again"
+msgstr "未能配对相机。请在相机上开始配对，然后重试"
+
+#: shared/src/commonMain/kotlin/sightline/Language.kt
+msgid "%1 and %2"
+msgstr "%1 和 %2"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Connect"
+msgstr "连接"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "View"
+msgstr "取景"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt
+msgid "Control"
+msgstr "控制"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Recipes"
+msgstr "配方"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Gallery"
+msgstr "图库"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Settings"
+msgstr "设置"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "False color"
+msgstr "伪色"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Zebra"
+msgstr "斑马纹"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Peaking"
+msgstr "峰值对焦"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Scope"
+msgstr "示波器"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Grid"
+msgstr "网格"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Frame"
+msgstr "画幅"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Level"
+msgstr "水平仪"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Sound"
+msgstr "声音"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Info"
+msgstr "信息"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "System"
+msgstr "跟随系统"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Light"
+msgstr "浅色"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Dark"
+msgstr "深色"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Another device uses the camera"
+msgstr "另一台设备正在使用相机"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "The camera does not know this phone. Choose the profile of Sightline on the camera, or make a new one"
+msgstr "相机不认识这部手机。请在相机上选择 Sightline 的配置文件，或新建一个"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "It did not work: %1"
+msgstr "操作失败：%1"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "The phone is in no Wi-Fi, and its hotspot is off"
+msgstr "手机未连接 Wi-Fi，个人热点也已关闭"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "No camera answered. Is it in the same network, and may the app use the local network?"
+msgstr "没有相机响应。相机是否在同一网络中？应用是否获准访问本地网络？"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Connecting. Press OK on the camera if it asks"
+msgstr "正在连接。如果相机询问，请按 OK"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Connecting"
+msgstr "正在连接"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Press OK on the %1"
+msgstr "请在 %1 上按 OK"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "No camera answers at %1"
+msgstr "%1 处没有相机响应"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "The camera sleeps"
+msgstr "相机处于待机状态"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Press the shutter button of the camera halfway to wake it"
+msgstr "半按相机的快门按钮即可唤醒相机"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "The link broke. Connecting again"
+msgstr "连接已断开，正在重新连接"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "%1 is not in your photos: %2"
+msgstr "%1 未存入照片库：%2"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "The collection is on GitHub, and the phone cannot reach it now"
+msgstr "配方集存放在 GitHub 上，手机目前无法访问"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "There are no new recipes"
+msgstr "没有新配方"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "One new recipe"
+msgstr "1 个新配方"
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "%1 new recipes"
+msgstr "%1 个新配方"
+
+#: shared/src/commonMain/kotlin/sightline/picture/Edit.kt
+msgid "Exposure"
+msgstr "曝光"
+
+#: shared/src/commonMain/kotlin/sightline/picture/Edit.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Contrast"
+msgstr "对比度"
+
+#: shared/src/commonMain/kotlin/sightline/picture/Edit.kt
+msgid "Highlights"
+msgstr "高光"
+
+#: shared/src/commonMain/kotlin/sightline/picture/Edit.kt
+msgid "Shadows"
+msgstr "阴影"
+
+#: shared/src/commonMain/kotlin/sightline/picture/Edit.kt
+msgid "Warmth"
+msgstr "色温"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Color"
+msgstr "色彩"
+
+#: shared/src/commonMain/kotlin/sightline/picture/Edit.kt
+msgid "Straighten"
+msgstr "拉直"
+
+#: shared/src/commonMain/kotlin/sightline/picture/Lut.kt
+msgid "This is a 1D LUT. The app needs a 3D LUT"
+msgstr "这是 1D LUT，应用需要 3D LUT"
+
+#: shared/src/commonMain/kotlin/sightline/picture/Lut.kt
+msgid "The LUT does not start at 0"
+msgstr "LUT 的起始值不是 0"
+
+#: shared/src/commonMain/kotlin/sightline/picture/Lut.kt
+msgid "The LUT does not end at 1"
+msgstr "LUT 的结束值不是 1"
+
+#: shared/src/commonMain/kotlin/sightline/picture/Lut.kt
+msgid "The LUT has a line that is not a color: %1"
+msgstr "LUT 中有一行不是颜色值：%1"
+
+#: shared/src/commonMain/kotlin/sightline/picture/Lut.kt
+msgid "This is not a 3D LUT with 2 to 65 steps"
+msgstr "这不是 2 到 65 级的 3D LUT"
+
+#: shared/src/commonMain/kotlin/sightline/picture/Lut.kt
+msgid "The LUT is not complete"
+msgstr "LUT 不完整"
+
+#: shared/src/commonMain/kotlin/sightline/picture/Monitor.kt
+msgid "black"
+msgstr "全黑"
+
+#: shared/src/commonMain/kotlin/sightline/picture/Monitor.kt
+msgid "−6 to −4"
+msgstr "−6 至 −4"
+
+#: shared/src/commonMain/kotlin/sightline/picture/Monitor.kt
+msgid "gray"
+msgstr "中灰"
+
+#: shared/src/commonMain/kotlin/sightline/picture/Monitor.kt
+msgid "1 stop left"
+msgstr "距溢出 1 档"
+
+#: shared/src/commonMain/kotlin/sightline/picture/Monitor.kt
+msgid "clipped"
+msgstr "溢出"
+
+#: shared/src/commonMain/kotlin/sightline/picture/Scopes.kt
+msgid "Waveform"
+msgstr "波形图"
+
+#: shared/src/commonMain/kotlin/sightline/picture/Scopes.kt
+msgid "RGB parade"
+msgstr "RGB 分列图"
+
+#: shared/src/commonMain/kotlin/sightline/picture/Scopes.kt
+msgid "Histogram"
+msgstr "直方图"
+
+#: shared/src/commonMain/kotlin/sightline/ui/App.kt
+msgid "No Camera"
+msgstr "未连接相机"
+
+#: shared/src/commonMain/kotlin/sightline/ui/App.kt
+msgid "Connect a camera"
+msgstr "连接相机"
+
+#: shared/src/commonMain/kotlin/sightline/ui/App.kt
+msgid "Let the phone set it"
+msgstr "改由手机设置"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt shared/src/commonMain/kotlin/sightline/ui/EditScreen.kt
+msgid "Cancel"
+msgstr "取消"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Forget %1?"
+msgstr "忘记 %1？"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "It goes off the list. The camera still knows this phone, until you delete the profile there."
+msgstr "它将从列表中移除。在相机上删除配置文件之前，相机仍会记住这部手机。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Forget"
+msgstr "忘记"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Cameras"
+msgstr "相机"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Camera"
+msgstr "相机"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Looking for cameras"
+msgstr "正在查找相机"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Find cameras"
+msgstr "查找相机"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Address"
+msgstr "地址"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Found"
+msgstr "已找到"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Used before"
+msgstr "曾使用"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Forget %1"
+msgstr "忘记 %1"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "The camera asks only once. It remembers this phone after that."
+msgstr "相机只询问一次，之后就会记住这部手机。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Does the %1 show this code?"
+msgstr "%1 显示的是这个代码吗？"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Does the %1 show a code?"
+msgstr "%1 是否显示了代码？"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "No"
+msgstr "否"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Same code"
+msgstr "代码相同"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Yes, continue"
+msgstr "是，继续"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Connected"
+msgstr "已连接"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Battery"
+msgstr "电池"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Shots left"
+msgstr "剩余张数"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Firmware"
+msgstr "固件"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Disconnect"
+msgstr "断开连接"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Forget this camera"
+msgstr "忘记此相机"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Off: the dials of the camera decide. On: they do nothing until you turn this off."
+msgstr "关闭：由相机的拨盘决定。开启：拨盘不起作用，直到关闭此项。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt
+msgid "The phone sets the exposure"
+msgstr "由手机设置曝光"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "What you give stars on the camera comes to this phone. Live view waits meanwhile."
+msgstr "在相机上标了星级的照片会传到这部手机，传输期间实时画面会暂停。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Get rated photos automatically"
+msgstr "自动获取标星照片"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Location"
+msgstr "位置"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "While this app does not use the camera, the phone tells it over Bluetooth where you are. The camera writes the place into each photo."
+msgstr "当应用不使用相机时，手机会通过蓝牙把所在位置告诉相机，相机会将位置写入每张照片。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Location for photos"
+msgstr "照片位置信息"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Pair with a camera"
+msgstr "与相机配对"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Pair again"
+msgstr "重新配对"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "First on the camera: Network menu, Connect to smart device, Pairing (Bluetooth), Start pairing"
+msgstr "先在相机上操作：网络菜单 > 连接至智能设备 > 配对（Bluetooth）> 开始配对"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "The first time"
+msgstr "首次使用"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Later, choose the same connection on the camera, and tap the camera here."
+msgstr "以后只需在相机上选择同一连接，然后在这里点按该相机。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Video"
+msgstr "视频"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt
+msgid "Photo"
+msgstr "照片"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt
+msgid "The dials set the exposure"
+msgstr "由拨盘设置曝光"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt
+msgid "Choose"
+msgstr "选择"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt
+msgid "Reset"
+msgstr "重置"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "All"
+msgstr "全部"
+
+#: shared/src/commonMain/kotlin/sightline/ui/EditScreen.kt shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Original"
+msgstr "原图"
+
+#: shared/src/commonMain/kotlin/sightline/ui/EditScreen.kt
+msgid "Crop"
+msgstr "裁剪"
+
+#: shared/src/commonMain/kotlin/sightline/ui/EditScreen.kt
+msgid "Turn"
+msgstr "旋转"
+
+#: shared/src/commonMain/kotlin/sightline/ui/EditScreen.kt
+msgid "Saving"
+msgstr "正在保存"
+
+#: shared/src/commonMain/kotlin/sightline/ui/EditScreen.kt
+msgid "Save a copy"
+msgstr "保存副本"
+
+#: shared/src/commonMain/kotlin/sightline/ui/EditScreen.kt
+msgid "The copy is in your photos"
+msgstr "副本已存入照片库"
+
+#: shared/src/commonMain/kotlin/sightline/ui/EditScreen.kt
+msgid "The photo"
+msgstr "照片"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Phone"
+msgstr "手机"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "The files"
+msgstr "文件"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Reading"
+msgstr "正在读取"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Get %1 new"
+msgstr "获取 %1 个新文件"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Deselect day"
+msgstr "取消选择当天"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Select day"
+msgstr "选择当天"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "What you get from the camera comes here"
+msgstr "从相机获取的文件会显示在这里"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "No files of this kind are on the card"
+msgstr "存储卡上没有这类文件"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Clear"
+msgstr "清除选择"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Delete"
+msgstr "删除"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Share"
+msgstr "共享"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Get"
+msgstr "获取"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Delete %1?"
+msgstr "删除 %1？"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Delete %1 files?"
+msgstr "删除 %1 个文件？"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "The phone keeps it in its trash for 30 days. The camera keeps its own file."
+msgstr "文件会在手机的回收站中保留 30 天。相机中的原文件不受影响。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "The phone keeps them in its trash for 30 days. The camera keeps its own files."
+msgstr "这些文件会在手机的回收站中保留 30 天。相机中的原文件不受影响。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "This deletes it from all cards of the camera, and nothing brings it back."
+msgstr "该文件将从相机的所有存储卡中删除，且无法恢复。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "This deletes them from all cards of the camera, and nothing brings them back."
+msgstr "这些文件将从相机的所有存储卡中删除，且无法恢复。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Delete with %1"
+msgstr "连同 %1 一起删除"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Open %1"
+msgstr "打开 %1"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Select"
+msgstr "选择"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "On the phone"
+msgstr "已在手机上"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Selected"
+msgstr "已选择"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "%1 and %2 more"
+msgstr "%1 及另外 %2 个"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Stop after this"
+msgstr "传完此项后停止"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Back"
+msgstr "返回"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Check the focus"
+msgstr "检查对焦"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Play"
+msgstr "播放"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Edit"
+msgstr "编辑"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "On its way"
+msgstr "正在传输"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "1 file"
+msgstr "1 个文件"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "%1 files"
+msgstr "%1 个文件"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "No date"
+msgstr "无日期"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "%1, %2 %3"
+msgstr "%2%3日 %1"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "%1, %2 %3, %4"
+msgstr "%4年%2%3日 %1"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Monday"
+msgstr "星期一"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Tuesday"
+msgstr "星期二"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Wednesday"
+msgstr "星期三"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Thursday"
+msgstr "星期四"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Friday"
+msgstr "星期五"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Saturday"
+msgstr "星期六"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Sunday"
+msgstr "星期日"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "January"
+msgstr "1月"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "February"
+msgstr "2月"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "March"
+msgstr "3月"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "April"
+msgstr "4月"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "May"
+msgstr "5月"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "June"
+msgstr "6月"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "July"
+msgstr "7月"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "August"
+msgstr "8月"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "September"
+msgstr "9月"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "October"
+msgstr "10月"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "November"
+msgstr "11月"
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "December"
+msgstr "12月"
+
+#: shared/src/commonMain/kotlin/sightline/ui/Parts.kt
+msgid "Keep"
+msgstr "保留"
+
+#: shared/src/commonMain/kotlin/sightline/ui/Parts.kt
+msgid "Close the menu"
+msgstr "关闭菜单"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Collection"
+msgstr "配方集"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "My recipes"
+msgstr "我的配方"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "The live picture shows N-Log, HLG or black and white now, so it cannot show other colors"
+msgstr "实时画面目前为 N-Log、HLG 或黑白，因此无法显示其他色彩"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "It goes away from the phone. The camera keeps its own."
+msgstr "它将从手机中删除，相机中的配方不受影响。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Close the preview"
+msgstr "关闭预览"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "The live picture shows it from slot %1"
+msgstr "实时画面正在使用 %1 中的此配方"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Use the one before"
+msgstr "恢复之前的选择"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Put the old one back"
+msgstr "还原旧配方"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Keep it"
+msgstr "保留"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "In use on the camera"
+msgstr "相机正在使用"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Copy to my recipes"
+msgstr "复制到我的配方"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "A sample photo"
+msgstr "示例照片"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Choose one to see about what it does. With a camera, the live picture shows it."
+msgstr "选择一个配方，查看大致效果。连接相机后，实时画面会直接显示效果。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Live"
+msgstr "实时"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Show the recipes on the live picture"
+msgstr "在实时画面上显示配方"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Show the recipes on the photo %1"
+msgstr "在照片 %1 上显示配方"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Original on the left, %1 simulated on the right. Drag to compare"
+msgstr "左侧为原图，右侧为 %1 的模拟效果。拖动以比较"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Simulated"
+msgstr "模拟"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "replaces %1"
+msgstr "替换 %1"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "is empty"
+msgstr "空"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Try on the camera"
+msgstr "在相机上试用"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "The recipes"
+msgstr "配方"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "by %1"
+msgstr "作者：%1"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "The cards show about how a recipe looks. The collection is on GitHub, and everybody can add to it."
+msgstr "卡片显示配方的大致效果。配方集存放在 GitHub 上，任何人都可以添加。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Look for new recipes"
+msgstr "检查新配方"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Open %1 files here. Your recipes also keep each one that a new one replaces on the camera."
+msgstr "可在此打开 %1 文件。相机上被新配方替换的旧配方也会保存在“我的配方”中。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Open files"
+msgstr "打开文件"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Find more on %1"
+msgstr "在 %1 上查找更多"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Empty"
+msgstr "空"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Low"
+msgstr "低"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Medium"
+msgstr "中"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "High"
+msgstr "高"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt camera/src/commonMain/kotlin/sightline/camera/Prop.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Off"
+msgstr "关"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "After 1 minute"
+msgstr "1 分钟后"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "After 2 minutes"
+msgstr "2 分钟后"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "After 5 minutes"
+msgstr "5 分钟后"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "After 10 minutes"
+msgstr "10 分钟后"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Never"
+msgstr "从不"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Appearance"
+msgstr "外观"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "The live picture, the photos and the editor stay dark, because a bright frame changes how the eye sees a picture."
+msgstr "实时画面、照片和编辑界面始终为深色，因为明亮的边框会影响眼睛对画面的判断。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Language"
+msgstr "语言"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Colors"
+msgstr "颜色"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "The LUT of Sightline turns N-Log into Rec.709. Your own .cube file applies to all pictures."
+msgstr "Sightline 自带的 LUT 将 N-Log 转换为 Rec.709。自选的 .cube 文件会应用于所有画面。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "LUT"
+msgstr "LUT"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Choose a .cube file"
+msgstr "选择 .cube 文件"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Exposure and focus"
+msgstr "曝光与对焦"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "The zebra counts in percent of the signal of the camera, before the LUT."
+msgstr "斑马纹按相机信号的百分比计算，在应用 LUT 之前。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Zebra starts at"
+msgstr "斑马纹起始值"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Framing"
+msgstr "构图"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "An anamorphic lens stretches the live picture. The files stay as they are."
+msgstr "使用变形宽银幕镜头时，实时画面会被拉伸还原，文件保持不变。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Frame lines"
+msgstr "画幅框线"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Anamorphic lens"
+msgstr "变形镜头"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Without a touch, the live picture stops, and the camera can go to standby. Recording and copying go on."
+msgstr "一段时间无触摸操作时，实时画面会停止，相机可进入待机。录制和传输不受影响。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "The live picture rests"
+msgstr "实时画面暂停"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Live picture"
+msgstr "实时画面"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Less detail gives more pictures a second on a weak link. It changes only while the camera does not record."
+msgstr "连接较弱时，降低细节可提高帧率。仅在相机未录制时才能更改。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Detail"
+msgstr "细节"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Show the overlays"
+msgstr "显示叠加信息"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Hide the overlays"
+msgstr "隐藏叠加信息"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Waiting for the live picture"
+msgstr "正在等待实时画面"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "The camera saves its battery. Tap to go on"
+msgstr "相机正在省电。点按以继续"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Live picture. Tap to focus"
+msgstr "实时画面。点按以对焦"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt camera/src/commonMain/kotlin/sightline/camera/Prop.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "On"
+msgstr "开"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "%1 left"
+msgstr "剩余 %1"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Scope of the picture"
+msgstr "画面示波器"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Sound level"
+msgstr "音量电平"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt camera/src/commonMain/kotlin/sightline/camera/Camera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Color temperature"
+msgstr "色温"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Temp."
+msgstr "色温"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Picture"
+msgstr "色彩"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Focus"
+msgstr "对焦"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Release"
+msgstr "释放"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Resting"
+msgstr "已暂停"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "%1 fps"
+msgstr "%1 fps"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "shots left"
+msgstr "剩余张数"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Magnify at the focus point"
+msgstr "放大对焦点"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Hold to take photos"
+msgstr "按住以连拍"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Take a photo"
+msgstr "拍照"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Stop recording"
+msgstr "停止录制"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Record"
+msgstr "录制"
+
+#: shared/src/iosMain/kotlin/sightline/Album.ios.kt
+msgid "Allow Sightline to add photos in the settings of the iPhone"
+msgstr "请在 iPhone 的设置中允许 Sightline 添加照片"
+
+#: shared/src/iosMain/kotlin/sightline/Album.ios.kt
+msgid "Allow Sightline to see its photos in the settings of the iPhone"
+msgstr "请在 iPhone 的设置中允许 Sightline 访问其照片"
+
+#: shared/src/iosMain/kotlin/sightline/Album.ios.kt
+msgid "The iPhone shows no picture of %1"
+msgstr "iPhone 无法显示 %1 的画面"
+
+#: shared/src/iosMain/kotlin/sightline/Album.ios.kt
+msgid "The iPhone did not read %1: %2"
+msgstr "iPhone 未能读取 %1：%2"
+
+#: shared/src/iosMain/kotlin/sightline/Album.ios.kt
+msgid "The iPhone did not delete it: %1"
+msgstr "iPhone 未能删除：%1"
+
+#: shared/src/iosMain/kotlin/sightline/Album.ios.kt
+msgid "The iPhone cannot play %1"
+msgstr "iPhone 无法播放 %1"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "%1 is on a dial of the camera"
+msgstr "“%1”由相机的拨盘控制"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Mode"
+msgstr "模式"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Aperture"
+msgstr "光圈"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Shutter"
+msgstr "快门"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Auto ISO"
+msgstr "自动 ISO"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Exposure comp."
+msgstr "曝光补偿"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "White balance"
+msgstr "白平衡"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "File type"
+msgstr "文件类型"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Size"
+msgstr "尺寸"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Tone"
+msgstr "色调模式"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Look"
+msgstr "色彩风格"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Image area"
+msgstr "图像区域"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Focus mode"
+msgstr "对焦模式"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "AF area"
+msgstr "AF 区域"
+
+msgctxt "Canon"
+msgid "AF area"
+msgstr "自动对焦区域"
+
+msgctxt "Sony"
+msgid "AF area"
+msgstr "对焦区域"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Subject"
+msgstr "被摄体"
+
+msgctxt "Nikon"
+msgid "Subject"
+msgstr "拍摄对象"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Metering"
+msgstr "测光"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Stabilizer"
+msgstr "防抖"
+
+msgctxt "Nikon"
+msgid "Stabilizer"
+msgstr "减震"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Release mode"
+msgstr "释放模式"
+
+msgctxt "Canon"
+msgid "Release mode"
+msgstr "驱动模式"
+
+msgctxt "Sony"
+msgid "Release mode"
+msgstr "拍摄模式"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Shutter type"
+msgstr "快门类型"
+
+msgctxt "Canon"
+msgid "Shutter type"
+msgstr "快门模式"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Microphone"
+msgstr "麦克风"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Wind filter"
+msgstr "降低风噪"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Continuous"
+msgstr "连拍"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Fast"
+msgstr "流畅"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Normal"
+msgstr "标准"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Fine"
+msgstr "精细"
+
+#: camera/src/commonMain/kotlin/sightline/camera/Connector.kt
+msgid "Sightline has no driver for the %1 yet"
+msgstr "Sightline 尚不支持 %1"
+
+#: camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt
+msgid "The camera is busy. Try again"
+msgstr "相机正忙，请重试"
+
+#: camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt
+msgid "The camera does not allow a change of %1 now"
+msgstr "相机目前不允许更改“%1”"
+
+#: camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "The camera did not take %1"
+msgstr "相机未接受 %1"
+
+#: camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Self-timer"
+msgstr "自拍"
+
+#: camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt
+msgid "%1 is protected on the camera"
+msgstr "%1 在相机上受保护"
+
+#: camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt
+msgid "The camera did not delete %1"
+msgstr "相机没有删除 %1"
+
+#: camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt
+msgid "The camera did not send all of %1"
+msgstr "相机未能完整发送 %1"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "There is no card in the camera"
+msgstr "相机中没有存储卡"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "The card has an error"
+msgstr "存储卡出错"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "The card is not formatted"
+msgstr "存储卡尚未格式化"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "The card is full"
+msgstr "存储卡已满"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "The camera still writes to the card"
+msgstr "相机仍在写入存储卡"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "The card is write-protected"
+msgstr "存储卡处于写保护状态"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "The camera shows an enlarged picture. Zoom out first"
+msgstr "相机正在显示放大的画面。请先缩小"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "Turn the photo/video selector of the camera to video"
+msgstr "请将相机的照片/视频选择器转至视频"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "The battery is empty"
+msgstr "电池电量已耗尽"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "The camera still takes a picture"
+msgstr "相机仍在拍摄"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "The camera is too hot"
+msgstr "相机温度过高"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "Check the lens or the mount adapter"
+msgstr "请检查镜头或卡口适配器"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Nikon.kt
+msgid "Put the phone and the camera in one network. Outdoors, turn on the hotspot of the phone. On an iPhone, also turn on Maximize Compatibility there."
+msgstr "将手机和相机接入同一网络。在户外时，请打开手机的个人热点。如使用 iPhone，还需在热点设置中打开“最大兼容性”。"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Nikon.kt
+msgid "On the camera: Network menu, Connect to computer, Network settings, Create profile. Search for the Wi-Fi network and choose yours."
+msgstr "在相机上依次选择：网络菜单 > 连接到计算机 > 网络设定 > 创建配置文件。搜索 Wi-Fi 网络并选择要使用的网络。"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Nikon.kt
+msgid "In the same menu, set Connection type to Camera control."
+msgstr "在同一菜单中，将“连接类型”设为“照相机控制”。"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Nikon.kt
+msgid "Tap Find cameras here, and choose the camera. Compare the code, and press OK on the camera."
+msgstr "在这里点按“查找相机”，然后选择相机。核对代码，并在相机上按 OK。"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Nikon.kt
+msgid "The camera does not let the phone control it. Make a new profile on the camera"
+msgstr "相机不允许手机进行控制。请在相机上新建配置文件"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Nikon.kt
+msgid "The camera did not show a code. Make a new profile on the camera"
+msgstr "相机未显示代码。请在相机上新建配置文件"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "Picture Control"
+msgstr "优化校准"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "The camera does not allow live view now"
+msgstr "相机目前不允许实时取景"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "The camera stopped the recording"
+msgstr "相机已停止录制"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "The camera did not take the stored values"
+msgstr "相机未接受已保存的数值"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "This camera has no %1 to build on"
+msgstr "这台相机没有作为基础的“%1”"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "The camera changed %1: %2"
+msgstr "相机更改了 %1：%2"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "the slot is empty"
+msgstr "该位置为空"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "The camera does not offer its own Picture Controls now. The tone must be SDR"
+msgstr "相机目前不提供自定义优化校准。色调模式必须为 SDR"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt brands/canon/src/commonMain/kotlin/sightline/canon/CanonCamera.kt brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "The camera did not stop. Press its record button"
+msgstr "相机没有停止。请按相机上的录制按钮"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt brands/canon/src/commonMain/kotlin/sightline/canon/CanonCamera.kt brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "The camera did not start to record"
+msgstr "相机没有开始录制"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt brands/canon/src/commonMain/kotlin/sightline/canon/CanonCamera.kt brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "The camera did not take a photo"
+msgstr "相机没有拍照"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt brands/canon/src/commonMain/kotlin/sightline/canon/CanonCamera.kt brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "The camera does not magnify the picture now"
+msgstr "相机目前无法放大画面"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "This camera does not list its files"
+msgstr "这台相机不提供文件列表"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Effect"
+msgstr "效果级别"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Sharpening"
+msgstr "锐化"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Mid-range"
+msgstr "中等锐化"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Clarity"
+msgstr "清晰度"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Brightness"
+msgstr "亮度"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Saturation"
+msgstr "饱和度"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Hue"
+msgstr "色相"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Filter"
+msgstr "滤镜效果"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Yellow"
+msgstr "黄色"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Orange"
+msgstr "橙色"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Red"
+msgstr "红色"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Green"
+msgstr "绿色"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Toning"
+msgstr "调色"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Sepia"
+msgstr "棕褐色"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Cyanotype"
+msgstr "冷色调"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Blue green"
+msgstr "蓝绿色"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Blue"
+msgstr "蓝色"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Purple blue"
+msgstr "紫蓝色"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Red purple"
+msgstr "红紫色"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Auto"
+msgstr "自动"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Unknown base"
+msgstr "未知基础"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Own curve"
+msgstr "自定义曲线"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "The file is empty"
+msgstr "文件为空"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "%1 is a Flexible Color recipe. The camera takes this kind only from its card: Manage Picture Control, then Load/save"
+msgstr "%1 是灵活颜色配方。相机只能从存储卡载入这类配方：管理优化校准 > 载入/保存"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Sightline does not know the base of %1"
+msgstr "Sightline 不认识 %1 所用的基础优化校准"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Nobody knows how a file names %1, so this recipe stays here"
+msgstr "目前不清楚“%1”在文件中的名称，因此无法导出此配方"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "This is not a Picture Control. Choose a file with the ending .NP3 or .NCP"
+msgstr "这不是优化校准文件。请选择扩展名为 .NP3 或 .NCP 的文件"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "The file is damaged"
+msgstr "文件已损坏"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Natural light auto"
+msgstr "自然光自动适应"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Sunny"
+msgstr "晴天"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Cloudy"
+msgstr "阴天"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Shade"
+msgstr "阴影"
+
+msgctxt "Nikon"
+msgid "Shade"
+msgstr "背阴"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Incandescent"
+msgstr "白炽灯"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Fluorescent"
+msgstr "荧光灯"
+
+msgctxt "Canon"
+msgid "Fluorescent"
+msgstr "白色荧光灯"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Flash"
+msgstr "闪光灯"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Preset"
+msgstr "手动预设"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Same as photo"
+msgstr "与照片设定相同"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Pinpoint"
+msgstr "微点"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Single point"
+msgstr "单点"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Dynamic S"
+msgstr "动态区域 S"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Dynamic M"
+msgstr "动态区域 M"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Dynamic L"
+msgstr "动态区域 L"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Wide S"
+msgstr "宽区域 S"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Wide L"
+msgstr "宽区域 L"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Wide C1"
+msgstr "宽区域 C1"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Wide C2"
+msgstr "宽区域 C2"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "3D tracking"
+msgstr "3D 跟踪"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Subject tracking"
+msgstr "对象跟踪"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Auto area"
+msgstr "自动区域"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "People"
+msgstr "人物"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Animals"
+msgstr "动物"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Vehicles"
+msgstr "交通工具"
+
+msgctxt "Canon"
+msgid "Vehicles"
+msgstr "车辆"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Birds"
+msgstr "鸟类"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Airplanes"
+msgstr "飞机"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Matrix"
+msgstr "矩阵测光"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Center"
+msgstr "中央重点"
+
+msgctxt "Sony"
+msgid "Center"
+msgstr "中心"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Spot"
+msgstr "点测光"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Highlight"
+msgstr "亮部重点"
+
+msgctxt "Sony"
+msgid "Highlight"
+msgstr "强光"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Sport"
+msgstr "运动"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Single"
+msgstr "单张拍摄"
+
+msgctxt "Canon"
+msgid "Single"
+msgstr "单拍"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Continuous L"
+msgstr "低速连拍"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Continuous H"
+msgstr "高速连拍"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Continuous H+"
+msgstr "高速连拍（延长）"
+
+msgctxt "Canon"
+msgid "Continuous H+"
+msgstr "高速连拍+"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Continuous 15 fps"
+msgstr "连拍 15 fps"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Continuous 30 fps"
+msgstr "连拍 30 fps"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Mechanical"
+msgstr "机械快门"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Electronic front curtain"
+msgstr "电子前帘快门"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Electronic (silent)"
+msgstr "电子快门（静音）"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Manual"
+msgstr "手动"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Bulb"
+msgstr "B 门"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Time"
+msgstr "遥控 B 门"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Basic"
+msgstr "基本"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Basic★"
+msgstr "基本★"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Normal★"
+msgstr "标准★"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Fine★"
+msgstr "精细★"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Standard"
+msgstr "标准"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Neutral"
+msgstr "中性"
+
+msgctxt "Nikon"
+msgid "Neutral"
+msgstr "自然"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Vivid"
+msgstr "鲜艳"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Monochrome"
+msgstr "单色"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Portrait"
+msgstr "人像"
+
+msgctxt "Sony"
+msgid "Portrait"
+msgstr "肖像"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Landscape"
+msgstr "风景"
+
+msgctxt "Canon"
+msgid "Landscape"
+msgstr "风光"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Flat"
+msgstr "平面"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Flat Monochrome"
+msgstr "平面单色"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Deep Tone Monochrome"
+msgstr "深色调单色"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Rich Tone Portrait"
+msgstr "丰富色调人像"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Dream"
+msgstr "梦幻"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Morning"
+msgstr "清晨"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Pop"
+msgstr "流行"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Somber"
+msgstr "低沉"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Dramatic"
+msgstr "戏剧"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Silence"
+msgstr "静寂"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Bleached"
+msgstr "漂白"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Melancholic"
+msgstr "忧郁"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Pure"
+msgstr "纯净"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Denim"
+msgstr "牛仔布"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Toy"
+msgstr "玩具"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Pink"
+msgstr "粉色"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Charcoal"
+msgstr "木炭"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Graphite"
+msgstr "石墨"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Binary"
+msgstr "双色"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Carbon"
+msgstr "黑碳"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Cloud"
+msgstr "云端"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Canon.kt
+msgid "On the camera, open the Wi-Fi or Bluetooth menu, choose Connect to smartphone, then Add a device to connect to. Skip the QR code."
+msgstr "在相机上打开 Wi-Fi 或蓝牙菜单，选择“连接至智能手机(平板电脑)”，再选择“添加要连接的设备”。跳过二维码。"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Canon.kt
+msgid "Join the Wi-Fi of the camera with the phone. The camera shows its name and its password. A camera can also join the network or the hotspot that the phone is in."
+msgstr "将手机连接到相机的 Wi-Fi，网络名称和密码会显示在相机上。相机也可以接入手机所在的网络或手机热点。"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Canon.kt
+msgid "Tap Find cameras here, and choose the camera."
+msgstr "在这里点按“查找相机”，然后选择相机。"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Canon.kt
+msgid "The camera asks about this phone. Press OK on the camera."
+msgstr "相机会询问是否连接这部手机。请在相机上按 OK。"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Canon.kt
+msgid "The %1 does not let a phone control it this way"
+msgstr "%1 不支持以这种方式由手机控制"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/CanonCamera.kt
+msgid "Picture Style"
+msgstr "照片风格"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/CanonCamera.kt
+msgid "The camera records only while the live picture runs"
+msgstr "相机只能在实时画面运行时录制"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/CanonCamera.kt
+msgid "This camera does not tell where its focus points are"
+msgstr "这台相机不提供对焦点的位置"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/CanonCamera.kt brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "The camera did not move the focus point"
+msgstr "相机没有移动对焦点"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Creative auto"
+msgstr "创意自动"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Hybrid auto"
+msgstr "混合式自动"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Movie"
+msgstr "短片"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Scene"
+msgstr "场景"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Night portrait"
+msgstr "夜景人像"
+
+msgctxt "Sony"
+msgid "Night portrait"
+msgstr "夜景肖像"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Sports"
+msgstr "运动"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Close-up"
+msgstr "微距"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "No flash"
+msgstr "闪光灯关闭"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Night scene"
+msgstr "夜景"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Backlight HDR"
+msgstr "HDR 逆光"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Food"
+msgstr "食物"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Panning"
+msgstr "摇摄"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Self-portrait"
+msgstr "自拍人像"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Smooth skin"
+msgstr "平滑皮肤"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Auto, white"
+msgstr "自动（白色优先）"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Daylight"
+msgstr "日光"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Tungsten"
+msgstr "钨丝灯"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Custom"
+msgstr "自定义"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Fine detail"
+msgstr "精致细节"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Faithful"
+msgstr "可靠设置"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "User"
+msgstr "用户定义"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "One-Shot"
+msgstr "单次自动对焦"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Servo"
+msgstr "伺服自动对焦"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "AI Focus"
+msgstr "人工智能自动对焦"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Quick"
+msgstr "快速"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Spot AF"
+msgstr "定点"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "1 point"
+msgstr "单点"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Expand, cross"
+msgstr "扩展（十字）"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Expand, around"
+msgstr "扩展（周围）"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Zone"
+msgstr "区域"
+
+msgctxt "Sony"
+msgid "Zone"
+msgstr "区"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Large zone, wide"
+msgstr "大区域（水平）"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Large zone, tall"
+msgstr "大区域（垂直）"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Flexible zone"
+msgstr "灵活区域"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Whole area"
+msgstr "整个区域"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Face + tracking"
+msgstr "面部+追踪"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Many points"
+msgstr "多点"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Tracking"
+msgstr "跟踪"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Evaluative"
+msgstr "评价测光"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Partial"
+msgstr "局部测光"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Average"
+msgstr "平均测光"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Spot at the AF point"
+msgstr "对焦点处点测光"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Multi-spot"
+msgstr "多点测光"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Single, quiet"
+msgstr "单拍（轻音）"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Single, silent"
+msgstr "单拍（静音）"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Continuous, quiet"
+msgstr "连拍（轻音）"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Continuous L, quiet"
+msgstr "低速连拍（轻音）"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Continuous H, quiet"
+msgstr "高速连拍（轻音）"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Self-timer, series"
+msgstr "自拍连拍"
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Electronic"
+msgstr "电子快门"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Superior auto"
+msgstr "增强自动"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Macro"
+msgstr "微距"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Hand-held twilight"
+msgstr "手持夜景"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Anti motion blur"
+msgstr "动作防抖"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Movie P"
+msgstr "动态影像 P"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Movie A"
+msgstr "动态影像 A"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Movie S"
+msgstr "动态影像 S"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Movie M"
+msgstr "动态影像 M"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Movie auto"
+msgstr "动态影像自动"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "S&Q auto"
+msgstr "S&Q 自动"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Interval P"
+msgstr "间隔拍摄 P"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Interval A"
+msgstr "间隔拍摄 A"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Interval S"
+msgstr "间隔拍摄 S"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Interval M"
+msgstr "间隔拍摄 M"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Interval auto"
+msgstr "间隔拍摄自动"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Fluorescent, warm white"
+msgstr "荧光灯：暖白色"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Fluorescent, cool white"
+msgstr "荧光灯：冷白色"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Fluorescent, day white"
+msgstr "荧光灯：日光白"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Fluorescent, daylight"
+msgstr "荧光灯：日光"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Underwater"
+msgstr "水中自动"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Film"
+msgstr "胶片"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Instant"
+msgstr "即显胶片"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Soft high-key"
+msgstr "柔和高调"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Black and white"
+msgstr "黑白"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Wide"
+msgstr "广域"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Center fix"
+msgstr "中间固定"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Spot S"
+msgstr "点：S"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Spot M"
+msgstr "点：M"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Spot L"
+msgstr "点：L"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Expand spot"
+msgstr "扩展点"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Tracking, wide"
+msgstr "跟踪：广域"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Tracking, zone"
+msgstr "跟踪：区"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Tracking, center fix"
+msgstr "跟踪：中间固定"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Tracking, spot S"
+msgstr "跟踪：点 S"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Tracking, spot M"
+msgstr "跟踪：点 M"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Tracking, spot L"
+msgstr "跟踪：点 L"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Tracking, expand spot"
+msgstr "跟踪：扩展点"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Multi"
+msgstr "多重测光"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Entire screen"
+msgstr "整个屏幕平均"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Spot, large"
+msgstr "点测光：大"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Continuous Hi+"
+msgstr "连拍：Hi+"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Continuous Hi"
+msgstr "连拍：Hi"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Continuous Mid"
+msgstr "连拍：Mid"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Continuous Lo"
+msgstr "连拍：Lo"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Sony.kt
+msgid "Put the phone and the camera in one network: on the camera, Network menu, Wi-Fi, Access Point Set. Outdoors, turn on the hotspot of the phone."
+msgstr "将手机和相机接入同一网络：在相机上选择 网络菜单 > Wi-Fi > 访问点手动设置。在户外时，请打开手机的个人热点。"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Sony.kt
+msgid "In the Network menu, open Cnct./PC Remote, then PC Remote Function, and turn PC Remote on. The app of Sony must not be connected."
+msgstr "在网络菜单中打开“连接/电脑遥控” > “电脑遥控功能”，并将“电脑遥控”设为“开”。此时不能连接索尼的应用。"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Sony.kt
+msgid "In the Network menu, open Network Option, and turn Access Authentication off. Sightline cannot log in to the camera."
+msgstr "在网络菜单中打开“网络选项”，关闭“访问身份验证”。Sightline 无法登录相机。"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Sony.kt
+msgid "Tap Find cameras here, and choose the camera. If it asks about this phone, press OK on the camera."
+msgstr "在这里点按“查找相机”，然后选择相机。如果相机询问是否连接这部手机，请按 OK。"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Sony.kt
+msgid "The %1 does not let a phone control it this way. Turn on PC Remote in its Network menu"
+msgstr "%1 不支持以这种方式由手机控制。请在其网络菜单中打开“电脑遥控”"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "Creative Look"
+msgstr "创意外观"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "Bracketing"
+msgstr "包围曝光"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "The camera found no focus, so it took no photo"
+msgstr "相机未能合焦，因此没有拍照"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "The camera has no focus point in MF"
+msgstr "相机在 MF 模式下没有对焦点"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "This AF area has no place that the phone can move. Choose a spot or a zone"
+msgstr "手机无法移动此对焦区域。请选择“点”或“区”"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "The camera does not show its files to the phone"
+msgstr "相机不向手机显示其文件"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "The camera does not show its files now. Close its menu and its playback"
+msgstr "相机目前无法显示文件。请退出相机的菜单和播放界面"
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "The camera deletes the RAW and the JPEG of a photo only together. Choose both"
+msgstr "相机只能同时删除一张照片的 RAW 和 JPEG。请将两者都选中"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Japanese light"
+msgstr "日系光影"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Spring air: bright, soft and clear. Best with +0.7 EV"
+msgstr "春日空气：明亮、柔和、清透。建议 +0.7 EV"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Milky light and pink blossoms. Best with +1 EV"
+msgstr "奶油般的柔光与粉色花朵。建议 +1 EV"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Clean, bright colors under a high sun. Best with +0.3 EV"
+msgstr "烈日下干净明亮的色彩。建议 +0.3 EV"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Blue turns to sea green, like a bottle of soda. Best with +0.7 EV"
+msgstr "蓝色偏向海绿，宛如一瓶汽水。建议 +0.7 EV"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Soft browns and quiet whites, like an old coffee house"
+msgstr "柔和的棕色与安静的白色，像一家老咖啡馆"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Black and white like fresh snow. Best with +1 EV"
+msgstr "如新雪般的黑白。建议 +1 EV"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Soft light and open shadows, a little faded"
+msgstr "光线柔和，阴影通透，略带褪色"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Rich orange and gentle highlights for low sun"
+msgstr "浓郁的橙色与柔和的高光，适合低角度阳光"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Deep blacks and strong colors, like a slide on the wall"
+msgstr "深邃的黑色与浓烈的色彩，像投在墙上的幻灯片"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Milky blacks and quiet whites"
+msgstr "奶油般的黑色与安静的白色"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Dry colors with crisp detail"
+msgstr "色彩干涩，细节清晰"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Dark greens with room in the highlights"
+msgstr "深沉的绿色，高光留有余地"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Bright, open and cheerful"
+msgstr "明亮、开阔、欢快"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "A long, calm scale for stories"
+msgstr "绵长平静的影调，适合讲故事"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Hard black and white with an orange filter"
+msgstr "硬朗的黑白，配橙色滤镜"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "A long gray scale with a yellow filter"
+msgstr "绵长的灰阶，配黄色滤镜"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "A red filter turns blue skies dark"
+msgstr "红色滤镜让蓝天变暗"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Faded sepia, as if it lay in a drawer for years"
+msgstr "褪色的棕褐色，仿佛在抽屉里放了多年"
+
+#: iosApp/project.yml
+msgid "Sightline talks to your camera over the local network."
+msgstr "Sightline 通过本地网络与相机通信。"
+
+#: iosApp/project.yml
+msgid "Sightline puts the files that you choose on the camera into your photos."
+msgstr "Sightline 会将在相机上选择的文件存入照片库。"
+
+#: iosApp/project.yml
+msgid "Sightline puts the files that you choose on the camera into your photos, and shows, edits and deletes only those."
+msgstr "Sightline 会将在相机上选择的文件存入照片库，并且只显示、编辑和删除这些文件。"

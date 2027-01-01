@@ -47,6 +47,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import kotlin.time.Duration.Companion.seconds
@@ -60,6 +61,9 @@ import sightline.Screen
 import sightline.SystemParts
 import sightline.camera.Camera
 import sightline.camera.CameraFile
+import sightline.maker
+import sightline.speak
+import sightline.tr
 
 private val Screen.icon: ImageVector get() = when (this) {
     Screen.Connect -> Icons.connect
@@ -80,6 +84,9 @@ fun App(model: Model) {
     val edited = remember { mutableStateOf<CameraFile?>(null) }
     val monitor = screen == Screen.View && camera != null
     val dark = if (prefs.appearance == Appearance.System) null else prefs.appearance == Appearance.Dark
+    val system = LocaleList.current
+    LaunchedEffect(prefs.language, system) { speak(prefs.language) }
+    LaunchedEffect(camera) { maker = camera?.brand }
     SystemParts(if (monitor || photos.value != null || edited.value != null) true else dark)
     CompositionLocalProvider(
         LocalMenu provides remember { mutableStateOf(null) },
@@ -139,13 +146,13 @@ private suspend fun PointerInputScope.countTouches(model: Model) = awaitPointerE
 
 @Composable
 private fun Tab(screen: Screen, here: Boolean, modifier: Modifier, onClick: () -> Unit) = Column(
-    modifier.clip(RoundedCornerShape(26.dp)).background(if (here) Tint.line else Color.Transparent)
+    modifier.background(if (here) Tint.line else Color.Transparent, RoundedCornerShape(26.dp)) // no clip, because the corners would cut a long word
         .clickable(null, null, role = Role.Tab, onClick = onClick).semantics { selected = here },
     Arrangement.spacedBy(2.dp, Alignment.CenterVertically), Alignment.CenterHorizontally,
 ) {
     val color = if (here) Tint.accent else Tint.ink
     Glyph(screen.icon, null, color = color)
-    Words(screen.title, size = 10, color = color, weight = FontWeight.Medium, lines = 1)
+    Words(tr(screen.title), Modifier.padding(horizontal = 2.dp), size = 10, color = color, weight = FontWeight.Medium, lines = 1, shrink = true)
 }
 
 @Composable
@@ -153,8 +160,8 @@ private fun NoCamera(model: Model, link: Link) = Column(
     Modifier.fillMaxSize(), Arrangement.spacedBy(8.dp, Alignment.CenterVertically), Alignment.CenterHorizontally,
 ) {
     Glyph(Icons.view, null, size = 52.dp, color = Tint.dim)
-    Words(if (link is Link.Working) link.what else "No Camera", size = 22, weight = FontWeight.Bold)
-    Push("Connect a camera", Modifier.padding(top = 10.dp), Weight.Main) { model.screen.value = Screen.Connect }
+    Words(if (link is Link.Working) link.what else tr("No Camera"), size = 22, weight = FontWeight.Bold)
+    Push(tr("Connect a camera"), Modifier.padding(top = 10.dp), Weight.Main) { model.screen.value = Screen.Connect }
 }
 
 /** What the user should know, from above like a notification. It goes away by itself. */
@@ -174,7 +181,7 @@ private fun Banner(model: Model, modifier: Modifier) {
         ) {
             Words(last?.text.orEmpty(), Modifier.weight(1f, fill = false).padding(vertical = 6.dp), size = 15, weight = FontWeight.Medium)
             last?.again?.let { again ->
-                Push("Let the phone set it", weight = Weight.Main) {
+                Push(tr("Let the phone set it"), weight = Weight.Main) {
                     model.note.value = null
                     model.act {
                         (model.link.value as? Link.On)?.camera?.takeDials(true)

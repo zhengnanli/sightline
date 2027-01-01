@@ -133,6 +133,6 @@ internal fun lookName(number: Int): String? = when (number) {
     100 -> "Same as photo"
     in 101..120 -> creativeLooks[number - 101]
     in 201..209 -> "Custom ${number - 200}"
-    in 301..309 -> "Cloud ${number - 300}"
+    in 301..309 -> "Cloud" + " ${number - 300}"
     else -> null
 }

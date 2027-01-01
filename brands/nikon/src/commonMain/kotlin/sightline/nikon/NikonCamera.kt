@@ -34,6 +34,7 @@ import sightline.ptp.must
 import sightline.ptp.numbers
 
 internal class NikonCamera(link: PtpLink, device: DeviceInfo) : PtpCamera(link, device, CameraState(dialsDecide = true)), RecipeSlots {
+    override val brand get() = Nikon.name
     override val maker get() = NikonMaker
     override val recipes get() = this
     private var descriptions = mapOf<Setting, PropDesc>()
@@ -180,14 +181,14 @@ internal class NikonCamera(link: PtpLink, device: DeviceInfo) : PtpCamera(link, 
         ready()
         if (state.value.recipeInUse != null) readRecipes()
         read(setOf(Setting.Look))
-        if (!answer.ok) throw CameraMessage("The camera did not take " + (choice?.let { "$name ${it.label}" } ?: "the stored values"))
+        if (!answer.ok) throw if (choice == null) CameraMessage("The camera did not take the stored values") else CameraMessage("The camera did not take %1", "$name ${choice.label}")
     }
 
     private fun menu() = if (state.value.video) 1L else 0L
 
     private suspend fun factory(base: Int): ByteArray =
         link.run(NikonOp.GetPicCtrlData, base.toLong(), 0).takeIf { it.ok && it.data.size >= PictureControl.SIZE }?.data
-            ?: throw CameraMessage("This camera has no ${lookName(base)} to build on")
+            ?: throw CameraMessage("This camera has no %1 to build on", lookName(base).orEmpty())
 
     override fun slotName(slot: Int) = "C-${slot + 1}"
 
@@ -200,8 +201,8 @@ internal class NikonCamera(link: PtpLink, device: DeviceInfo) : PtpCamera(link, 
         readRecipes()
         read(setOf(Setting.Look))
         val now = state.value.recipes[slot]
-        if (!answer.ok) throw CameraMessage("The camera did not take ${recipe.name}")
-        if (now?.about != recipe.about) throw CameraMessage("The camera changed ${recipe.name}: ${now?.about ?: "the slot is empty"}")
+        if (!answer.ok) throw CameraMessage("The camera did not take %1", recipe.name)
+        if (now?.about != recipe.about) throw CameraMessage("The camera changed %1: %2", recipe.name, now?.about ?: "the slot is empty")
     }
 
     override suspend fun use(slot: Int) {

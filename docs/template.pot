@@ -1,0 +1,2294 @@
+# The English texts of Sightline. Copy this file to languages/<code>.po for a new language.
+msgid ""
+msgstr ""
+"Project-Id-Version: Sightline\n"
+"Language: \n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: shared/src/androidMain/kotlin/sightline/Album.android.kt shared/src/iosMain/kotlin/sightline/Album.ios.kt
+msgid "%1 is not on the phone"
+msgstr ""
+
+#: shared/src/androidMain/kotlin/sightline/Album.android.kt
+msgid "The phone took no photo"
+msgstr ""
+
+#: shared/src/androidMain/kotlin/sightline/Album.android.kt
+msgid "The phone did not delete %1"
+msgstr ""
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Allow location and nearby devices in the settings of the phone"
+msgstr ""
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Ready"
+msgstr ""
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Waits while the app uses the camera"
+msgstr ""
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Location for the camera"
+msgstr ""
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "No camera is paired yet"
+msgstr ""
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Bluetooth is off"
+msgstr ""
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Waits for the %1"
+msgstr ""
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "The %1 waits for another phone. Choose this one there under Paired devices"
+msgstr ""
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Connected to the %1, no place yet"
+msgstr ""
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Sends the place to the %1"
+msgstr ""
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Looks for a camera that wants to pair"
+msgstr ""
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "camera"
+msgstr ""
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Found the %1"
+msgstr ""
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Compare the number on both screens"
+msgstr ""
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "Paired with the %1"
+msgstr ""
+
+#: shared/src/androidMain/kotlin/sightline/LocationService.kt
+msgid "No camera was paired. Start the pairing on the camera, and try again"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Language.kt
+msgid "%1 and %2"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Connect"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "View"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt
+msgid "Control"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Recipes"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Gallery"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Settings"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "False color"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Zebra"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Peaking"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Scope"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Grid"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Frame"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Level"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Sound"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Info"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "System"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Light"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Dark"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Another device uses the camera"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "The camera does not know this phone. Choose the profile of Sightline on the camera, or make a new one"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "It did not work: %1"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "The phone is in no Wi-Fi, and its hotspot is off"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "No camera answered. Is it in the same network, and may the app use the local network?"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Connecting. Press OK on the camera if it asks"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Connecting"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Press OK on the %1"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "No camera answers at %1"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "The camera sleeps"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "Press the shutter button of the camera halfway to wake it"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "The link broke. Connecting again"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "%1 is not in your photos: %2"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "The collection is on GitHub, and the phone cannot reach it now"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "There are no new recipes"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "One new recipe"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/Model.kt
+msgid "%1 new recipes"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/picture/Edit.kt
+msgid "Exposure"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/picture/Edit.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Contrast"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/picture/Edit.kt
+msgid "Highlights"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/picture/Edit.kt
+msgid "Shadows"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/picture/Edit.kt
+msgid "Warmth"
+msgstr ""
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Color"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/picture/Edit.kt
+msgid "Straighten"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/picture/Lut.kt
+msgid "This is a 1D LUT. The app needs a 3D LUT"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/picture/Lut.kt
+msgid "The LUT does not start at 0"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/picture/Lut.kt
+msgid "The LUT does not end at 1"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/picture/Lut.kt
+msgid "The LUT has a line that is not a color: %1"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/picture/Lut.kt
+msgid "This is not a 3D LUT with 2 to 65 steps"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/picture/Lut.kt
+msgid "The LUT is not complete"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/picture/Monitor.kt
+msgid "black"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/picture/Monitor.kt
+msgid "−6 to −4"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/picture/Monitor.kt
+msgid "gray"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/picture/Monitor.kt
+msgid "1 stop left"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/picture/Monitor.kt
+msgid "clipped"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/picture/Scopes.kt
+msgid "Waveform"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/picture/Scopes.kt
+msgid "RGB parade"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/picture/Scopes.kt
+msgid "Histogram"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/App.kt
+msgid "No Camera"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/App.kt
+msgid "Connect a camera"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/App.kt
+msgid "Let the phone set it"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt shared/src/commonMain/kotlin/sightline/ui/EditScreen.kt
+msgid "Cancel"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Forget %1?"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "It goes off the list. The camera still knows this phone, until you delete the profile there."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Forget"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Cameras"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Camera"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Looking for cameras"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Find cameras"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Address"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Found"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Used before"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Forget %1"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "The camera asks only once. It remembers this phone after that."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Does the %1 show this code?"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Does the %1 show a code?"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "No"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Same code"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Yes, continue"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Connected"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Battery"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Shots left"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Firmware"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Disconnect"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Forget this camera"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Off: the dials of the camera decide. On: they do nothing until you turn this off."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt
+msgid "The phone sets the exposure"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "What you give stars on the camera comes to this phone. Live view waits meanwhile."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Get rated photos automatically"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Location"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "While this app does not use the camera, the phone tells it over Bluetooth where you are. The camera writes the place into each photo."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Location for photos"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Pair with a camera"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Pair again"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "First on the camera: Network menu, Connect to smart device, Pairing (Bluetooth), Start pairing"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "The first time"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ConnectScreen.kt
+msgid "Later, choose the same connection on the camera, and tap the camera here."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Video"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt
+msgid "Photo"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt
+msgid "The dials set the exposure"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt
+msgid "Choose"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt
+msgid "Reset"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ControlScreen.kt shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "All"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/EditScreen.kt shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Original"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/EditScreen.kt
+msgid "Crop"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/EditScreen.kt
+msgid "Turn"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/EditScreen.kt
+msgid "Saving"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/EditScreen.kt
+msgid "Save a copy"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/EditScreen.kt
+msgid "The copy is in your photos"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/EditScreen.kt
+msgid "The photo"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Phone"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "The files"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Reading"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Get %1 new"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Deselect day"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Select day"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "What you get from the camera comes here"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "No files of this kind are on the card"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Clear"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Delete"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Share"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Get"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Delete %1?"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Delete %1 files?"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "The phone keeps it in its trash for 30 days. The camera keeps its own file."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "The phone keeps them in its trash for 30 days. The camera keeps its own files."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "This deletes it from all cards of the camera, and nothing brings it back."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "This deletes them from all cards of the camera, and nothing brings them back."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Delete with %1"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Open %1"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Select"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "On the phone"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Selected"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "%1 and %2 more"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Stop after this"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Back"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Check the focus"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Play"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Edit"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "On its way"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "1 file"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "%1 files"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "No date"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "%1, %2 %3"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "%1, %2 %3, %4"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Monday"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Tuesday"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Wednesday"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Thursday"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Friday"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "Saturday"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Sunday"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "January"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "February"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "March"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "April"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "May"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "June"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "July"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "August"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "September"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "October"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "November"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/GalleryScreen.kt
+msgid "December"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/Parts.kt
+msgid "Keep"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/Parts.kt
+msgid "Close the menu"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Collection"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "My recipes"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "The live picture shows N-Log, HLG or black and white now, so it cannot show other colors"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "It goes away from the phone. The camera keeps its own."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Close the preview"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "The live picture shows it from slot %1"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Use the one before"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Put the old one back"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Keep it"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "In use on the camera"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Copy to my recipes"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "A sample photo"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Choose one to see about what it does. With a camera, the live picture shows it."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Live"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Show the recipes on the live picture"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Show the recipes on the photo %1"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Original on the left, %1 simulated on the right. Drag to compare"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Simulated"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "replaces %1"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "is empty"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Try on the camera"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "The recipes"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "by %1"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "The cards show about how a recipe looks. The collection is on GitHub, and everybody can add to it."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Look for new recipes"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Open %1 files here. Your recipes also keep each one that a new one replaces on the camera."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Open files"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Find more on %1"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Empty"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Low"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Medium"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "High"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt camera/src/commonMain/kotlin/sightline/camera/Prop.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Off"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "After 1 minute"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "After 2 minutes"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "After 5 minutes"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "After 10 minutes"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Never"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Appearance"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "The live picture, the photos and the editor stay dark, because a bright frame changes how the eye sees a picture."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Language"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Colors"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "The LUT of Sightline turns N-Log into Rec.709. Your own .cube file applies to all pictures."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "LUT"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Choose a .cube file"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Exposure and focus"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "The zebra counts in percent of the signal of the camera, before the LUT."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Zebra starts at"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Framing"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "An anamorphic lens stretches the live picture. The files stay as they are."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Frame lines"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Anamorphic lens"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Without a touch, the live picture stops, and the camera can go to standby. Recording and copying go on."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "The live picture rests"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Live picture"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Less detail gives more pictures a second on a weak link. It changes only while the camera does not record."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Detail"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Show the overlays"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Hide the overlays"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Waiting for the live picture"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "The camera saves its battery. Tap to go on"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Live picture. Tap to focus"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt camera/src/commonMain/kotlin/sightline/camera/Prop.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "On"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "%1 left"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Scope of the picture"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Sound level"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt camera/src/commonMain/kotlin/sightline/camera/Camera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Color temperature"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Temp."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Picture"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Focus"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Release"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Resting"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "%1 fps"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "shots left"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Magnify at the focus point"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Hold to take photos"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Take a photo"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Stop recording"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Record"
+msgstr ""
+
+#: shared/src/iosMain/kotlin/sightline/Album.ios.kt
+msgid "Allow Sightline to add photos in the settings of the iPhone"
+msgstr ""
+
+#: shared/src/iosMain/kotlin/sightline/Album.ios.kt
+msgid "Allow Sightline to see its photos in the settings of the iPhone"
+msgstr ""
+
+#: shared/src/iosMain/kotlin/sightline/Album.ios.kt
+msgid "The iPhone shows no picture of %1"
+msgstr ""
+
+#: shared/src/iosMain/kotlin/sightline/Album.ios.kt
+msgid "The iPhone did not read %1: %2"
+msgstr ""
+
+#: shared/src/iosMain/kotlin/sightline/Album.ios.kt
+msgid "The iPhone did not delete it: %1"
+msgstr ""
+
+#: shared/src/iosMain/kotlin/sightline/Album.ios.kt
+msgid "The iPhone cannot play %1"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "%1 is on a dial of the camera"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Mode"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Aperture"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Shutter"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Auto ISO"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Exposure comp."
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "White balance"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "File type"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Size"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Tone"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Look"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Image area"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Focus mode"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "AF area"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Subject"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Metering"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Stabilizer"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Release mode"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Shutter type"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Microphone"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Wind filter"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Continuous"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
+msgid "Fast"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Normal"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Fine"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/Connector.kt
+msgid "Sightline has no driver for the %1 yet"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt
+msgid "The camera is busy. Try again"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt
+msgid "The camera does not allow a change of %1 now"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "The camera did not take %1"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Self-timer"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt
+msgid "%1 is protected on the camera"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt
+msgid "The camera did not delete %1"
+msgstr ""
+
+#: camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt
+msgid "The camera did not send all of %1"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "There is no card in the camera"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "The card has an error"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "The card is not formatted"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "The card is full"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "The camera still writes to the card"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "The card is write-protected"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "The camera shows an enlarged picture. Zoom out first"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "Turn the photo/video selector of the camera to video"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "The battery is empty"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "The camera still takes a picture"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "The camera is too hot"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Codes.kt
+msgid "Check the lens or the mount adapter"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Nikon.kt
+msgid "Put the phone and the camera in one network. Outdoors, turn on the hotspot of the phone. On an iPhone, also turn on Maximize Compatibility there."
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Nikon.kt
+msgid "On the camera: Network menu, Connect to computer, Network settings, Create profile. Search for the Wi-Fi network and choose yours."
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Nikon.kt
+msgid "In the same menu, set Connection type to Camera control."
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Nikon.kt
+msgid "Tap Find cameras here, and choose the camera. Compare the code, and press OK on the camera."
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Nikon.kt
+msgid "The camera does not let the phone control it. Make a new profile on the camera"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Nikon.kt
+msgid "The camera did not show a code. Make a new profile on the camera"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "Picture Control"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "The camera does not allow live view now"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "The camera stopped the recording"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "The camera did not take the stored values"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "This camera has no %1 to build on"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "The camera changed %1: %2"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "the slot is empty"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "The camera does not offer its own Picture Controls now. The tone must be SDR"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt brands/canon/src/commonMain/kotlin/sightline/canon/CanonCamera.kt brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "The camera did not stop. Press its record button"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt brands/canon/src/commonMain/kotlin/sightline/canon/CanonCamera.kt brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "The camera did not start to record"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt brands/canon/src/commonMain/kotlin/sightline/canon/CanonCamera.kt brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "The camera did not take a photo"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt brands/canon/src/commonMain/kotlin/sightline/canon/CanonCamera.kt brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "The camera does not magnify the picture now"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "This camera does not list its files"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Effect"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Sharpening"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Mid-range"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Clarity"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Brightness"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Saturation"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Hue"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Filter"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Yellow"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Orange"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Red"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Green"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Toning"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Sepia"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Cyanotype"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Blue green"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Blue"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Purple blue"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Red purple"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Auto"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Unknown base"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Own curve"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "The file is empty"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "%1 is a Flexible Color recipe. The camera takes this kind only from its card: Manage Picture Control, then Load/save"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Sightline does not know the base of %1"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "Nobody knows how a file names %1, so this recipe stays here"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "This is not a Picture Control. Choose a file with the ending .NP3 or .NCP"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
+msgid "The file is damaged"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Natural light auto"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Sunny"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Cloudy"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Shade"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Incandescent"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Fluorescent"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Flash"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Preset"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Same as photo"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Pinpoint"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Single point"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Dynamic S"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Dynamic M"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Dynamic L"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Wide S"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Wide L"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Wide C1"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Wide C2"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "3D tracking"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Subject tracking"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Auto area"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "People"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Animals"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Vehicles"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Birds"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Airplanes"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Matrix"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Center"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Spot"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Highlight"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Sport"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Single"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Continuous L"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Continuous H"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Continuous H+"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Continuous 15 fps"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Continuous 30 fps"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Mechanical"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Electronic front curtain"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Electronic (silent)"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Manual"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Bulb"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Time"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Basic"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Basic★"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Normal★"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Fine★"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Standard"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Neutral"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Vivid"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Monochrome"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Portrait"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Landscape"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Flat"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Flat Monochrome"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Deep Tone Monochrome"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Rich Tone Portrait"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Dream"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Morning"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Pop"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Somber"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Dramatic"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Silence"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Bleached"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Melancholic"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Pure"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Denim"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Toy"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Pink"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Charcoal"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Graphite"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Binary"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Carbon"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
+msgid "Cloud"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Canon.kt
+msgid "On the camera, open the Wi-Fi or Bluetooth menu, choose Connect to smartphone, then Add a device to connect to. Skip the QR code."
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Canon.kt
+msgid "Join the Wi-Fi of the camera with the phone. The camera shows its name and its password. A camera can also join the network or the hotspot that the phone is in."
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Canon.kt
+msgid "Tap Find cameras here, and choose the camera."
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Canon.kt
+msgid "The camera asks about this phone. Press OK on the camera."
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Canon.kt
+msgid "The %1 does not let a phone control it this way"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/CanonCamera.kt
+msgid "Picture Style"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/CanonCamera.kt
+msgid "The camera records only while the live picture runs"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/CanonCamera.kt
+msgid "This camera does not tell where its focus points are"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/CanonCamera.kt brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "The camera did not move the focus point"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Creative auto"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Hybrid auto"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Movie"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Scene"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Night portrait"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Sports"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Close-up"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "No flash"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Night scene"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Backlight HDR"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Food"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Panning"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Self-portrait"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Smooth skin"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Auto, white"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Daylight"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Tungsten"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Custom"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Fine detail"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Faithful"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "User"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "One-Shot"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Servo"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "AI Focus"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Quick"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Spot AF"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "1 point"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Expand, cross"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Expand, around"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Zone"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Large zone, wide"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Large zone, tall"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Flexible zone"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Whole area"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Face + tracking"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Many points"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Tracking"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Evaluative"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Partial"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Average"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Spot at the AF point"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Multi-spot"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Single, quiet"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Single, silent"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Continuous, quiet"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Continuous L, quiet"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Continuous H, quiet"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt
+msgid "Self-timer, series"
+msgstr ""
+
+#: brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Electronic"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Superior auto"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Macro"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Hand-held twilight"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Anti motion blur"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Movie P"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Movie A"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Movie S"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Movie M"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Movie auto"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "S&Q auto"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Interval P"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Interval A"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Interval S"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Interval M"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Interval auto"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Fluorescent, warm white"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Fluorescent, cool white"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Fluorescent, day white"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Fluorescent, daylight"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Underwater"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Film"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Instant"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Soft high-key"
+msgstr ""
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Black and white"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Wide"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Center fix"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Spot S"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Spot M"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Spot L"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Expand spot"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Tracking, wide"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Tracking, zone"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Tracking, center fix"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Tracking, spot S"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Tracking, spot M"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Tracking, spot L"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Tracking, expand spot"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Multi"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Entire screen"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Spot, large"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Continuous Hi+"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Continuous Hi"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Continuous Mid"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Continuous Lo"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Sony.kt
+msgid "Put the phone and the camera in one network: on the camera, Network menu, Wi-Fi, Access Point Set. Outdoors, turn on the hotspot of the phone."
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Sony.kt
+msgid "In the Network menu, open Cnct./PC Remote, then PC Remote Function, and turn PC Remote on. The app of Sony must not be connected."
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Sony.kt
+msgid "In the Network menu, open Network Option, and turn Access Authentication off. Sightline cannot log in to the camera."
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Sony.kt
+msgid "Tap Find cameras here, and choose the camera. If it asks about this phone, press OK on the camera."
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/Sony.kt
+msgid "The %1 does not let a phone control it this way. Turn on PC Remote in its Network menu"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "Creative Look"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "Bracketing"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "The camera found no focus, so it took no photo"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "The camera has no focus point in MF"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "This AF area has no place that the phone can move. Choose a spot or a zone"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "The camera does not show its files to the phone"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "The camera does not show its files now. Close its menu and its playback"
+msgstr ""
+
+#: brands/sony/src/commonMain/kotlin/sightline/sony/SonyCamera.kt
+msgid "The camera deletes the RAW and the JPEG of a photo only together. Choose both"
+msgstr ""
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Japanese light"
+msgstr ""
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Spring air: bright, soft and clear. Best with +0.7 EV"
+msgstr ""
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Milky light and pink blossoms. Best with +1 EV"
+msgstr ""
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Clean, bright colors under a high sun. Best with +0.3 EV"
+msgstr ""
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Blue turns to sea green, like a bottle of soda. Best with +0.7 EV"
+msgstr ""
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Soft browns and quiet whites, like an old coffee house"
+msgstr ""
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Black and white like fresh snow. Best with +1 EV"
+msgstr ""
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Soft light and open shadows, a little faded"
+msgstr ""
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Rich orange and gentle highlights for low sun"
+msgstr ""
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Deep blacks and strong colors, like a slide on the wall"
+msgstr ""
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Milky blacks and quiet whites"
+msgstr ""
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Dry colors with crisp detail"
+msgstr ""
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Dark greens with room in the highlights"
+msgstr ""
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Bright, open and cheerful"
+msgstr ""
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "A long, calm scale for stories"
+msgstr ""
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Hard black and white with an orange filter"
+msgstr ""
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "A long gray scale with a yellow filter"
+msgstr ""
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "A red filter turns blue skies dark"
+msgstr ""
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Faded sepia, as if it lay in a drawer for years"
+msgstr ""
+
+#: iosApp/project.yml
+msgid "Sightline talks to your camera over the local network."
+msgstr ""
+
+#: iosApp/project.yml
+msgid "Sightline puts the files that you choose on the camera into your photos."
+msgstr ""
+
+#: iosApp/project.yml
+msgid "Sightline puts the files that you choose on the camera into your photos, and shows, edits and deletes only those."
+msgstr ""

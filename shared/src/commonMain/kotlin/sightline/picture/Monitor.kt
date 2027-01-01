@@ -4,6 +4,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Shader
 import sightline.camera.Curve
+import sightline.tr
 
 /** A program for the graphics chip, in the language that Android and Skia share. */
 expect class PictureProgram(source: String) {
@@ -53,13 +54,13 @@ class Monitor {
 }
 
 /** The colors of the false color, and the stops from gray where each one starts. The shader has the same numbers. */
-val falseColorKey = listOf(
-    Color(0xFF7A3FC4) to "black",
-    Color(0xFF2E6BE0) to "−6 to −4",
-    Color(0xFF55B84F) to "gray",
+val falseColorKey get() = listOf(
+    Color(0xFF7A3FC4) to tr("black"),
+    Color(0xFF2E6BE0) to tr("−6 to −4"),
+    Color(0xFF55B84F) to tr("gray"),
     Color(0xFFF2A0B4) to "+1",
-    Color(0xFFF5D938) to "1 stop left",
-    Color(0xFFE5342B) to "clipped",
+    Color(0xFFF5D938) to tr("1 stop left"),
+    Color(0xFFE5342B) to tr("clipped"),
 )
 
 private const val SOURCE = """

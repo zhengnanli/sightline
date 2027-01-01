@@ -43,8 +43,8 @@ internal val props: Map<Setting, Prop> = mapOf(
     Setting.FocusMode to table(0x500A, 0x500A, 2 to "AF-S", 0x8005 to "AF-A", 0x8004 to "AF-C", 0x8006 to "DMF", 1 to "MF"),
     Setting.FocusArea to table(
         SonyProp.FocusArea, SonyProp.FocusArea,
-        1 to "Wide", 2 to "Zone", 3 to "Center", 0x101 to "Spot S", 0x102 to "Spot M", 0x103 to "Spot L", 0x104 to "Expand spot",
-        0x201 to "Tracking, wide", 0x202 to "Tracking, zone", 0x203 to "Tracking, center", 0x204 to "Tracking, spot S", 0x205 to "Tracking, spot M",
+        1 to "Wide", 2 to "Zone", 3 to "Center fix", 0x101 to "Spot S", 0x102 to "Spot M", 0x103 to "Spot L", 0x104 to "Expand spot",
+        0x201 to "Tracking, wide", 0x202 to "Tracking, zone", 0x203 to "Tracking, center fix", 0x204 to "Tracking, spot S", 0x205 to "Tracking, spot M",
         0x206 to "Tracking, spot L", 0x207 to "Tracking, expand spot",
     ),
     Setting.Metering to table(

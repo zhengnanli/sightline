@@ -28,12 +28,16 @@ import io.github.vinceglb.filekit.FileKit
 import io.github.vinceglb.filekit.PlatformFile
 import io.github.vinceglb.filekit.name
 import java.io.File
+import java.util.concurrent.ConcurrentLinkedQueue
+import kotlin.coroutines.CoroutineContext
 import kotlin.io.path.createTempDirectory
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -42,6 +46,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.withTimeout
 import org.jetbrains.skia.EncodedImageFormat
 import org.jetbrains.compose.resources.decodeToImageBitmap
@@ -53,7 +58,8 @@ import sightline.ui.App
 /** Runs the whole app without a window against tools/fake_zf.py, and saves its screens in shared/build/screens. The classes run side by side. */
 abstract class Screens {
     protected val folder = createTempDirectory("sightline").toFile()
-    protected open val appearance = Appearance.Dark
+    protected var light = false
+    protected var code = "en"
     protected val livePicture = "Live picture. Tap to focus"
     protected val photos = java.util.concurrent.CopyOnWriteArrayList<String>()
     protected val phone = FolderAlbum(createTempDirectory("sightline-phone").toFile())
@@ -72,17 +78,28 @@ abstract class Screens {
         return Model(scope, PlatformFile(folder), phone = phone, save = {
             photos += it.name
             File(folder, it.name).copyTo(File(phone.folder, it.name))
-        }, share = share).also { runBlocking { it.begin() } }.also { it.change { old -> old.copy(appearance = appearance) } }
+        }, share = share).also { runBlocking { it.begin() } }.also { model ->
+            model.change { it.copy(appearance = if (light) Appearance.Light else Appearance.Dark, language = code) }
+            runBlocking { speak(code) }
+        }
     }
 
     protected inner class Phone(model: Model, wide: Boolean) : AutoCloseable {
-        private val scene = ImageComposeScene(if (wide) 2400 else 1080, if (wide) 1080 else 2400, Density(2.625f)) { App(model) }
+        /** Like the main thread of a phone: what the model reports from its threads waits until no frame is drawn. */
+        private val work = ConcurrentLinkedQueue<Runnable>()
+        private val thread = object : CoroutineDispatcher() {
+            override fun dispatch(context: CoroutineContext, block: Runnable) {
+                work += block
+            }
+        }
+        private val scene = ImageComposeScene(if (wide) 2400 else 1080, if (wide) 1080 else 2400, Density(2.625f), coroutineContext = thread) { App(model) }
         private var time = 0L
 
         fun run(seconds: Double) {
             val end = System.nanoTime() + (seconds * 1e9).toLong()
             while (System.nanoTime() < end) {
                 time = System.nanoTime()
+                while (true) (work.poll() ?: break).run()
                 scene.render(time).close()
                 Thread.sleep(10)
             }
@@ -97,31 +114,39 @@ abstract class Screens {
 
     protected suspend fun Model.connected() = withTimeout(10.seconds) { (link.first { it is Link.On } as Link.On).camera }
 
+    /** The app in a window, for fingers. What the model reports from its threads waits until no frame is drawn, as on the main thread of a phone. */
     @OptIn(ExperimentalTestApi::class)
-    protected fun ComposeUiTest.waitFor(what: () -> Boolean) {
+    protected fun window(width: Int, height: Int, time: Duration, test: suspend ComposeUiTest.() -> Unit) =
+        runDesktopComposeUiTest(width, height, effectContext = StandardTestDispatcher(), testTimeout = time, block = test)
+
+    @OptIn(ExperimentalTestApi::class)
+    protected fun ComposeUiTest.waitFor(name: String = "", what: () -> Boolean) {
         val end = System.nanoTime() + 6_000_000_000
         while (!what()) {
-            check(System.nanoTime() < end) { "It took too long" }
+            check(System.nanoTime() < end) { "It took too long: $name" }
             mainClock.advanceTimeByFrame()
             Thread.sleep(10)
         }
         mainClock.advanceTimeByFrame()
     }
 
-    /** Taps the first of these words that is on the screen, once it is there. */
+    /** Taps the first of these words that is on the screen, once it is there and stands still. What moves away under the finger takes no tap. */
     @OptIn(ExperimentalTestApi::class)
     protected fun ComposeUiTest.tap(text: String) {
         var before: Offset? = null
-        waitFor { // a note slides in
+        var still = 0
+        waitFor(text) { // a note slides in, and a menu grows
             val now = onAllNodes(hasText(text)).fetchSemanticsNodes().firstOrNull()?.positionInRoot
-            (now != null && now.y >= 0 && now == before).also { before = now }
+            still = if (now != null && now.y >= 0 && now == before) still + 1 else 0
+            before = now
+            still == 5 // one frame is not enough, because a movement starts a frame late
         }
         onAllNodes(hasText(text)).onFirst().performClick()
     }
 
     @OptIn(ExperimentalTestApi::class)
     protected fun ComposeUiTest.press(name: String) {
-        waitFor { onAllNodes(hasContentDescription(name)).fetchSemanticsNodes().isNotEmpty() }
+        waitFor(name) { onAllNodes(hasContentDescription(name)).fetchSemanticsNodes().isNotEmpty() }
         onAllNodes(hasContentDescription(name)).onFirst().performClick()
     }
 
@@ -167,10 +192,11 @@ class WideScreensTest : Screens() {
 
 /** The same screens with the light colors. */
 class LightScreensTest : Screens() {
-    override val appearance = Appearance.Light
-
     @Test
-    fun light() = screens(wide = false, name = "light")
+    fun theLightOnes() {
+        light = true
+        screens(wide = false, name = "light")
+    }
 }
 
 class TallScreensTest : Screens() {
@@ -190,7 +216,7 @@ class OtherBrandsTest : Screens() {
     private fun look(brand: String, camera: Fake, mode: String) = camera.use { fake ->
         val model = model()
         val name = brand.lowercase()
-        runDesktopComposeUiTest(1080, 2400, testTimeout = 60.seconds) {
+        window(1080, 2400, 60.seconds) {
             mainClock.autoAdvance = false
             setContent { CompositionLocalProvider(LocalDensity provides Density(2.625f)) { App(model) } }
             tap(brand)
@@ -238,7 +264,7 @@ class FingersTest : Screens() {
         val model = model()
         model.connectTo("127.0.0.1:${fake.port}")
         val camera = runBlocking { model.connected() }
-        runDesktopComposeUiTest(915, 412, testTimeout = 40.seconds) {
+        window(915, 412, 40.seconds) {
             mainClock.autoAdvance = false // the live picture never rests
             setContent { App(model) }
             val label = { setting: Setting -> camera.state.value.label(setting) }
@@ -290,7 +316,7 @@ class FingersTest : Screens() {
         fun brightness() = camera.frame.value!!.jpeg.decodeToImageBitmap().let { picture ->
             IntArray(picture.width * picture.height).also(picture::readPixels).let { all -> all.sumOf { (it shr 8 and 0xFF).toLong() } / all.size }
         }
-        runDesktopComposeUiTest(393, 852, testTimeout = 60.seconds) {
+        window(393, 852, 60.seconds) {
             mainClock.autoAdvance = false
             setContent { CompositionLocalProvider(LocalDensity provides Density(1f, 1.3f)) { App(model) } }
 
@@ -347,7 +373,7 @@ class FingersTest : Screens() {
         val identity = model.prefs.value.identity
         model.connectTo(here)
         val name = runBlocking { model.connected() }.name
-        runDesktopComposeUiTest(412, 915, testTimeout = 40.seconds) {
+        window(412, 915, 40.seconds) {
             mainClock.autoAdvance = false
             setContent { App(model) }
             waitFor { model.prefs.value.cameras == listOf(SavedCamera(here, name), other) }
@@ -386,7 +412,7 @@ class FingersTest : Screens() {
         model.connectTo("127.0.0.1:${fake.port}")
         val camera = runBlocking { model.connected() }
         runBlocking { camera.set(Setting.Release, camera.state.value.settings.getValue(Setting.Release).choices.first { it.label == "Continuous L" }) }
-        runDesktopComposeUiTest(915, 412, testTimeout = 40.seconds) {
+        window(915, 412, 40.seconds) {
             mainClock.autoAdvance = false
             setContent { App(model) }
             val button = { onNodeWithContentDescription("Hold to take photos") }
@@ -435,7 +461,7 @@ class PhotosTest : Screens() {
         val model = model()
         model.connectTo("127.0.0.1:${fake.port}")
         runBlocking { model.connected() }
-        runDesktopComposeUiTest(915, 412, testTimeout = 40.seconds) {
+        window(915, 412, 40.seconds) {
             mainClock.autoAdvance = false
             setContent { App(model) }
             tap("Gallery")
@@ -491,7 +517,7 @@ class PhotosTest : Screens() {
         model.connectTo("127.0.0.1:${fake.port}")
         val camera = runBlocking { model.connected() }
         val recipes = { camera.state.value.recipes.map { it?.name } }
-        runDesktopComposeUiTest(480, 1700, testTimeout = 40.seconds) {
+        window(480, 1700, 40.seconds) {
             mainClock.autoAdvance = false
             setContent { App(model) }
             // The quick settings, on the picture
@@ -565,7 +591,7 @@ class WindowsTest : Screens() {
         val model = model()
         model.connectTo("127.0.0.1:${fake.port}")
         runBlocking { model.connected() }
-        runDesktopComposeUiTest(915, 412, testTimeout = 40.seconds) {
+        window(915, 412, 40.seconds) {
             mainClock.autoAdvance = false
             setContent { App(model) }
             val scope = hasContentDescription("Scope of the picture")

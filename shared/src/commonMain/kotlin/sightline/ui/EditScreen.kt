@@ -57,6 +57,7 @@ import sightline.picture.Darkroom
 import sightline.picture.Edit
 import sightline.picture.jpegOf
 import sightline.picture.withFacts
+import sightline.tr
 
 private val shapes = listOf("Original" to null, "1:1" to 1f, "4:5" to 0.8f, "5:4" to 1.25f, "2:3" to 2 / 3f, "3:2" to 1.5f, "16:9" to 16 / 9f, "9:16" to 9 / 16f)
 private val scales = Adjust.entries.associateWith { what -> (-what.steps..what.steps).map { Choice(it, label(what, it)) } }
@@ -86,11 +87,11 @@ fun EditScreen(model: Model, phone: PhoneAlbum, file: CameraFile, onClose: () ->
         Column(Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 10.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
             Box(Modifier.weight(1f).fillMaxWidth(), Alignment.Center) { photo?.let { Photo(it, edit) { new -> edit = new } } }
             Row(Modifier.fadeEdges().horizontalScroll(rememberScrollState()).padding(horizontal = 14.dp), Arrangement.spacedBy(6.dp)) {
-                for (what in Adjust.entries) ValueBox(what.title, label(what, edit.steps[what] ?: 0), what == open, Modifier.tap { open = what })
-                ValueBox("Crop", shapes.first { it.second == edit.ratio }.first, false, Modifier.menu {
+                for (what in Adjust.entries) ValueBox(tr(what.title), label(what, edit.steps[what] ?: 0), what == open, Modifier.tap { open = what })
+                ValueBox(tr("Crop"), tr(shapes.first { it.second == edit.ratio }.first), false, Modifier.menu {
                     shapes.map { (name, ratio) -> MenuItem(name, ratio == edit.ratio) { edit = edit.copy(ratio = ratio) } }
                 })
-                ValueBox("Turn", "${edit.turns * 90}°", false, Modifier.tap { edit = edit.copy(turns = (edit.turns + 1) % 4) })
+                ValueBox(tr("Turn"), "${edit.turns * 90}°", false, Modifier.tap { edit = edit.copy(turns = (edit.turns + 1) % 4) })
             }
             val steps = scales.getValue(open)
             val turn = { choice: Choice -> edit = edit.copy(steps = edit.steps + (open to choice.id as Int)) }
@@ -99,15 +100,15 @@ fun EditScreen(model: Model, phone: PhoneAlbum, file: CameraFile, onClose: () ->
                 Modifier.widthIn(max = 640.dp).fillMaxWidth().glass(18.dp, back = Tint.darkGlass), onTurn = turn, onPick = turn,
             )
         }
-        RoundButton(Icons.close, "Cancel", Modifier.align(Alignment.TopStart).padding(12.dp), onClick = close)
-        Push(if (saving) "Saving" else "Save a copy", Modifier.align(Alignment.TopEnd).padding(12.dp), Weight.Main, enabled = !saving && edit != Edit()) {
+        RoundButton(Icons.close, tr("Cancel"), Modifier.align(Alignment.TopStart).padding(12.dp), onClick = close)
+        Push(if (saving) tr("Saving") else tr("Save a copy"), Modifier.align(Alignment.TopEnd).padding(12.dp), Weight.Main, enabled = !saving && edit != Edit()) {
             saving = true
             model.act {
                 try {
                     val name = file.name.substringBeforeLast('.') + EDITED
                     val new = develop(layer, phone.preview(file, Detail.Full)!!, edit)
                     withContext(Dispatchers.Default) { phone.add(name, withFacts(jpegOf(new), phone.bytes(file))) }
-                    model.note.value = Note("The copy is in your photos")
+                    model.note.value = Note(tr("The copy is in your photos"))
                     onClose()
                 } finally {
                     saving = false
@@ -134,7 +135,7 @@ private fun Photo(photo: ImageBitmap, edit: Edit, onEdit: (Edit) -> Unit) = BoxW
     val cut = edit.cut(photo.width, photo.height)
     val shape = cut.width / cut.height
     Canvas(
-        Modifier.aspectRatio(shape, matchHeightConstraintsFirst = maxWidth / maxHeight > shape).semantics { contentDescription = "The photo" }.pointerInput(photo) {
+        Modifier.aspectRatio(shape, matchHeightConstraintsFirst = maxWidth / maxHeight > shape).semantics { contentDescription = tr("The photo") }.pointerInput(photo) {
             detectTransformGestures { _, pan, grow, _ -> change(now.moved(pan * (now.cut(photo.width, photo.height).width / size.width), grow, photo.width, photo.height)) }
         },
     ) {

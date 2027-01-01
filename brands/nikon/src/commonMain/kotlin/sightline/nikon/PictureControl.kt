@@ -67,7 +67,7 @@ internal object PictureControl {
         val values = knobs.drop(1).mapNotNull { knob ->
             when (val value = data[knob.place].toInt()) {
                 0 -> null
-                AUTO -> "${knob.name} auto"
+                AUTO -> "${knob.name} Auto"
                 !in knob.values -> "${knob.name} ?"
                 else -> "${knob.name} ${knob.label(value)}"
             }
@@ -144,8 +144,8 @@ internal object PictureControl {
         val old = records[1]
         val name = old?.let { text(it, 4) } ?: records[0x200]?.let { text(it, 0) } ?: throw CameraMessage(NOT_ONE)
         val base = (old?.drop(24) ?: records[0x300]?.asList()).orEmpty().take(2).fold(0) { sum, byte -> sum shl 8 or (byte.toInt() and 0xFF) }
-        if (base == FLEXIBLE) throw CameraMessage("$name is a Flexible Color recipe. The camera takes this kind only from its card: Manage Picture Control, then Load/save")
-        val data = factory(bases[base] ?: throw CameraMessage("Sightline does not know the base of $name")).copyOf(SIZE)
+        if (base == FLEXIBLE) throw CameraMessage("%1 is a Flexible Color recipe. The camera takes this kind only from its card: Manage Picture Control, then Load/save", name)
+        val data = factory(bases[base] ?: throw CameraMessage("Sightline does not know the base of %1", name)).copyOf(SIZE)
         for (at in 0 until 20) data[2 + at] = name.getOrNull(at)?.takeIf { at < 19 && it in ' '..'~' }?.code?.toByte() ?: 0
         data[23] = 0
 
@@ -175,7 +175,7 @@ internal object PictureControl {
     /** The recipe as a .NP3 file of version 0300, for other cameras and programs. The camera loads it from the folder NIKON/CUSTOMPC of a card. */
     fun toFile(data: ByteArray): ByteArray {
         val number = data[0].toInt()
-        val base = bases.entries.find { it.value == number }?.key ?: throw CameraMessage("Nobody knows how a file names ${lookName(number)}, so this recipe stays here")
+        val base = bases.entries.find { it.value == number }?.key ?: throw CameraMessage("Nobody knows how a file names %1, so this recipe stays here", lookName(number).orEmpty())
         val mono = number == MONOCHROME
         fun bytes(vararg values: Int) = ByteArray(values.size) { values[it].toByte() }
         fun wide(value: Int) = bytes(value shr 24, value shr 16, value shr 8, value)

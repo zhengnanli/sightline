@@ -6,6 +6,7 @@ import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
+import sightline.camera.CameraMessage
 import sightline.picture.Lut
 
 class PictureTest {
@@ -50,7 +51,7 @@ class PictureTest {
         assertEquals(2, lut.size)
         // First row: green is 0. Red changes first, then blue in the next square
         assertContentEquals(intArrayOf(0xFF000000.toInt(), 0xFF0000FF.toInt(), 0xFFFF0000.toInt(), 0xFFFF00FF.toInt()), lut.strip().copyOf(4))
-        assertFailsWith<IllegalArgumentException> { Lut.parse("LUT_1D_SIZE 2\n0 0 0\n1 1 1") }
-        assertFailsWith<IllegalArgumentException> { Lut.parse(text.removeSuffix("1 1 1")) }
+        assertFailsWith<CameraMessage> { Lut.parse("LUT_1D_SIZE 2\n0 0 0\n1 1 1") }
+        assertFailsWith<CameraMessage> { Lut.parse(text.removeSuffix("1 1 1")) }
     }
 }

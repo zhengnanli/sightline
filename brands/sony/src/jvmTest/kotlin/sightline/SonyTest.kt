@@ -43,7 +43,7 @@ class SonyTest {
     @Test
     fun settings() = runBlocking {
         val camera = open()
-        assertEquals("ILCE-7M5", camera.name)
+        assertEquals("Sony ILCE-7M5", camera.name)
         val shown = listOf(
             Setting.Mode to "M", Setting.Aperture to "f/5.6", Setting.Shutter to "1/125", Setting.Iso to "400", Setting.WhiteBalance to "Auto", Setting.FileType to "RAW + JPEG",
             Setting.FrameSize to "L", Setting.Look to "Standard", Setting.ImageArea to "3:2", Setting.FocusMode to "AF-S", Setting.FocusArea to "Spot M", Setting.Metering to "Multi",
@@ -219,7 +219,7 @@ class SonyTest {
     @Test
     fun anOlderCamera() = runBlocking {
         val camera = open("--old")
-        assertEquals("ILCE-7M3", camera.name)
+        assertEquals("Sony ILCE-7M3", camera.name)
         assertEquals("1/125" to false, camera.state.value.settings.getValue(Setting.Shutter).run { current.label to writable })
         assertEquals(false, camera.state.value.dialsDecide)
         camera.choose(Setting.WhiteBalance, "Shade")

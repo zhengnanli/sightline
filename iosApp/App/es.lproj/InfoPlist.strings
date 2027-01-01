@@ -1,0 +1,4 @@
+/* tools/languages.py makes this file */
+NSLocalNetworkUsageDescription = "Sightline se comunica con tu cámara a través de la red local.";
+NSPhotoLibraryAddUsageDescription = "Sightline guarda en tus fotos los archivos que eliges en la cámara.";
+NSPhotoLibraryUsageDescription = "Sightline guarda en tus fotos los archivos que eliges en la cámara, y solo muestra, edita y elimina esos.";

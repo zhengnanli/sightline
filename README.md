@@ -51,7 +51,8 @@ compared.
 | **Connect** | Finds cameras in the network, pairs, and connects again when the link breaks. One switch copies all photos that you give stars on the camera |
 | **Location** | The phone sends its place to a Nikon over Bluetooth while you do not use the app (Android, see below) |
 | **Power** | Without a touch for two minutes, the live picture stops, and the app asks the camera nothing |
-| **Light and dark** | The app follows the phone, or you choose one under Settings. The live picture, the photos and the editor are always dark |
+| **Language** | English, Chinese, Spanish, Norwegian and Dutch, with the words of the camera menus. The app follows the phone, or you choose one under Settings. [Add yours](docs/languages.md) |
+| **Light and dark** | The app follows the phone here too. The live picture, the photos and the editor are always dark |
 
 ## State
 
@@ -135,6 +136,9 @@ No camera at hand? `tools/fake_zf.py` is a Z f in software, `tools/fake_eos.py` 
 then open the project in Xcode. Its test walks through the app in a simulated iPhone while `tools/fake_zf.py --photo` runs, and
 `gh workflow run build.yml` does the same on GitHub. If a camera refuses something, the app writes the command and the answer to the log:
 `adb logcat -s System.out`.
+
+The texts are in `.po` files, one for each language. [docs/languages.md](docs/languages.md) tells how to correct one, how to add a language, and how to write a
+text in the code.
 
 Each brand is a module of its own. It sees only `camera`, and neither the app nor another brand:
 

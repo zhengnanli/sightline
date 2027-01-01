@@ -75,7 +75,7 @@ data class SavedCamera(val host: String, val name: String)
 data class Place(val x: Float, val y: Float)
 
 /** The live picture, the photos and the editor are always dark. */
-enum class Appearance { System, Light, Dark }
+enum class Appearance(val title: String) { System("System"), Light("Light"), Dark("Dark") }
 
 /** What the app remembers. */
 @Serializable
@@ -96,6 +96,8 @@ data class Prefs(
     val restAfter: Int = 2,
     val getMarked: Boolean = false,
     val appearance: Appearance = Appearance.System,
+    /** One of [languages], or null for the one of the system. */
+    val language: String? = null,
     /** How large the pictures in the gallery are, from -2 to 2. */
     val tiles: Int = 0,
     /** The small windows that the user moved. */
@@ -177,6 +179,7 @@ class Model(
         recipeFolder.createDirectories()
         if (prefsFile.exists()) prefs.value = runCatching { json.decodeFromString<Prefs>(prefsFile.readString()) }.getOrDefault(prefs.value)
         prefsFile.writeString(json.encodeToString(prefs.value))
+        speak(prefs.value.language)
         scope.launch {
             combine(visible, touches, prefs.map { it.restAfter }.distinctUntilChanged()) { visible, _, minutes -> if (visible) minutes.minutes else 1.seconds }
                 .collectLatest { time ->
@@ -200,18 +203,18 @@ class Model(
         } catch (e: CancellationException) {
             throw e
         } catch (e: OnTheDial) {
-            note.value = Note(e.message!!, again = what)
+            note.value = Note(tr(e), again = what)
         } catch (e: Exception) {
             note.value = Note(words(e))
         }
     }
 
     private fun words(e: Exception) = when (e) {
-        is CameraMessage -> e.message!!
+        is CameraMessage -> tr(e)
         is PtpIp.NotAccepted ->
-            if (e.busy) "Another device uses the camera"
-            else "The camera does not know this phone. Choose the profile of Sightline on the camera, or make a new one"
-        else -> "It did not work: ${e.message}"
+            if (e.busy) tr("Another device uses the camera")
+            else tr("The camera does not know this phone. Choose the profile of Sightline on the camera, or make a new one")
+        else -> tr("It did not work: %1", tr(e.message.orEmpty()))
     }
 
     // The way to the camera
@@ -231,14 +234,14 @@ class Model(
                 }
             }
             searching.value = false
-            if (own.isEmpty()) note.value = Note("The phone is in no Wi-Fi, and its hotspot is off")
-            else if (found.value.isEmpty()) note.value = Note("No camera answered. Is it in the same network, and may the app use the local network?")
+            if (own.isEmpty()) note.value = Note(tr("The phone is in no Wi-Fi, and its hotspot is off"))
+            else if (found.value.isEmpty()) note.value = Note(tr("No camera answered. Is it in the same network, and may the app use the local network?"))
         }
     }
 
     fun connectTo(address: String) = startLink {
         val new = prefs.value.cameras.none { it.host == address }
-        link.value = Link.Working(if (new) "Connecting. Press OK on the camera if it asks" else "Connecting")
+        link.value = Link.Working(if (new) tr("Connecting. Press OK on the camera if it asks") else tr("Connecting"))
         try {
             stay(address, open(address, asks = new))
         } catch (e: MustPair) {
@@ -248,7 +251,7 @@ class Model(
 
     /** The user compared the codes. After the pairing the camera wants its OK button, and then a new link. */
     fun answerPairing(pairing: Link.Pairing, same: Boolean) = startLink {
-        link.value = Link.Working("Press OK on the ${pairing.question.camera}")
+        link.value = Link.Working(tr("Press OK on the %1", pairing.question.camera))
         pairing.question.answer(same)
         if (same) stay(pairing.host, reopen(pairing.host, tries = 20)) else link.value = Link.Off
     }
@@ -288,7 +291,7 @@ class Model(
         } catch (e: Exception) {
             if (e is CameraMessage || e is MustPair || e is PtpIp.NotAccepted) throw e
             if (e is CancellationException && linkJob?.isCancelled == true) throw e
-            throw CameraMessage("No camera answers at $host")
+            throw CameraMessage("No camera answers at %1", host)
         }
     }
 
@@ -322,10 +325,10 @@ class Model(
             camera.close()
             val slept = resting.value
             if (slept) {
-                link.value = Link.Working("The camera sleeps")
+                link.value = Link.Working(tr("The camera sleeps"))
                 idle.first { !it }
             }
-            link.value = Link.Working(if (slept) "Press the shutter button of the camera halfway to wake it" else "The link broke. Connecting again")
+            link.value = Link.Working(if (slept) tr("Press the shutter button of the camera halfway to wake it") else tr("The link broke. Connecting again"))
             camera = reopen(address, tries = if (slept) 30 else 6)
         }
     }
@@ -345,7 +348,7 @@ class Model(
         }
         launch { prefs.map { it.quality }.distinctUntilChanged().collect { camera.quality(it) } }
         launch {
-            camera.state.distinctUntilChanged { a, b -> a.noteNumber == b.noteNumber }.collect { it.note?.let { text -> note.value = Note(text) } }
+            camera.state.distinctUntilChanged { a, b -> a.noteNumber == b.noteNumber }.collect { it.note?.let { text -> note.value = Note(tr(text)) } }
         }
         launch { copyFiles(camera) }
         launch {
@@ -412,7 +415,7 @@ class Model(
                 return // the file stays in the queue for the next link
             } catch (e: Exception) {
                 println("Sightline: ${file.name} was not copied: $e")
-                note.value = Note("${file.name} is not in your photos: ${e.message}")
+                note.value = Note(tr("%1 is not in your photos: %2", file.name, if (e is CameraMessage) tr(e) else e.message.orEmpty()))
             } finally {
                 withContext(NonCancellable) { copy.delete(mustExist = false) }
             }
@@ -459,7 +462,7 @@ class Model(
         }
         collection.value = (new + collection.value).distinctBy { it.recipe.name }
         val more = new.count { it.recipe !in old }
-        note.value = Note(if (more == 0) "There are no new recipes" else if (more == 1) "One new recipe" else "$more new recipes")
+        note.value = Note(if (more == 0) tr("There are no new recipes") else if (more == 1) tr("One new recipe") else tr("%1 new recipes", more))
     }
 
     fun addRecipes(files: List<PlatformFile>, camera: Camera?) = act {
@@ -468,9 +471,9 @@ class Model(
             val bytes = withContext(Dispatchers.IO) { file.readBytes() }
             keep(camera?.recipes?.recipe(bytes) ?: recipeFiles.recipe(bytes))
         } catch (e: CameraMessage) {
-            problem = if (files.size == 1) e.message else "${file.name}: ${e.message}"
+            problem = if (files.size == 1) tr(e) else "${file.name}: ${tr(e)}"
         }
-        problem?.let { throw CameraMessage(it) }
+        problem?.let { note.value = Note(it) }
     }
 
     /** Hands the recipe to another app, as a file that other cameras and programs read. */
@@ -525,11 +528,7 @@ class Model(
 
     fun addLut(file: PlatformFile, name: String) = act {
         val text = withContext(Dispatchers.IO) { file.readString() }
-        try {
-            Lut.parse(text)
-        } catch (e: IllegalArgumentException) {
-            throw CameraMessage(e.message!!)
-        }
+        Lut.parse(text)
         withContext(Dispatchers.IO) { (lutFolder / name).writeString(text) }
         change { it.copy(lut = name, tools = it.tools + Tool.Lut) }
     }

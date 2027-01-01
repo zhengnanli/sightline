@@ -55,6 +55,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.awaitClose
@@ -72,6 +73,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
+import sightline.camera.fill
 import sightline.nikon.Fix
 import sightline.nikon.SmartHandshake
 import sightline.nikon.locationMessage
@@ -90,12 +92,17 @@ private object Memory {
         get() = store.getString("camera", null)
         set(value) = store.edit().putString("camera", value).apply()
 
+    /** For a start by the system, without the app. */
+    var language: String?
+        get() = store.getString("language", null)
+        set(value) = store.edit().putString("language", value).apply()
+
     /** The first byte must be 1. */
     val identity: ByteArray
         get() = (store.getString("identity", null) ?: (byteArrayOf(1) + Random.nextBytes(7)).toHexString().also { store.edit().putString("identity", it).apply() }).hexToByteArray()
 }
 
-private val state by lazy { MutableStateFlow(CameraLocation(Memory.on, Memory.camera, "")) }
+private val state by lazy { MutableStateFlow(CameraLocation(Memory.on, Memory.camera) { "" }) }
 
 @Composable
 actual fun rememberCameraLocation(): CameraLocationControl? {
@@ -103,7 +110,7 @@ actual fun rememberCameraLocation(): CameraLocationControl? {
     val now by state.collectAsState()
     val allowed = { needed.all { context.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED } }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-        if (allowed()) LocationService.start(context) else state.value = CameraLocation(false, Memory.camera, "Allow location and nearby devices in the settings of the phone")
+        if (allowed()) LocationService.start(context) else state.value = CameraLocation(false, Memory.camera) { tr("Allow location and nearby devices in the settings of the phone") }
     }
     return CameraLocationControl(
         now,
@@ -136,17 +143,19 @@ class LocationService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         try {
-            startForeground(1, notification(state.value.what.ifEmpty { "Ready" }), ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION or ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE)
+            startForeground(1, notification(state.value.what().ifEmpty { tr("Ready") }), ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION or ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE)
         } catch (e: Exception) { // the system started it again by itself, and then it may not have the location
             println("Sightline: no location service: $e")
             stopSelf()
             return START_NOT_STICKY
         }
         Memory.on = true
+        if (intent != null) Memory.language = language.code
         val pair = intent?.getBooleanExtra("pair", false) == true
         if (pair || job == null) {
             job?.cancel()
             job = scope.launch {
+                if (intent == null) speak(Memory.language)
                 if (pair) pair()
                 link.map { it is Link.Off }.distinctUntilChanged().collectLatest { free ->
                     if (free) while (true) serve() else say("Waits while the app uses the camera")
@@ -158,51 +167,51 @@ class LocationService : Service() {
 
     override fun onDestroy() {
         scope.cancel()
-        state.value = CameraLocation(false, Memory.camera, "")
+        state.value = CameraLocation(false, Memory.camera) { "" }
     }
 
-    private fun say(what: String) {
-        if (state.value.what == what && state.value.on) return
-        println("Sightline: location: $what")
+    private fun say(text: String, vararg values: String) {
+        val what = { tr(text, *values) }
+        if (state.value.what() == what() && state.value.on) return
+        println("Sightline: location: ${fill(text, *values)}")
         state.value = CameraLocation(true, Memory.camera, what)
-        getSystemService(NotificationManager::class.java).notify(1, notification(what))
+        getSystemService(NotificationManager::class.java).notify(1, notification(what()))
     }
 
     private fun notification(text: String): Notification {
         getSystemService(NotificationManager::class.java)
-            .createNotificationChannel(NotificationChannel("location", "Location for the camera", NotificationManager.IMPORTANCE_LOW))
+            .createNotificationChannel(NotificationChannel("location", tr("Location for the camera"), NotificationManager.IMPORTANCE_LOW))
         val open = PendingIntent.getActivity(this, 0, packageManager.getLaunchIntentForPackage(packageName), PendingIntent.FLAG_IMMUTABLE)
         return Notification.Builder(this, "location").setSmallIcon(android.R.drawable.ic_menu_mylocation)
-            .setContentTitle("Location for the camera").setContentText(text).setContentIntent(open).setOngoing(true).build()
+            .setContentTitle(tr("Location for the camera")).setContentText(text).setContentIntent(open).setOngoing(true).build()
     }
 
     /** Waits for the camera, and serves it until it goes away. */
     private suspend fun serve() {
-        val name = Memory.camera
-        if (name == null) {
+        val name = Memory.camera ?: run {
             say("No camera is paired yet")
-            delay(Duration.INFINITE)
+            awaitCancellation()
         }
         if (!bluetooth.isEnabled) {
             say("Bluetooth is off")
             return delay(10.seconds)
         }
         try {
-            say("Waits for the $name")
+            say("Waits for the %1", name)
             val number = Memory.identity.copyOf(4)
             val calls = advertisements(ScanFilter.Builder().setManufacturerData(NIKON, byteArrayOf()).build(), ScanSettings.SCAN_MODE_BALANCED)
             val camera = calls.first { call ->
                 val called = call.scanRecord?.getManufacturerSpecificData(NIKON)
                 val us = called != null && called.size >= 4 && called.copyOf(4).contentEquals(number)
-                if (!us && plain(call.scanRecord?.deviceName) == name) say("The $name waits for another phone. Choose this one there under Paired devices")
+                if (!us && plain(call.scanRecord?.deviceName) == name) say("The %1 waits for another phone. Choose this one there under Paired devices", name)
                 us
             }
             CameraTalk(this, camera.device).use { talk ->
                 talk.shakeHands()
-                say("Connected to the $name, no place yet")
+                say("Connected to the %1, no place yet", name)
                 fixes().collect { fix ->
                     talk.write(PLACE, locationMessage(fix))
-                    say("Sends the place to the $name")
+                    say("Sends the place to the %1", name)
                 }
             }
         } catch (e: Exception) {
@@ -219,8 +228,8 @@ class LocationService : Service() {
             advertisements(ScanFilter.Builder().setServiceUuid(ParcelUuid(SERVICE)).build(), ScanSettings.SCAN_MODE_LOW_LATENCY)
                 .first { it.scanRecord?.getManufacturerSpecificData(NIKON) == null }
         }
-        val name = plain(call.scanRecord?.deviceName ?: call.device.name) ?: "camera"
-        say("Found the $name")
+        val name = plain(call.scanRecord?.deviceName ?: call.device.name) ?: tr("camera")
+        say("Found the %1", name)
         CameraTalk(this, call.device).use { talk ->
             talk.shakeHands()
             talk.write(NAME, "Sightline".encodeToByteArray())
@@ -229,7 +238,7 @@ class LocationService : Service() {
         say("Compare the number on both screens")
         withTimeout(2.minutes) { bond(name) }
         Memory.camera = name
-        say("Paired with the $name")
+        say("Paired with the %1", name)
     } catch (e: Exception) {
         currentCoroutineContext().ensureActive()
         println("Sightline: location: pairing: $e")
@@ -314,7 +323,7 @@ class LocationService : Service() {
         fun stop(context: Context) {
             Memory.on = false
             context.stopService(Intent(context, LocationService::class.java))
-            state.value = CameraLocation(false, Memory.camera, "")
+            state.value = CameraLocation(false, Memory.camera) { "" }
         }
 
         const val NIKON = 0x0399

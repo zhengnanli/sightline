@@ -4,6 +4,7 @@ import kotlin.math.cbrt
 import kotlin.math.exp
 import kotlin.math.pow
 import kotlin.math.roundToInt
+import sightline.camera.CameraMessage
 
 /** A table that gives each color a new color. [colors] has red, green and blue from 0 to 1, and red changes first. */
 class Lut(val size: Int, val colors: FloatArray) {
@@ -16,7 +17,7 @@ class Lut(val size: Int, val colors: FloatArray) {
     }
 
     companion object {
-        /** Reads a .cube file. Throws [IllegalArgumentException] with a reason for the user. */
+        /** Reads a .cube file. Throws a [CameraMessage] with the reason for the user. */
         fun parse(text: String): Lut {
             var size = 0
             val colors = ArrayList<Float>()
@@ -24,17 +25,17 @@ class Lut(val size: Int, val colors: FloatArray) {
                 val words = line.split(' ', '\t').filter { it.isNotEmpty() }
                 when {
                     words.isEmpty() || line.startsWith("#") -> {}
-                    words[0] == "LUT_1D_SIZE" -> throw IllegalArgumentException("This is a 1D LUT. The app needs a 3D LUT")
+                    words[0] == "LUT_1D_SIZE" -> throw CameraMessage("This is a 1D LUT. The app needs a 3D LUT")
                     words[0] == "LUT_3D_SIZE" -> size = words.getOrNull(1)?.toIntOrNull() ?: 0
-                    words[0] == "DOMAIN_MIN" -> require(words.drop(1).all { it.toFloatOrNull() == 0f }) { "The LUT does not start at 0" }
-                    words[0] == "DOMAIN_MAX" -> require(words.drop(1).all { it.toFloatOrNull() == 1f }) { "The LUT does not end at 1" }
+                    words[0] == "DOMAIN_MIN" -> if (words.drop(1).any { it.toFloatOrNull() != 0f }) throw CameraMessage("The LUT does not start at 0")
+                    words[0] == "DOMAIN_MAX" -> if (words.drop(1).any { it.toFloatOrNull() != 1f }) throw CameraMessage("The LUT does not end at 1")
                     words.size == 3 && words[0].toFloatOrNull() != null -> words.forEach { word ->
-                        colors += requireNotNull(word.toFloatOrNull()) { "The LUT has a line that is not a color: $line" }
+                        colors += word.toFloatOrNull() ?: throw CameraMessage("The LUT has a line that is not a color: %1", line)
                     }
                 }
             }
-            require(size in 2..65) { "This is not a 3D LUT with 2 to 65 steps" }
-            require(colors.size == 3 * size * size * size) { "The LUT is not complete" }
+            if (size !in 2..65) throw CameraMessage("This is not a 3D LUT with 2 to 65 steps")
+            if (colors.size != 3 * size * size * size) throw CameraMessage("The LUT is not complete")
             return Lut(size, colors.toFloatArray())
         }
 

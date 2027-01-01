@@ -111,7 +111,7 @@ class NikonTest {
     @Test
     fun videoSettings() = runBlocking {
         val camera = open(fake())
-        assertEquals("Z f", camera.name)
+        assertEquals("Nikon Z f", camera.name)
         val state = camera.state.value
         assertTrue(state.video)
         val shown = listOf(
@@ -277,7 +277,7 @@ class NikonTest {
     fun pairing() = runBlocking {
         val port = fake("--pair")
         val question = assertFailsWith<MustPair> { open(port) }
-        assertEquals("Z f" to "4711", question.camera to question.code)
+        assertEquals("Nikon Z f" to "4711", question.camera to question.code)
         question.answer(true)
         val camera = open(port)
         assertEquals("f/4", camera.state.value.label(Setting.Aperture))

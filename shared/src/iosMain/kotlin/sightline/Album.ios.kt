@@ -111,10 +111,10 @@ private object IosAlbum : PhoneAlbum {
     /** The app has numbers for files, and iOS has long names. */
     private fun number(identifier: String) = identifier.fold(7L) { sum, char -> 31 * sum + char.code }
     private fun identifier(file: CameraFile) =
-        own.value.keys.find { number(it) == file.id } ?: throw CameraMessage("${file.name} is not on the phone")
+        own.value.keys.find { number(it) == file.id } ?: throw CameraMessage("%1 is not on the phone", file.name)
 
     private fun asset(file: CameraFile) = PHAsset.fetchAssetsWithLocalIdentifiers(listOf(identifier(file)), null).firstObject as PHAsset?
-        ?: throw CameraMessage("${file.name} is not on the phone")
+        ?: throw CameraMessage("%1 is not on the phone", file.name)
 
     private fun PHAuthorizationStatus.isYes() = this == PHAuthorizationStatusAuthorized || this == PHAuthorizationStatusLimited
 
@@ -180,7 +180,7 @@ private object IosAlbum : PhoneAlbum {
             val request = manager.requestImageForAsset(asset(file), size, PHImageContentModeAspectFit, options) { photo, _ -> waiting.resume(photo) }
             waiting.invokeOnCancellation { manager.cancelImageRequest(request) }
         }
-        photo?.upright() ?: throw CameraMessage("The iPhone shows no picture of ${file.name}")
+        photo?.upright() ?: throw CameraMessage("The iPhone shows no picture of %1", file.name)
     }
 
     /** UIKit turns the photo as its EXIF says, and changes its colors to sRGB. */
@@ -208,7 +208,7 @@ private object IosAlbum : PhoneAlbum {
 
     /** The file as the camera wrote it. */
     private fun original(file: CameraFile) = PHAssetResource.assetResourcesForAsset(asset(file)).filterIsInstance<PHAssetResource>()
-        .firstOrNull { it.type == PHAssetResourceTypePhoto || it.type == PHAssetResourceTypeVideo } ?: throw CameraMessage("${file.name} is not on the phone")
+        .firstOrNull { it.type == PHAssetResourceTypePhoto || it.type == PHAssetResourceTypeVideo } ?: throw CameraMessage("%1 is not on the phone", file.name)
 
     private val fromCloud get() = PHAssetResourceRequestOptions().apply { networkAccessAllowed = true }
 
@@ -222,7 +222,7 @@ private object IosAlbum : PhoneAlbum {
             if (all.size >= enough) done.complete(null)
         }, completionHandler = { done.complete(it) })
         try {
-            done.await()?.let { throw CameraMessage("The iPhone did not read ${file.name}: ${it.localizedDescription}") }
+            done.await()?.let { throw CameraMessage("The iPhone did not read %1: %2", file.name, it.localizedDescription) }
         } finally {
             manager.cancelDataRequest(request)
         }
@@ -246,7 +246,7 @@ private object IosAlbum : PhoneAlbum {
         val assets = PHAsset.fetchAssetsWithLocalIdentifiers(identifiers, null)
         val error = change { PHAssetChangeRequest.deleteAssets(assets) }
         if (error?.code == PHPhotosErrorUserCancelled) return
-        if (error != null) throw CameraMessage("The iPhone did not delete it: ${error.localizedDescription}")
+        if (error != null) throw CameraMessage("The iPhone did not delete it: %1", error.localizedDescription)
         remember { it - identifiers.toSet() }
         this.files.update { it - files.toSet() }
     }
@@ -263,7 +263,7 @@ private object IosAlbum : PhoneAlbum {
                 val error = suspendCancellableCoroutine<NSError?> { waiting ->
                     PHAssetResourceManager.defaultManager().writeDataForAssetResource(original(file), copy.nsUrl, fromCloud) { waiting.resume(it) }
                 }
-                if (error != null) throw CameraMessage("The iPhone did not read ${file.name}: ${error.localizedDescription}")
+                if (error != null) throw CameraMessage("The iPhone did not read %1: %2", file.name, error.localizedDescription)
                 copy
             }
         }
@@ -274,7 +274,7 @@ private object IosAlbum : PhoneAlbum {
         val options = PHVideoRequestOptions().apply { networkAccessAllowed = true }
         val video = suspendCancellableCoroutine<AVPlayerItem?> { waiting ->
             PHImageManager.defaultManager().requestPlayerItemForVideo(asset(file), options) { item, _ -> waiting.resume(item) }
-        } ?: throw CameraMessage("The iPhone cannot play ${file.name}")
+        } ?: throw CameraMessage("The iPhone cannot play %1", file.name)
         val screen = AVPlayerViewController().apply { player = AVPlayer(playerItem = video) }
         UIApplication.sharedApplication.keyWindow?.rootViewController?.presentViewController(screen, true) { screen.player?.play() }
     }

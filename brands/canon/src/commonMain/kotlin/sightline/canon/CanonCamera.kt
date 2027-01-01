@@ -31,6 +31,7 @@ import sightline.ptp.numbers
 /** [phone] is the way of the app of Canon. A camera that refuses it takes the way of its program for computers. */
 internal class CanonCamera(link: PtpLink, device: DeviceInfo, private val phone: Boolean) : PtpCamera(link, device) {
     override val firmware = device.firmware.removePrefix("3-")
+    override val brand get() = Canon.name
     override val maker get() = CanonMaker
 
     /** What the camera said about each property: the value, and the values that it takes now. */

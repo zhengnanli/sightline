@@ -26,7 +26,7 @@ class PictureControlTest {
         )
         val data = PictureControl.fromFile(np3, factory)
         assertContentEquals(bytes(2, 0) + name("Autumn") + bytes(0, 0, 0, 11, 2, -128, 4, 0, 6, -12, 0, 0, 0, 0), data)
-        assertEquals("Neutral  ·  Sharpening +2.75  ·  Mid-range +0.5  ·  Clarity auto  ·  Contrast +1  ·  Saturation +1.5  ·  Hue −3", PictureControl.recipe(data)!!.about)
+        assertEquals("Neutral  ·  Sharpening +2.75  ·  Mid-range +0.5  ·  Clarity Auto  ·  Contrast +1  ·  Saturation +1.5  ·  Hue −3", PictureControl.recipe(data)!!.about)
     }
 
     @Test

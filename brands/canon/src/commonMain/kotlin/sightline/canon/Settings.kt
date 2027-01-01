@@ -50,7 +50,7 @@ internal val props: Map<Setting, Prop> = mapOf(
     Setting.FocusMode to table(CanonProp.FocusMode, 4, 0 to "One-Shot", 1 to "Servo", 2 to "AI Focus", 3 to "MF"),
     Setting.FocusArea to table(
         0xD1BA, 4,
-        0 to "Quick", 10 to "Spot", 1 to "1 point", 5 to "Expand, cross", 6 to "Expand, around", 4 to "Zone", 7 to "Large zone, wide", 8 to "Large zone, tall",
+        0 to "Quick", 10 to "Spot AF", 1 to "1 point", 5 to "Expand, cross", 6 to "Expand, around", 4 to "Zone", 7 to "Large zone, wide", 8 to "Large zone, tall",
         11 to "Flexible zone 1", 12 to "Flexible zone 2", 13 to "Flexible zone 3", 14 to "Whole area", 2 to "Face + tracking", 3 to "Many points", 9 to "Tracking",
     ),
     Setting.Subject to table(0xD229, 4, 0 to "Off", 4 to "Auto", 1 to "People", 2 to "Animals", 3 to "Vehicles"),
@@ -99,7 +99,7 @@ private fun fileType(four: Words): String? {
     val (_, kind, size, compression) = four.map { it.toInt() }
     return when (kind) {
         6 -> if (compression == 3) "cRAW" else listOf("RAW", "mRAW", "sRAW").getOrNull(size)
-        1 -> mapOf(0 to "L", 1 to "M", 2 to "S", 5 to "M1", 6 to "M2", 0xE to "S1", 0xF to "S2", 0x10 to "S3")[size]?.let { "JPEG $it" + if (compression == 2) " normal" else "" }
+        1 -> mapOf(0 to "L", 1 to "M", 2 to "S", 5 to "M1", 6 to "M2", 0xE to "S1", 0xF to "S2", 0x10 to "S3")[size]?.let { "JPEG $it" + if (compression == 2) " Normal" else "" }
         else -> null
     }
 }

@@ -17,6 +17,7 @@
         android:allowBackup="false"
         android:icon="@mipmap/icon"
         android:label="Sightline"
+        android:localeConfig="@xml/languages"
         android:theme="@style/App">
         <activity
             android:name="sightline.MainActivity"

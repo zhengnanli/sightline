@@ -20,7 +20,9 @@ import sightline.Appearance
 import sightline.Model
 import sightline.Prefs
 import sightline.camera.LiveQuality
+import sightline.languages
 import sightline.picture.Scope
+import sightline.tr
 
 val frameRatios = listOf("2.39:1" to 2.39f, "2:1" to 2f, "1.85:1" to 1.85f, "16:9" to 16 / 9f, "4:5" to 0.8f, "1:1" to 1f, "9:16" to 9 / 16f)
 val peakingNames = listOf("Low", "Medium", "High")
@@ -29,7 +31,7 @@ private val rests = listOf("After 1 minute" to 1f, "After 2 minutes" to 2f, "Aft
 private const val OWN_LUT = "N-Log to Rec.709"
 
 @Composable
-fun SettingsScreen(model: Model) = Page("Settings", { Picture(model) }, { Framing(model) })
+fun SettingsScreen(model: Model) = Page(tr("Settings"), { Picture(model) }, { Framing(model) })
 
 /** A title, and below it one or two columns of groups. */
 @Composable
@@ -47,45 +49,49 @@ fun Page(title: String, vararg columns: @Composable () -> Unit) = BoxWithConstra
 private fun Picture(model: Model) {
     val prefs by model.prefs.collectAsState()
     val picker = rememberFilePickerLauncher { file -> if (file != null) model.addLut(file, file.name) }
-    Group("Appearance", "The live picture, the photos and the editor stay dark, because a bright frame changes how the eye sees a picture.") {
-        Line("Colors") {
-            Segments(Appearance.entries, prefs.appearance, { it.name }, Modifier.width(210.dp)) { new -> model.change { it.copy(appearance = new) } }
+    Group(tr("Appearance"), tr("The live picture, the photos and the editor stay dark, because a bright frame changes how the eye sees a picture.")) {
+        val system = tr("System")
+        MenuLine(tr("Language"), languages[prefs.language] ?: system) {
+            pick(model, listOf(null) + languages.keys, prefs.language, { languages[it] ?: system }) { copy(language = it) }
+        }
+        Line(tr("Colors")) {
+            Segments(Appearance.entries, prefs.appearance, { tr(it.title) }, Modifier.width(210.dp)) { new -> model.change { it.copy(appearance = new) } }
         }
     }
-    Group("Color", "The LUT of Sightline turns N-Log into Rec.709. Your own .cube file applies to all pictures.") {
-        MenuLine("LUT", prefs.lut ?: OWN_LUT) {
+    Group(tr("Color"), tr("The LUT of Sightline turns N-Log into Rec.709. Your own .cube file applies to all pictures.")) {
+        MenuLine(tr("LUT"), prefs.lut ?: OWN_LUT) {
             listOf(MenuItem(OWN_LUT, prefs.lut == null) { model.change { it.copy(lut = null) } }) +
                 listOfNotNull(prefs.lut?.let { MenuItem(it, true) {} }) +
-                MenuItem("Choose a .cube file", false) { picker.launch() }
+                MenuItem(tr("Choose a .cube file"), false) { picker.launch() }
         }
     }
-    Group("Exposure and focus", "The zebra counts in percent of the signal of the camera, before the LUT.") {
-        MenuLine("Zebra starts at", "${prefs.zebra}%") { pick(model, listOf(60, 70, 80, 90, 95, 100), prefs.zebra, { "$it%" }) { copy(zebra = it) } }
-        Line("Peaking") {
-            Segments(listOf(1, 2, 3), prefs.peaking, { peakingNames[it - 1] }, Modifier.width(210.dp)) { level -> model.change { it.copy(peaking = level) } }
+    Group(tr("Exposure and focus"), tr("The zebra counts in percent of the signal of the camera, before the LUT.")) {
+        MenuLine(tr("Zebra starts at"), "${prefs.zebra}%") { pick(model, listOf(60, 70, 80, 90, 95, 100), prefs.zebra, { "$it%" }) { copy(zebra = it) } }
+        Line(tr("Peaking")) {
+            Segments(listOf(1, 2, 3), prefs.peaking, { tr(peakingNames[it - 1]) }, Modifier.width(210.dp)) { level -> model.change { it.copy(peaking = level) } }
         }
-        MenuLine("Scope", prefs.scope.title) { pick(model, Scope.entries, prefs.scope, { it.title }) { copy(scope = it) } }
+        MenuLine(tr("Scope"), tr(prefs.scope.title)) { pick(model, Scope.entries, prefs.scope, { tr(it.title) }) { copy(scope = it) } }
     }
 }
 
 @Composable
 private fun Framing(model: Model) {
     val prefs by model.prefs.collectAsState()
-    Group("Framing", "An anamorphic lens stretches the live picture. The files stay as they are.") {
-        MenuLine("Frame lines", frameRatios.nameOf(prefs.frameLines)) { pick(model, frameRatios.map { it.second }, prefs.frameLines, frameRatios::nameOf) { copy(frameLines = it) } }
-        MenuLine("Anamorphic lens", lenses.nameOf(prefs.squeeze)) { pick(model, lenses.map { it.second }, prefs.squeeze, lenses::nameOf) { copy(squeeze = it) } }
+    Group(tr("Framing"), tr("An anamorphic lens stretches the live picture. The files stay as they are.")) {
+        MenuLine(tr("Frame lines"), frameRatios.nameOf(prefs.frameLines)) { pick(model, frameRatios.map { it.second }, prefs.frameLines, frameRatios::nameOf) { copy(frameLines = it) } }
+        MenuLine(tr("Anamorphic lens"), lenses.nameOf(prefs.squeeze)) { pick(model, lenses.map { it.second }, prefs.squeeze, lenses::nameOf) { copy(squeeze = it) } }
     }
-    Group("Battery", "Without a touch, the live picture stops, and the camera can go to standby. Recording and copying go on.") {
-        MenuLine("The live picture rests", rests.nameOf(prefs.restAfter.toFloat())) { pick(model, rests.map { it.second.toInt() }, prefs.restAfter, { rests.nameOf(it.toFloat()) }) { copy(restAfter = it) } }
+    Group(tr("Battery"), tr("Without a touch, the live picture stops, and the camera can go to standby. Recording and copying go on.")) {
+        MenuLine(tr("The live picture rests"), rests.nameOf(prefs.restAfter.toFloat())) { pick(model, rests.map { it.second.toInt() }, prefs.restAfter, { rests.nameOf(it.toFloat()) }) { copy(restAfter = it) } }
     }
-    Group("Live picture", "Less detail gives more pictures a second on a weak link. It changes only while the camera does not record.") {
-        Line("Detail") {
-            Segments(LiveQuality.entries, prefs.quality, { it.name }, Modifier.width(210.dp)) { quality -> model.change { it.copy(quality = quality) } }
+    Group(tr("Live picture"), tr("Less detail gives more pictures a second on a weak link. It changes only while the camera does not record.")) {
+        Line(tr("Detail")) {
+            Segments(LiveQuality.entries, prefs.quality, { tr(it.title) }, Modifier.width(210.dp)) { quality -> model.change { it.copy(quality = quality) } }
         }
     }
 }
 
-fun List<Pair<String, Float>>.nameOf(value: Float) = find { it.second == value }?.first.orEmpty()
+fun List<Pair<String, Float>>.nameOf(value: Float) = find { it.second == value }?.first?.let { tr(it) }.orEmpty()
 
 private fun <T> pick(model: Model, all: List<T>, now: T, name: (T) -> String, change: Prefs.(T) -> Prefs) =
     all.map { one -> MenuItem(name(one), one == now) { model.change { it.change(one) } } }

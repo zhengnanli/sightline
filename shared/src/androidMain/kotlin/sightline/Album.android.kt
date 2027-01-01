@@ -66,7 +66,7 @@ private class AndroidAlbum : PhoneAlbum {
         }.asImageBitmap()
 
     override suspend fun bytes(file: CameraFile): ByteArray = withContext(Dispatchers.IO) {
-        resolver.openInputStream(uri(file))?.use { it.readBytes() } ?: throw CameraMessage("${file.name} is not on the phone")
+        resolver.openInputStream(uri(file))?.use { it.readBytes() } ?: throw CameraMessage("%1 is not on the phone", file.name)
     }
 
     override suspend fun add(name: String, jpeg: ByteArray) = withContext(Dispatchers.IO) {
@@ -86,7 +86,7 @@ private class AndroidAlbum : PhoneAlbum {
     override suspend fun delete(files: List<CameraFile>) = withContext(Dispatchers.IO) {
         for (file in files) {
             val done = resolver.update(uri(file), ContentValues().apply { put(MediaStore.MediaColumns.IS_TRASHED, 1) }, null, null)
-            if (done == 0) throw CameraMessage("The phone did not delete ${file.name}")
+            if (done == 0) throw CameraMessage("The phone did not delete %1", file.name)
             this@AndroidAlbum.files.update { it - file }
         }
     }
