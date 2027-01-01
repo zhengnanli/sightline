@@ -762,6 +762,14 @@ msgid "It goes away from the phone. The camera keeps its own."
 msgstr ""
 
 #: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "It goes away from the camera. The phone keeps its own."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "It goes away from the camera, and the phone has no copy."
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
 msgid "Close the preview"
 msgstr ""
 
@@ -1345,6 +1353,14 @@ msgstr ""
 msgid "the slot is empty"
 msgstr ""
 
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Standard"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "The camera does not let the app delete it. Delete it on the camera: shooting menu, Manage Picture Control"
+msgstr ""
+
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
 msgid "The camera does not offer its own Picture Controls now. The tone must be SDR"
 msgstr ""
@@ -1663,10 +1679,6 @@ msgstr ""
 
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
 msgid "Fine★"
-msgstr ""
-
-#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
-msgid "Standard"
 msgstr ""
 
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt

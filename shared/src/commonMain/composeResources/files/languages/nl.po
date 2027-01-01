@@ -764,6 +764,14 @@ msgid "It goes away from the phone. The camera keeps its own."
 msgstr "Het verdwijnt van de telefoon. De camera houdt zijn eigen recept."
 
 #: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "It goes away from the camera. The phone keeps its own."
+msgstr "Het verdwijnt van de camera. De telefoon houdt zijn eigen recept."
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "It goes away from the camera, and the phone has no copy."
+msgstr "Het verdwijnt van de camera, en de telefoon heeft geen kopie."
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
 msgid "Close the preview"
 msgstr "Voorbeeld sluiten"
 
@@ -1367,6 +1375,14 @@ msgstr "De camera heeft %1 gewijzigd: %2"
 msgid "the slot is empty"
 msgstr "de plaats is leeg"
 
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Standard"
+msgstr "Standaard"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "The camera does not let the app delete it. Delete it on the camera: shooting menu, Manage Picture Control"
+msgstr "De camera laat de app het niet verwijderen. Verwijder het op de camera: opnamemenu, Manage Picture Control"
+
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
 msgid "The camera does not offer its own Picture Controls now. The tone must be SDR"
 msgstr "De camera biedt nu geen eigen Picture Controls aan. De toonmodus moet SDR zijn"
@@ -1702,10 +1718,6 @@ msgstr "Normaal★"
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
 msgid "Fine★"
 msgstr "Fijn★"
-
-#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
-msgid "Standard"
-msgstr "Standaard"
 
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
 msgid "Neutral"

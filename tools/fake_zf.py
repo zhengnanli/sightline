@@ -294,7 +294,7 @@ class Camera:
             return UNSUPPORTED, None
         if op == 0x1001:
             pairing = [0x1001, 0x1002, 0x1003, 0x952B, 0x935A]
-            more = [0x100B, 0x1014, 0x1015, 0x1016, 0x90CC, 0x90CD, 0x90CF, 0x9201, 0x9202, 0x9205, 0x9207, 0x920A, 0x920B, 0x920C, 0x9421, 0x9428, 0x9431, 0x9434, 0x9435, 0x943A, 0x943C]
+            more = [0x100B, 0x1014, 0x1015, 0x1016, 0x90CC, 0x90CD, 0x90CE, 0x90CF, 0x9201, 0x9202, 0x9205, 0x9207, 0x920A, 0x920B, 0x920C, 0x9421, 0x9428, 0x9431, 0x9434, 0x9435, 0x943A, 0x943C]
             return OK, (struct.pack("<HIH", 100, 10, 100) + text("") + b"\0\0" + codes(pairing if self.pair else pairing + more)
                         + codes([]) * 4 + text("Nikon Corporation") + text("Z f") + text("V3.01") + text("3000001"))
         if op in (0x1002, 0x90C1):
@@ -353,6 +353,13 @@ class Camera:
                 self.looks[key] = [data, old[1]]
             else:
                 self.looks[key] = [data, data]
+            self.list_looks()
+            return OK, None
+        if op == 0x90CE:
+            menu = p[1] if len(p) > 1 else 0
+            if self.keeps or self.props[(0xD200, 0xD237)[menu]].value == p[0]:
+                return BUSY, None
+            self.looks.pop((menu, p[0]), None)
             self.list_looks()
             return OK, None
         if op == 0x90CF:
@@ -429,9 +436,11 @@ def main():
     options = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     common_options(options)
     options.add_argument("--pair", action="store_true", help="start on the pairing screen, with the code 4711")
+    options.add_argument("--keeps", action="store_true", help="never empty a slot for a Picture Control")
     options.add_argument("--photo", action="store_true", help="start with the selector on photo")
     options = options.parse_args()
     camera = Camera(options.pair)
+    camera.keeps = options.keeps
     if options.photo:
         camera.props[0xD1A6].value = 0
     serve(camera, options)

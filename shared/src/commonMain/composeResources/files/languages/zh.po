@@ -762,6 +762,14 @@ msgid "It goes away from the phone. The camera keeps its own."
 msgstr "它将从手机中删除，相机中的配方不受影响。"
 
 #: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "It goes away from the camera. The phone keeps its own."
+msgstr "它将从相机中删除，手机中的配方不受影响。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "It goes away from the camera, and the phone has no copy."
+msgstr "它将从相机中删除，而手机中没有副本。"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
 msgid "Close the preview"
 msgstr "关闭预览"
 
@@ -1373,6 +1381,14 @@ msgstr "相机更改了 %1：%2"
 msgid "the slot is empty"
 msgstr "该位置为空"
 
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Standard"
+msgstr "标准"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "The camera does not let the app delete it. Delete it on the camera: shooting menu, Manage Picture Control"
+msgstr "相机不允许应用删除它。请在相机上删除：拍摄菜单 > 管理优化校准"
+
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
 msgid "The camera does not offer its own Picture Controls now. The tone must be SDR"
 msgstr "相机目前不提供自定义优化校准。色调模式必须为 SDR"
@@ -1720,10 +1736,6 @@ msgstr "标准★"
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
 msgid "Fine★"
 msgstr "精细★"
-
-#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
-msgid "Standard"
-msgstr "标准"
 
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
 msgid "Neutral"

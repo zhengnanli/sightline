@@ -213,7 +213,6 @@ internal class NikonCamera(link: PtpLink, device: DeviceInfo) : PtpCamera(link, 
 
     override suspend fun recipe(file: ByteArray) = PictureControl.read(file, ::factory)
 
-    /** The Z f has a command to empty a slot, too, but it answers that it is busy. */
     override suspend fun put(slot: Int, recipe: Recipe) = withContext(thread) {
         val answer = link.run(NikonOp.SetPicCtrlData, FIRST_SLOT + slot, 0, menu(), data = recipe.data)
         ready()
@@ -222,6 +221,21 @@ internal class NikonCamera(link: PtpLink, device: DeviceInfo) : PtpCamera(link, 
         val now = state.value.recipes[slot]
         if (!answer.ok) throw CameraMessage("The camera did not take %1", recipe.name)
         if (now?.about != recipe.about) throw CameraMessage("The camera changed %1: %2", recipe.name, now?.about ?: "the slot is empty")
+    }
+
+    /** A Z f with live view answered Busy each time. It is not known if the recipe was in use then, or if the menu belongs to the command. */
+    override suspend fun remove(slot: Int) {
+        if (state.value.recipeInUse == slot) state.value.settings[Setting.Look]?.choices?.find { it.label == "Standard" }?.let { set(Setting.Look, it) }
+        withContext(thread) {
+            for (command in listOf(longArrayOf(FIRST_SLOT + slot, menu()), longArrayOf(FIRST_SLOT + slot))) {
+                ready()
+                if (link.run(NikonOp.DeletePicCtrl, *command).ok) break
+            }
+            ready()
+            readRecipes()
+            read(setOf(Setting.Look))
+        }
+        if (state.value.recipes[slot] != null) throw CameraMessage("The camera does not let the app delete it. Delete it on the camera: shooting menu, Manage Picture Control")
     }
 
     override suspend fun use(slot: Int) {

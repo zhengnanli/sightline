@@ -108,7 +108,8 @@ private class Chosen(val recipe: Recipe, val words: String?, val own: Boolean)
 fun RecipeScreen(model: Model, camera: Camera?, wide: Boolean) {
     var shelf by rememberSaveable { mutableStateOf(Shelf.Collection) }
     var chosen by remember { mutableStateOf<Chosen?>(null) }
-    var doomed by remember { mutableStateOf<Recipe?>(null) }
+    var doomed by remember { mutableStateOf<Recipe?>(null) } // on the phone
+    var emptied by remember(camera) { mutableStateOf<Int?>(null) } // a slot of the camera
     val live = camera?.let { rememberLive(it, null, Curve.Rec709) }
     val stock by produceState(emptyList<Subject>()) {
         value = withContext(Dispatchers.Default) { STOCK.map { Subject(Res.readBytes("files/stock/${it.lowercase()}.jpg").decodeToImageBitmap(), null) } }
@@ -127,7 +128,7 @@ fun RecipeScreen(model: Model, camera: Camera?, wide: Boolean) {
 
     val stage = @Composable { modifier: Modifier ->
         Column(modifier, Arrangement.spacedBy(8.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
-            Stage(model, camera, live, subject, onLive, chosen, { chosen = null }) { doomed = it }
+            Stage(model, camera, live, subject, onLive, chosen, { chosen = null }, { emptied = it }) { doomed = it }
         }
     }
     val shelves = @Composable { modifier: Modifier ->
@@ -158,12 +159,24 @@ fun RecipeScreen(model: Model, camera: Camera?, wide: Boolean) {
             }
         }
     }
+    emptied?.let { slot ->
+        val recipe = state?.recipes?.getOrNull(slot) ?: return@let
+        val own by model.recipes.collectAsState()
+        val about = if (recipe in own) tr("It goes away from the camera. The phone keeps its own.") else tr("It goes away from the camera, and the phone has no copy.")
+        Ask(tr("Delete %1?", "${camera.slotName(slot)}  ${recipe.name}"), about, { emptied = null }) { width ->
+            Push(tr("Delete"), width, Weight.Danger) {
+                model.act { camera.recipes?.remove(slot) }
+                emptied = null
+            }
+        }
+    }
 }
 
 /** The big picture with the name and the buttons of what it shows. */
 @Composable
 private fun ColumnScope.Stage(
-    model: Model, camera: Camera?, live: State<Live?>?, subject: Subject?, onLive: Boolean, chosen: Chosen?, onClose: () -> Unit, onDelete: (Recipe) -> Unit,
+    model: Model, camera: Camera?, live: State<Live?>?, subject: Subject?, onLive: Boolean, chosen: Chosen?, onClose: () -> Unit,
+    onEmpty: (Int) -> Unit, onDelete: (Recipe) -> Unit,
 ) {
     val trial by model.trial.collectAsState()
     val now = trial
@@ -202,6 +215,7 @@ private fun ColumnScope.Stage(
             if (used != null) Buttons {
                 if (used !in own) Push(tr("Copy to my recipes")) { model.act { model.keep(used) } }
                 RoundButton(Icons.share, tr("Share")) { model.share(used) }
+                RoundButton(Icons.trash, tr("Delete"), color = Tint.record) { onEmpty(state.recipeInUse!!) }
             }
         }
     } else {

@@ -83,6 +83,9 @@ interface RecipeSlots {
     /** Writes the recipe into a slot. The old one there is gone. */
     suspend fun put(slot: Int, recipe: Recipe)
 
+    /** Empties a slot. If its recipe is in use, the camera goes back to a look of its own. */
+    suspend fun remove(slot: Int)
+
     /** Changes one value of the look in use, from [CameraState.tuning]. The stored values stay, and null brings them all back. */
     suspend fun tune(name: String, choice: Choice?)
 

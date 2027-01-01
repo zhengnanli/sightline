@@ -75,7 +75,7 @@ size of the live picture (2048, 1024, 512 and 256, or 2560, 1280, 1024 and 640).
 | `0x90CC` number, 0 or 1, menu | Reads. 0 gives the values now, 1 the stored ones |
 | `0x90CD` number, 0 or 1, menu | Writes. 0 is for a new one in a slot, 1 for other values of the one there |
 | `0x90CF` number | 28 bytes. From byte 0, one byte for each value below from 22 on without 23. `0x80` means that it can change, and bit 0 that it has Auto |
-| `0x90CE` number, menu | Should empty a slot. *Z f*: always Busy (`0x2019`), with and without live view |
+| `0x90CE` number, menu | Should empty a slot. *Z f*: always Busy (`0x2019`), with and without live view. Not known: if it works for a Picture Control that is not in use, and if the menu belongs there. The app first sets Standard, then tries it with and without the menu |
 
 The menu is 0 for photos and 1 for video, and each has its own slots. The numbers 201 to 209 are C-1 to C-9. The data has 36
 bytes, or 614 with a curve:

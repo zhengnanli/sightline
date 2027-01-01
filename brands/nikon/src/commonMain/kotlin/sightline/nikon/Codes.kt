@@ -11,6 +11,7 @@ internal object NikonOp {
     const val AfDrive = 0x90C1
     const val GetPicCtrlData = 0x90CC
     const val SetPicCtrlData = 0x90CD
+    const val DeletePicCtrl = 0x90CE
     const val GetPicCtrlCapability = 0x90CF
     const val StartLiveView = 0x9201
     const val EndLiveView = 0x9202

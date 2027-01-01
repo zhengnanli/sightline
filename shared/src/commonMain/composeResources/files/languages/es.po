@@ -762,6 +762,14 @@ msgid "It goes away from the phone. The camera keeps its own."
 msgstr "Se elimina del teléfono. La cámara conserva la suya."
 
 #: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "It goes away from the camera. The phone keeps its own."
+msgstr "Se elimina de la cámara. El teléfono conserva la suya."
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "It goes away from the camera, and the phone has no copy."
+msgstr "Se elimina de la cámara, y el teléfono no tiene copia."
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
 msgid "Close the preview"
 msgstr "Cerrar la vista previa"
 
@@ -1365,6 +1373,18 @@ msgstr "La cámara ha cambiado %1: %2"
 msgid "the slot is empty"
 msgstr "la posición está vacía"
 
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Standard"
+msgstr "Estándar"
+
+msgctxt "Canon"
+msgid "Standard"
+msgstr "Normal"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
+msgid "The camera does not let the app delete it. Delete it on the camera: shooting menu, Manage Picture Control"
+msgstr "La cámara no permite que la app lo elimine. Elimínalo en la cámara: menú de disparo, Gestionar Picture Control"
+
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
 msgid "The camera does not offer its own Picture Controls now. The tone must be SDR"
 msgstr "La cámara no ofrece ahora sus Picture Control personalizados. El modo de tono debe ser SDR"
@@ -1700,14 +1720,6 @@ msgstr "Normal★"
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt
 msgid "Fine★"
 msgstr "Fina★"
-
-#: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
-msgid "Standard"
-msgstr "Estándar"
-
-msgctxt "Canon"
-msgid "Standard"
-msgstr "Normal"
 
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
 msgid "Neutral"

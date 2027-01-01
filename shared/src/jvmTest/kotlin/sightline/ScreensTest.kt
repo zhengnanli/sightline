@@ -623,6 +623,17 @@ class PhotosTest : Screens() {
             tap("Put the old one back")
             waitFor { recipes()[1] == "Soft Portrait" && camera.state.value.recipeInUse == 0 }
 
+            // The one in use leaves the camera, and the phone keeps its own
+            tap("Camera")
+            tap("C-1  Velvet")
+            tap("In use on the camera")
+            press("Delete")
+            waitFor { onAllNodes(hasText("It goes away from the camera. The phone keeps its own.")).fetchSemanticsNodes().isNotEmpty() }
+            shot("recipes-delete-tall")
+            tap("Delete")
+            waitFor { recipes()[0] == null && camera.state.value.label(Setting.Look) == "Standard" }
+            assertTrue("Velvet" in model.recipes.value.map { it.name })
+
             // The focus of a photo
             tap("Gallery")
             press("DSC_0420.JPG")

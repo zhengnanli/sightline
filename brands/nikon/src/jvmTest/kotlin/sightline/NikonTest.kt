@@ -62,6 +62,22 @@ class NikonTest {
         camera.recipes!!.put(0, before[0]!!)
         assertEquals(before.take(4), camera.state.value.recipes.take(4))
         assertFailsWith<CameraMessage> { camera.recipes!!.use(5) } // it is empty
+
+        // The camera does not let go of the one in use, so it takes another look first
+        camera.recipes!!.remove(1)
+        assertEquals(listOf("Velvet", null, "Dark Mono", null, "Velvet"), camera.state.value.recipes.take(5).map { it?.name })
+        assertEquals(4, camera.state.value.recipeInUse)
+        camera.recipes!!.remove(4)
+        assertEquals(null, camera.state.value.recipes[4])
+        assertEquals("Standard", camera.state.value.label(Setting.Look))
+    }
+
+    @Test
+    fun aCameraCanKeepItsRecipes() = runBlocking<Unit> {
+        val camera = open(fake("--photo", "--keeps"))
+        val before = camera.state.value.recipes
+        assertFailsWith<CameraMessage> { camera.recipes!!.remove(0) }
+        assertEquals(before, camera.state.value.recipes)
     }
 
     @Test
