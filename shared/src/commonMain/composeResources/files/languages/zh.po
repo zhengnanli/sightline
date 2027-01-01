@@ -2334,6 +2334,18 @@ msgid "Black and white like fresh snow. Best with +1 EV"
 msgstr "如新雪般的黑白。建议 +1 EV"
 
 #: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Cool, quiet light of the rainy season. Best with +0.3 EV"
+msgstr "梅雨时节清冷安静的光线。建议 +0.3 EV"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Lanterns at a summer festival: warm colors, open shadows"
+msgstr "夏日祭的灯笼：暖色调，阴影通透"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Afternoon on the porch: pale wood and soft skin. Best with +0.7 EV"
+msgstr "缘侧的午后：浅色木头与柔和肤色。建议 +0.7 EV"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
 msgid "Soft light and open shadows, a little faded"
 msgstr "光线柔和，阴影通透，略带褪色"
 
@@ -2366,6 +2378,22 @@ msgid "A long, calm scale for stories"
 msgstr "绵长平静的影调，适合讲故事"
 
 #: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Red leaves and ripe fruit, with warm shadows"
+msgstr "红叶与熟透的果实，阴影温暖"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Clear water and white sand. Best with +0.3 EV"
+msgstr "清澈的海水与白沙。建议 +0.3 EV"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Signs at night: deep blacks and cool, strong colors"
+msgstr "夜晚的霓虹招牌：深邃的黑色与浓烈的冷色"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Natural skin and gentle contrast for people near a window"
+msgstr "自然的肤色与柔和的反差，适合窗边人像"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
 msgid "Hard black and white with an orange filter"
 msgstr "硬朗的黑白，配橙色滤镜"
 
@@ -2380,6 +2408,26 @@ msgstr "红色滤镜让蓝天变暗"
 #: shared/src/commonMain/composeResources/files/recipes/index.json
 msgid "Faded sepia, as if it lay in a drawer for years"
 msgstr "褪色的棕褐色，仿佛在抽屉里放了多年"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Dark grays and no pure white, like a drawing"
+msgstr "深灰调，没有纯白，像一幅素描"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "A green filter makes leaves shine"
+msgstr "绿色滤镜让树叶发亮"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Pale grays from end to end, for mist and quiet water"
+msgstr "通篇浅灰，适合薄雾与静水"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Blue like an old print made by the sun"
+msgstr "像阳光晒成的老照片一样的蓝色"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Crisp, cool grays for stone, glass and metal"
+msgstr "清晰冷峻的灰调，适合石材、玻璃与金属"
 
 #: iosApp/project.yml
 msgid "Sightline talks to your camera over the local network."

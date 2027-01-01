@@ -2296,6 +2296,18 @@ msgid "Black and white like fresh snow. Best with +1 EV"
 msgstr "Zwart-wit als verse sneeuw. Het best met +1 EV"
 
 #: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Cool, quiet light of the rainy season. Best with +0.3 EV"
+msgstr "Koel, rustig licht van het regenseizoen. Het best met +0,3 EV"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Lanterns at a summer festival: warm colors, open shadows"
+msgstr "Lampionnen op een zomerfeest: warme kleuren, open schaduwen"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Afternoon on the porch: pale wood and soft skin. Best with +0.7 EV"
+msgstr "Middag op de veranda: licht hout en zachte huid. Het best met +0,7 EV"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
 msgid "Soft light and open shadows, a little faded"
 msgstr "Zacht licht en open schaduwen, een beetje vervaagd"
 
@@ -2328,6 +2340,22 @@ msgid "A long, calm scale for stories"
 msgstr "Een lange, rustige schaal voor verhalen"
 
 #: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Red leaves and ripe fruit, with warm shadows"
+msgstr "Rode bladeren en rijp fruit, met warme schaduwen"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Clear water and white sand. Best with +0.3 EV"
+msgstr "Helder water en wit zand. Het best met +0,3 EV"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Signs at night: deep blacks and cool, strong colors"
+msgstr "Lichtreclames bij nacht: diep zwart en koele, sterke kleuren"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Natural skin and gentle contrast for people near a window"
+msgstr "Natuurlijke huid en zacht contrast voor mensen bij een raam"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
 msgid "Hard black and white with an orange filter"
 msgstr "Hard zwart-wit met een oranje filter"
 
@@ -2342,6 +2370,26 @@ msgstr "Een rood filter maakt blauwe luchten donker"
 #: shared/src/commonMain/composeResources/files/recipes/index.json
 msgid "Faded sepia, as if it lay in a drawer for years"
 msgstr "Vervaagd sepia, alsof het jaren in een la heeft gelegen"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Dark grays and no pure white, like a drawing"
+msgstr "Donkere grijstinten zonder zuiver wit, als een tekening"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "A green filter makes leaves shine"
+msgstr "Een groen filter laat bladeren stralen"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Pale grays from end to end, for mist and quiet water"
+msgstr "Bleke grijstinten van begin tot eind, voor mist en stil water"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Blue like an old print made by the sun"
+msgstr "Blauw als een oude afdruk, gemaakt door de zon"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Crisp, cool grays for stone, glass and metal"
+msgstr "Scherpe, koele grijstinten voor steen, glas en metaal"
 
 #: iosApp/project.yml
 msgid "Sightline talks to your camera over the local network."

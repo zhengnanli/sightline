@@ -5,6 +5,9 @@
   {"file": "ramune-sky.NP3", "group": "Japanese light", "by": "Sightline", "about": "Blue turns to sea green, like a bottle of soda. Best with +0.7 EV"},
   {"file": "kissaten.NP3", "group": "Japanese light", "by": "Sightline", "about": "Soft browns and quiet whites, like an old coffee house"},
   {"file": "yuki.NP3", "group": "Japanese light", "by": "Sightline", "about": "Black and white like fresh snow. Best with +1 EV"},
+  {"file": "tsuyu-rain.NP3", "group": "Japanese light", "by": "Sightline", "about": "Cool, quiet light of the rainy season. Best with +0.3 EV"},
+  {"file": "matsuri-night.NP3", "group": "Japanese light", "by": "Sightline", "about": "Lanterns at a summer festival: warm colors, open shadows"},
+  {"file": "engawa.NP3", "group": "Japanese light", "by": "Sightline", "about": "Afternoon on the porch: pale wood and soft skin. Best with +0.7 EV"},
   {"file": "harbor-morning.NP3", "group": "Color", "by": "Sightline", "about": "Soft light and open shadows, a little faded"},
   {"file": "golden-hour.NP3", "group": "Color", "by": "Sightline", "about": "Rich orange and gentle highlights for low sun"},
   {"file": "slide-projector.NP3", "group": "Color", "by": "Sightline", "about": "Deep blacks and strong colors, like a slide on the wall"},
@@ -13,8 +16,17 @@
   {"file": "deep-forest.NP3", "group": "Color", "by": "Sightline", "about": "Dark greens with room in the highlights"},
   {"file": "summer-road.NP3", "group": "Color", "by": "Sightline", "about": "Bright, open and cheerful"},
   {"file": "quiet-cinema.NP3", "group": "Color", "by": "Sightline", "about": "A long, calm scale for stories"},
+  {"file": "autumn-market.NP3", "group": "Color", "by": "Sightline", "about": "Red leaves and ripe fruit, with warm shadows"},
+  {"file": "coral-bay.NP3", "group": "Color", "by": "Sightline", "about": "Clear water and white sand. Best with +0.3 EV"},
+  {"file": "neon-alley.NP3", "group": "Color", "by": "Sightline", "about": "Signs at night: deep blacks and cool, strong colors"},
+  {"file": "window-portrait.NP3", "group": "Color", "by": "Sightline", "about": "Natural skin and gentle contrast for people near a window"},
   {"file": "night-street.NP3", "group": "Black and white", "by": "Sightline", "about": "Hard black and white with an orange filter"},
   {"file": "silver-print.NP3", "group": "Black and white", "by": "Sightline", "about": "A long gray scale with a yellow filter"},
   {"file": "storm-front.NP3", "group": "Black and white", "by": "Sightline", "about": "A red filter turns blue skies dark"},
-  {"file": "family-album.NP3", "group": "Black and white", "by": "Sightline", "about": "Faded sepia, as if it lay in a drawer for years"}
+  {"file": "family-album.NP3", "group": "Black and white", "by": "Sightline", "about": "Faded sepia, as if it lay in a drawer for years"},
+  {"file": "charcoal.NP3", "group": "Black and white", "by": "Sightline", "about": "Dark grays and no pure white, like a drawing"},
+  {"file": "leaf-light.NP3", "group": "Black and white", "by": "Sightline", "about": "A green filter makes leaves shine"},
+  {"file": "morning-fog.NP3", "group": "Black and white", "by": "Sightline", "about": "Pale grays from end to end, for mist and quiet water"},
+  {"file": "blueprint.NP3", "group": "Black and white", "by": "Sightline", "about": "Blue like an old print made by the sun"},
+  {"file": "cold-steel.NP3", "group": "Black and white", "by": "Sightline", "about": "Crisp, cool grays for stone, glass and metal"}
 ]

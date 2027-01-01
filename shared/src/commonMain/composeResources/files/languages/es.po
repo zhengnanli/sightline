@@ -2298,6 +2298,18 @@ msgid "Black and white like fresh snow. Best with +1 EV"
 msgstr "Blanco y negro como nieve fresca. Mejor con +1 EV"
 
 #: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Cool, quiet light of the rainy season. Best with +0.3 EV"
+msgstr "Luz fresca y serena de la temporada de lluvias. Mejor con +0,3 EV"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Lanterns at a summer festival: warm colors, open shadows"
+msgstr "Farolillos en una fiesta de verano: colores cálidos, sombras abiertas"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Afternoon on the porch: pale wood and soft skin. Best with +0.7 EV"
+msgstr "Tarde en el porche: madera clara y piel suave. Mejor con +0,7 EV"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
 msgid "Soft light and open shadows, a little faded"
 msgstr "Luz suave y sombras abiertas, un poco desvaídas"
 
@@ -2330,6 +2342,22 @@ msgid "A long, calm scale for stories"
 msgstr "Una escala larga y tranquila para contar historias"
 
 #: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Red leaves and ripe fruit, with warm shadows"
+msgstr "Hojas rojas y fruta madura, con sombras cálidas"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Clear water and white sand. Best with +0.3 EV"
+msgstr "Agua clara y arena blanca. Mejor con +0,3 EV"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Signs at night: deep blacks and cool, strong colors"
+msgstr "Letreros de noche: negros profundos y colores fríos e intensos"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Natural skin and gentle contrast for people near a window"
+msgstr "Piel natural y contraste suave para personas junto a una ventana"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
 msgid "Hard black and white with an orange filter"
 msgstr "Blanco y negro duro con filtro naranja"
 
@@ -2344,6 +2372,26 @@ msgstr "Un filtro rojo oscurece el cielo azul"
 #: shared/src/commonMain/composeResources/files/recipes/index.json
 msgid "Faded sepia, as if it lay in a drawer for years"
 msgstr "Sepia desvaído, como si llevara años en un cajón"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Dark grays and no pure white, like a drawing"
+msgstr "Grises oscuros sin blanco puro, como un dibujo"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "A green filter makes leaves shine"
+msgstr "Un filtro verde hace brillar las hojas"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Pale grays from end to end, for mist and quiet water"
+msgstr "Grises pálidos de principio a fin, para niebla y agua en calma"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Blue like an old print made by the sun"
+msgstr "Azul como una copia antigua hecha por el sol"
+
+#: shared/src/commonMain/composeResources/files/recipes/index.json
+msgid "Crisp, cool grays for stone, glass and metal"
+msgstr "Grises nítidos y fríos para piedra, vidrio y metal"
 
 #: iosApp/project.yml
 msgid "Sightline talks to your camera over the local network."
