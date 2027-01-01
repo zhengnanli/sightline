@@ -1,6 +1,6 @@
 # Sightline
 
-**Turn your phone into a field monitor, remote control and color lab for your Nikon Z or Canon EOS.** One app shows the live picture with
+**Turn your phone into a field monitor, remote control and color lab for your Nikon Z, Canon EOS or Sony Alpha.** One app shows the live picture with
 the tools of a cinema monitor, changes the settings of the camera, brings the photos home, and shows you a new look before you
 send it to the camera. No account and no ads.
 
@@ -45,7 +45,7 @@ compared.
 | **Shoot** | Photo and video. In a continuous release mode, the camera takes photos for as long as the button is down |
 | **Control** | All settings that the camera offers now, for photo or video, with the shutter type. Each value on the picture opens a dial or a menu that the picture shines through. While you turn the dial for shutter, aperture, ISO or exposure compensation, the live picture shows the new exposure |
 | **Picture Controls** | On a Nikon: sharpening, contrast, saturation and the other values, changed on the live picture. Reset takes all changes back |
-| **Focus** | Magnifies 3, 6 and 12 times on the Z f, and 5 and 10 times on a Canon. The focus check opens a photo at 100% with a box around the focus point |
+| **Focus** | Magnifies 3, 6 and 12 times on the Z f, 5 and 10 times on a Canon, and as often as the camera offers on a Sony. The focus check opens a photo at 100% with a box around the focus point |
 | **Gallery** | The cards by day. Copy a day, a selection or one file to the phone. Delete files on the camera after a question |
 | **Editor** | Exposure, contrast, highlights, shadows, warmth, color, straighten, crop and turn. It saves a new file in full size with the camera data |
 | **Connect** | Finds cameras in the network, pairs, and connects again when the link breaks. One switch copies all photos that you give stars on the camera |
@@ -61,12 +61,12 @@ Sightline is young. It works with one real camera, a Z f with firmware 3.01, and
 | Works with the Z f | Pairing, live view, settings, single photos and series, video, gallery, copy, delete, editor, magnifier, focus check, values of a Picture Control, simulated recipes on the live picture |
 | Tested in parts | The Z f took all 18 recipes into a slot and gave them back with the same values and curves. The way there through the screens of the app was tested only with a camera in software |
 | Tested only with a camera in software | Copying rated photos automatically, the location, the exposure on the live picture while a dial turns |
-| Canon | Written from the notes of other projects, and tested only with a camera in software. No real Canon has seen it yet |
+| Canon, Sony | Written from the notes of other projects, and tested only with cameras in software. No real Canon or Sony has seen it yet. For Sony, the app also reads what other projects recorded from an a6700 |
 | Not tested | The hotspot of the phone, HEIF, MP4 and N-RAW files, a shared .NP3 file on the card of a camera, other Nikon Z cameras |
 | iPhone | Tested in a simulated iPhone with the camera in software: the live picture, leaving the app and coming back, copying a photo, the gallery of the phone and the editor. Not tested with a real camera |
 | Does not work | The location with the Z f, which did not connect over Bluetooth in the nine minutes after the app let it go. Flexible Color recipes over Wi-Fi, because their form there is unknown. The camera loads them only from a card |
 
-Not there: Sony, recipes in the slots of a Canon, USB, Active D-Lighting, two cameras at a time.
+Not there: recipes in the slots of a Canon or a Sony, USB, Active D-Lighting, two cameras at a time.
 
 ## Get it
 
@@ -104,6 +104,15 @@ camera has a new address there, so tap Find cameras if the saved one does not an
 2. Join the Wi-Fi of the camera with the phone. The camera can also join the network or the hotspot that the phone is in.
 3. In the app, tap Find cameras and choose the camera. Press OK on the camera when it asks about the phone.
 
+### Connect a Sony
+
+1. On the camera, open the Network menu, Wi-Fi, Access Point Set., and join the network or the hotspot that the phone is in.
+2. In the same menu, open Cnct./PC Remote, PC Remote Function, and turn PC Remote on.
+3. In Network Option, turn Access Authentication off. With it, the camera wants a login that the app cannot do. The words differ between cameras.
+4. In the app, tap Find cameras and choose the camera.
+
+The dials of a Sony decide until the phone takes them, as on the Z f.
+
 ### Location for photos
 
 1. In the app, open Connect and turn on Location for photos.
@@ -120,8 +129,8 @@ Kotlin and Compose Multiplatform: one code for Android, the iPhone and a window 
     ./gradlew jvmTest                         # needs python3 with numpy and pillow. Screenshots in shared/build/screens
     ./gradlew :shared:run                     # the app in a window on a computer
 
-No camera at hand? `tools/fake_zf.py` is a Z f in software, and `tools/fake_eos.py` is a Canon. They answer as
-[docs/nikon.md](docs/nikon.md) and [docs/canon.md](docs/canon.md) say, and the tests run the whole app against them. For the iPhone, on a Mac: `cd iosApp && xcodegen generate`,
+No camera at hand? `tools/fake_zf.py` is a Z f in software, `tools/fake_eos.py` a Canon, and `tools/fake_sony.py` a Sony. They answer as
+[docs/nikon.md](docs/nikon.md), [docs/canon.md](docs/canon.md) and [docs/sony.md](docs/sony.md) say, and the tests run the whole app against them. For the iPhone, on a Mac: `cd iosApp && xcodegen generate`,
 then open the project in Xcode. Its test walks through the app in a simulated iPhone while `tools/fake_zf.py --photo` runs, and
 `gh workflow run build.yml` does the same on GitHub. If a camera refuses something, the app writes the command and the answer to the log:
 `adb logcat -s System.out`.
@@ -131,7 +140,7 @@ Each brand is a module of its own. It sees only `camera`, and neither the app no
 | Module | What it knows |
 |---|---|
 | `camera` | No brand. The protocol PTP and its form over TCP (`ptp`), and what all drivers share (`camera`): the interfaces `Camera` and `Brand`, the settings with their names, the loop for the live picture, the button, the dials, the list of files, and the previews inside of photos |
-| `brands/nikon`, `brands/canon` | What is special about one brand: its commands, its values, and its notes in the files |
+| `brands/nikon`, `brands/canon`, `brands/sony` | What is special about one brand: its commands, its values, and its notes in the files |
 | `shared` | The app: LUTs, the shader, the scopes and the simulation of recipes (`picture`), the screens (`ui`), and what the app does by itself (`Model.kt`) |
 
 **Add a brand:** make a module under `brands` with a `Brand`, and with a driver on top of `PtpCamera`. Then add it to `settings.gradle.kts`, to
@@ -155,10 +164,15 @@ For Canon: libgphoto2, [openeos-android](https://github.com/ghpu/openeos-android
 [canon-eos-wifi-keepalive](https://github.com/LuckyNoS7evin/canon-eos-wifi-keepalive) (MIT),
 [notes about CR3 files](https://github.com/lclevy/canon_cr3), and [ExifTool](https://exiftool.org).
 
+For Sony: libgphoto2, ExifTool, [alpha2go](https://github.com/Knallli/alpha2go) (Apache 2.0),
+[simple-camera-remote](https://github.com/MarecekW/simple-camera-remote) (MIT),
+[companion-module-sony-ptpip](https://github.com/d0m1n1c/companion-module-sony-ptpip) (MIT),
+[alphawire](https://github.com/watsonmw/alphawire) (MIT), and [sony-pm-alt](https://github.com/falk0069/sony-pm-alt).
+
 The font of the aperture has the *f* of [Libre Caslon Text](https://github.com/thundernixon/Libre-Caslon) and the digits of
 [Routed Gothic](https://github.com/dse/routed-gothic), with changes. It is under the [SIL Open Font License](https://openfontlicense.org), as they are.
 
 The photos in the app and on this page are from [NASA](https://images.nasa.gov) and in the public domain: wildlife and a sunset at Kennedy Space Center.
-The software camera made the screens on this page. NASA, Nikon and Canon have no part in this app. Nikon, Z f and N-Log are names of Nikon. Canon and EOS are names of Canon.
+The software camera made the screens on this page. NASA, Nikon, Canon and Sony have no part in this app. Nikon, Z f and N-Log are names of Nikon. Canon and EOS are names of Canon. Sony and Alpha are names of Sony.
 
 [MIT license](LICENSE)

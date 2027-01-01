@@ -174,6 +174,9 @@ class OtherBrandsTest : Screens() {
     @Test
     fun canon() = look("Canon", Fake("--dial", model = "eos"), mode = "Av")
 
+    @Test
+    fun sony() = look("Sony", Fake(model = "sony"), mode = "A")
+
     @OptIn(ExperimentalTestApi::class)
     private fun look(brand: String, camera: Fake, mode: String) = camera.use { fake ->
         val model = model()

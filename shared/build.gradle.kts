@@ -44,6 +44,7 @@ kotlin {
             api(project(":camera"))
             implementation(project(":brands:nikon"))
             implementation(project(":brands:canon"))
+            implementation(project(":brands:sony"))
             implementation(libs.filekit)
         }
         commonTest.dependencies { implementation(kotlin("test")) }
