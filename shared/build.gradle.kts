@@ -6,6 +6,22 @@ plugins {
     alias(libs.plugins.android.library)
 }
 
+/** Tells the app what it is. */
+val writeBuild by tasks.registering {
+    val version = version.toString()
+    val commit = providers.exec {
+        commandLine("git", "describe", "--always", "--dirty", "--abbrev=7", "--exclude=*")
+        isIgnoreExitValue = true // the sources came without git
+    }.standardOutput.asText.map { it.trim() }
+    val folder = layout.buildDirectory.dir("generated/build")
+    inputs.property("version", version)
+    inputs.property("commit", commit)
+    outputs.dir(folder)
+    doLast {
+        folder.get().file("Build.kt").asFile.writeText("package sightline\n\nconst val VERSION = \"$version\"\nconst val COMMIT = \"${commit.get()}\"\n")
+    }
+}
+
 kotlin {
     android {
         namespace = "sightline.shared"
@@ -33,6 +49,7 @@ kotlin {
     }
 
     sourceSets {
+        commonMain.configure { kotlin.srcDir(writeBuild) }
         commonMain.dependencies {
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)

@@ -969,6 +969,22 @@ msgstr ""
 msgid "Detail"
 msgstr ""
 
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "About Sightline"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Version"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Commit"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Sightline on GitHub"
+msgstr ""
+
 #: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
 msgid "Show the overlays"
 msgstr ""

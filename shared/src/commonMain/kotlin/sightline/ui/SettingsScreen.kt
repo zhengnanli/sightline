@@ -13,12 +13,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import io.github.vinceglb.filekit.dialogs.compose.rememberFilePickerLauncher
 import io.github.vinceglb.filekit.name
 import sightline.Appearance
+import sightline.COMMIT
+import sightline.HOME
 import sightline.Model
 import sightline.Prefs
+import sightline.VERSION
 import sightline.camera.LiveQuality
 import sightline.camera.Plate
 import sightline.languages
@@ -32,7 +36,7 @@ private val rests = listOf("After 1 minute" to 1f, "After 2 minutes" to 2f, "Aft
 private const val OWN_LUT = "N-Log to Rec.709"
 
 @Composable
-fun SettingsScreen(model: Model) = Page(tr("Settings"), null, { Picture(model) }, { Framing(model) })
+fun SettingsScreen(model: Model) = Page(tr("Settings"), null, { Picture(model) }, { Framing(model); About() })
 
 /** A title, or the lettering of a camera in place of it, and below it one or two columns of groups. */
 @Composable
@@ -89,6 +93,16 @@ private fun Framing(model: Model) {
         Line(tr("Detail")) {
             Segments(LiveQuality.entries, prefs.quality, { tr(it.title) }, Modifier.width(210.dp)) { quality -> model.change { it.copy(quality = quality) } }
         }
+    }
+}
+
+@Composable
+private fun About() {
+    val web = LocalUriHandler.current
+    Group(tr("About Sightline")) {
+        Line(tr("Version")) { Words(VERSION, color = Tint.dim) }
+        if (COMMIT.isNotEmpty()) Line(tr("Commit")) { Words(COMMIT, color = Tint.dim) }
+        Line(tr("Sightline on GitHub"), Modifier.tap { web.openUri(HOME) }, color = Tint.accent)
     }
 }
 

@@ -74,6 +74,9 @@ data class SavedCamera(val host: String, val name: String)
 @Serializable
 data class Place(val x: Float, val y: Float)
 
+/** Where the code of the app is. */
+const val HOME = "https://github.com/zhengnanli/sightline"
+
 /** The live picture, the photos and the editor are always dark. */
 enum class Appearance(val title: String) { System("System"), Light("Light"), Dark("Dark") }
 

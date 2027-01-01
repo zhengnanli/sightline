@@ -969,6 +969,22 @@ msgstr "Con una conexión débil, menos detalle da más imágenes por segundo. S
 msgid "Detail"
 msgstr "Detalle"
 
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "About Sightline"
+msgstr "Acerca de Sightline"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Version"
+msgstr "Versión"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Commit"
+msgstr "Commit"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Sightline on GitHub"
+msgstr "Sightline en GitHub"
+
 #: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
 msgid "Show the overlays"
 msgstr "Mostrar las ayudas"

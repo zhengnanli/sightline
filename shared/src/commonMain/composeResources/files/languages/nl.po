@@ -971,6 +971,22 @@ msgstr "Minder detail geeft meer beelden per seconde bij een zwakke verbinding. 
 msgid "Detail"
 msgstr "Detail"
 
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "About Sightline"
+msgstr "Over Sightline"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Version"
+msgstr "Versie"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Commit"
+msgstr "Commit"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Sightline on GitHub"
+msgstr "Sightline op GitHub"
+
 #: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
 msgid "Show the overlays"
 msgstr "Hulpmiddelen tonen"

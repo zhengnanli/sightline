@@ -969,6 +969,22 @@ msgstr "连接较弱时，降低细节可提高帧率。仅在相机未录制时
 msgid "Detail"
 msgstr "细节"
 
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "About Sightline"
+msgstr "关于 Sightline"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Version"
+msgstr "版本"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Commit"
+msgstr "提交"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Sightline on GitHub"
+msgstr "GitHub 上的 Sightline"
+
 #: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
 msgid "Show the overlays"
 msgstr "显示叠加信息"

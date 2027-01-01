@@ -11,7 +11,7 @@ android {
         minSdk = 33
         targetSdk = 36
         versionCode = 3
-        versionName = "1.1"
+        versionName = version.toString()
     }
     buildTypes {
         // For one's own phone: as fast as from a store, but with the key of the development tools

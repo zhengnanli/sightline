@@ -971,6 +971,22 @@ msgstr "Færre detaljer gir flere bilder i sekundet på en svak forbindelse. Det
 msgid "Detail"
 msgstr "Detaljer"
 
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "About Sightline"
+msgstr "Om Sightline"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Version"
+msgstr "Versjon"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Commit"
+msgstr "Commit"
+
+#: shared/src/commonMain/kotlin/sightline/ui/SettingsScreen.kt
+msgid "Sightline on GitHub"
+msgstr "Sightline på GitHub"
+
 #: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
 msgid "Show the overlays"
 msgstr "Vis hjelpemidlene"

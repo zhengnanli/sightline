@@ -6,7 +6,11 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
 import androidx.compose.ui.unit.Density
 import java.io.File
 import kotlin.test.Test
@@ -92,6 +96,15 @@ class LanguagesTest : Screens() {
                 repeat(20) { mainClock.advanceTimeByFrame(); Thread.sleep(20) }
                 look(if (screen == Screen.Connect) "connected" else screen.name.lowercase())
             }
+            model.screen.value = Screen.Settings
+            val link = hasText(tr("Sightline on GitHub"))
+            waitFor { onAllNodes(link).fetchSemanticsNodes().isNotEmpty() }
+            repeat(4) {
+                onRoot().performTouchInput { swipe(percentOffset(0.5f, 0.8f), percentOffset(0.5f, 0.1f), 200) } // not from the edge, where the tabs are
+                repeat(20) { mainClock.advanceTimeByFrame() }
+            }
+            onNode(link).assertIsDisplayed()
+            look("about")
             model.screen.value = Screen.Recipes
             tap("Haru Air")
             look("recipe")
