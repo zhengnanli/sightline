@@ -15,6 +15,9 @@ interface Camera {
 
     /** The name of the [Brand]. */
     val brand: String
+
+    /** Null for a camera whose lettering nobody has drawn yet. */
+    val plate: Plate? get() = null
     val firmware: String
     val state: StateFlow<CameraState>
     val frame: StateFlow<Frame?>
@@ -83,6 +86,9 @@ interface RecipeSlots {
     /** The camera now takes its pictures with the recipe in this slot. */
     suspend fun use(slot: Int)
 }
+
+/** The name as the maker writes it on the camera: an outline in the words of an SVG, in a box of [width] by [height]. */
+class Plate(val width: Int, val height: Int, val outline: String)
 
 interface Brand {
     val name: String

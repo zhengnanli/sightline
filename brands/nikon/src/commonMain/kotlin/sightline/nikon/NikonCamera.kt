@@ -12,6 +12,7 @@ import sightline.camera.Choice
 import sightline.camera.Curve
 import sightline.camera.LiveQuality
 import sightline.camera.Prop
+import sightline.camera.Plate
 import sightline.camera.PtpCamera
 import sightline.camera.Recipe
 import sightline.camera.RecipeSlots
@@ -35,6 +36,7 @@ import sightline.ptp.numbers
 
 internal class NikonCamera(link: PtpLink, device: DeviceInfo) : PtpCamera(link, device, CameraState(dialsDecide = true)), RecipeSlots {
     override val brand get() = Nikon.name
+    override val plate = PLATE.takeIf { device.name == "Nikon Z f" }
     override val maker get() = NikonMaker
     override val recipes get() = this
     private var descriptions = mapOf<Setting, PropDesc>()
@@ -421,3 +423,22 @@ internal class NikonCamera(link: PtpLink, device: DeviceInfo) : PtpCamera(link, 
         val dials = setOf(Setting.Mode, Setting.Shutter, Setting.Iso, Setting.AutoIso, Setting.Compensation)
     }
 }
+
+/** The letters of the Z f: "Nikon" comes from the font Raleway, a little wider, and the two others follow a photo of the camera. */
+private val PLATE = Plate(
+    720, 136,
+    "M26.5 54.1V112H-0.1V12H21L75.8 71.6V12H102.4V112H80.7ZM124.8 112V38.1H150.7V112ZM124.8 29.5V9.2H150.7V29.5Z" +
+        "M229.2 112 206.3 82.2 196.9 90.4V112H170.9V9.2H196.9V68.9L226.8 38.1H254.2L223 69.9L256.8 112ZM307.6 113.4Q296.6 113.4 288 110.3" +
+        "Q279.4 107.3 273.5 101.9Q267.6 96.5 264.5 89.6Q261.4 82.7 261.4 75.1Q261.4 67.4 264.5 60.5Q267.6 53.5 273.5 48.2Q279.4 42.9 288 39.8" +
+        "Q296.6 36.7 307.6 36.7Q318.6 36.7 327.1 39.8Q335.7 42.9 341.6 48.2Q347.6 53.5 350.7 60.5Q353.7 67.4 353.7 75.1Q353.7 82.7 350.7 89.6" +
+        "Q347.6 96.5 341.7 101.9Q335.7 107.3 327.2 110.3Q318.6 113.4 307.6 113.4ZM288 75.1Q288 80.9 290.6 85.3Q293.2 89.8 297.6 92.2" +
+        "Q302 94.7 307.6 94.7Q313.1 94.7 317.5 92.2Q322 89.7 324.6 85.3Q327.1 80.8 327.1 75Q327.1 69.3 324.6 64.8Q322 60.4 317.5 57.9" +
+        "Q313.1 55.5 307.6 55.5Q302 55.5 297.6 58Q293.2 60.5 290.6 64.9Q288 69.3 288 75.1ZM452 112H426.1V70.5Q426.1 63 422.8 59.6" +
+        "Q419.5 56.2 414.1 56.2Q410.4 56.2 406.6 57.9Q402.7 59.6 399.5 62.6Q396.4 65.6 394.8 69.6V112H368.8V38.1H392.2V50.6Q395.5 46.2 400.4 43.1" +
+        "Q405.4 40 411.9 38.4Q418.4 36.7 425.8 36.7Q434.3 36.7 439.5 39.3Q444.7 41.9 447.4 46.1Q450.1 50.3 451 55.2Q452 60.1 452 64.8ZM516.4,20.5" +
+        "A8.5,8.5 0 0 1 524.9,12L619.1,12A5,5 0 0 1 623.3,19.8L575.7,91.9A2,2 0 0 0 577.3,95L623.9,95A8.5,8.5 0 0 1 632.4,103.5L632.4,103.5" +
+        "A8.5,8.5 0 0 1 623.9,112L522.7,112A5,5 0 0 1 518.5,104.2L566.1,32.1A2,2 0 0 0 564.5,29L524.9,29A8.5,8.5 0 0 1 516.4,20.5ZM588.5,29" +
+        "A2.5,2.5 0 0 0 586.4,30.1L546.2,91.1A2.5,2.5 0 0 0 548.3,95L553.3,95A2.5,2.5 0 0 0 555.4,93.9L595.6,32.9A2.5,2.5 0 0 0 593.5,29Z" +
+        "M674.4,94.2A19,19 0 0 1 653,109.8A8,8 0 0 0 650.8,125.6A35,35 0 0 0 690.1,97L697.7,53.7A12,12 0 0 1 712.1,44A8,8 0 0 0 715.4,28.4" +
+        "A28,28 0 0 0 682,50.9ZM654.4,72A7,7 0 0 0 661.4,79L708.4,79A7,7 0 0 0 715.4,72L715.4,72A7,7 0 0 0 708.4,65L661.4,65A7,7 0 0 0 654.4,72Z",
+)

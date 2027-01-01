@@ -40,18 +40,18 @@ import sightline.tr
 fun ConnectScreen(model: Model, link: Link) {
     var doomed by remember { mutableStateOf<SavedCamera?>(null) }
     when (link) {
-        is Link.On -> Page(link.camera.name, { About(model, link.camera, link.host) { doomed = SavedCamera(link.host, link.camera.name) } }, {
+        is Link.On -> Page(link.camera.name, link.camera.plate, { About(model, link.camera, link.host) { doomed = SavedCamera(link.host, link.camera.name) } }, {
             Wishes(model, link.camera)
             Location()
         })
-        is Link.Pairing -> Page(tr("Connect"), { Pairing(model, link) }, { Steps() })
-        is Link.Working -> Page(tr("Connect"), {
+        is Link.Pairing -> Page(tr("Connect"), null, { Pairing(model, link) }, { Steps() })
+        is Link.Working -> Page(tr("Connect"), null, {
             Group {
                 Line(link.what)
                 Line(tr("Cancel"), Modifier.tap { model.disconnect() }, color = Tint.record)
             }
         }, { Steps() })
-        Link.Off -> Page(tr("Connect"), {
+        Link.Off -> Page(tr("Connect"), null, {
             Find(model) { doomed = it }
             Location()
         }, { Steps() })

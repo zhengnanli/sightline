@@ -7,6 +7,7 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -51,10 +52,13 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInRoot
@@ -71,6 +75,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import sightline.OnBack
+import sightline.camera.Plate
 import sightline.tr
 
 // The parts of iOS that the screens are made of
@@ -98,6 +103,16 @@ fun Modifier.glass(round: Dp, edge: Color = Tint.edge, back: Color = Tint.glass)
 
 @Composable
 fun Title(text: String, modifier: Modifier = Modifier) = Words(text, modifier, size = 30, weight = FontWeight.Bold, lines = 1)
+
+/** The name of a camera as it is written on it. [height] is that of the large letters, which are 100 high in the outline. */
+@Composable
+fun Lettering(plate: Plate, name: String, height: Dp, modifier: Modifier = Modifier) {
+    val image = remember(plate) {
+        ImageVector.Builder(defaultWidth = plate.width.dp, defaultHeight = plate.height.dp, viewportWidth = plate.width.toFloat(), viewportHeight = plate.height.toFloat())
+            .addPath(addPathNodes(plate.outline), fill = SolidColor(Color.White)).build()
+    }
+    Image(image, name, modifier.size(height * plate.width / 100, height * plate.height / 100), colorFilter = ColorFilter.tint(Tint.ink))
+}
 
 enum class Weight { Main, Quiet, Danger }
 

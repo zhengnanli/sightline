@@ -20,6 +20,7 @@ import sightline.Appearance
 import sightline.Model
 import sightline.Prefs
 import sightline.camera.LiveQuality
+import sightline.camera.Plate
 import sightline.languages
 import sightline.picture.Scope
 import sightline.tr
@@ -31,14 +32,14 @@ private val rests = listOf("After 1 minute" to 1f, "After 2 minutes" to 2f, "Aft
 private const val OWN_LUT = "N-Log to Rec.709"
 
 @Composable
-fun SettingsScreen(model: Model) = Page(tr("Settings"), { Picture(model) }, { Framing(model) })
+fun SettingsScreen(model: Model) = Page(tr("Settings"), null, { Picture(model) }, { Framing(model) })
 
-/** A title, and below it one or two columns of groups. */
+/** A title, or the lettering of a camera in place of it, and below it one or two columns of groups. */
 @Composable
-fun Page(title: String, vararg columns: @Composable () -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
+fun Page(title: String, plate: Plate?, vararg columns: @Composable () -> Unit) = BoxWithConstraints(Modifier.fillMaxSize()) {
     val wide = maxWidth > 680.dp
     Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp), Arrangement.spacedBy(14.dp)) {
-        Title(title, Modifier.padding(start = 4.dp))
+        if (plate == null) Title(title, Modifier.padding(start = 4.dp)) else Lettering(plate, title, 22.dp, Modifier.padding(start = 4.dp, top = 7.dp, bottom = 3.dp))
         if (wide) Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             for (column in columns) Column(Modifier.weight(1f), Arrangement.spacedBy(18.dp)) { column() }
         } else Column(verticalArrangement = Arrangement.spacedBy(18.dp)) { for (column in columns) column() }

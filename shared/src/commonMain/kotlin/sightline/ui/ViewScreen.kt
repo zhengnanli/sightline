@@ -445,7 +445,7 @@ private val names = mapOf(
 
 @Composable
 private fun CameraFacts(model: Model, camera: Camera, state: CameraState, live: State<Live?>) {
-    Words(camera.name, size = 17, weight = FontWeight.Bold, lines = 1)
+    camera.plate?.let { Lettering(it, camera.name, 11.dp) } ?: Words(camera.name, size = 17, weight = FontWeight.Bold, lines = 1)
     Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
         val resting by model.resting.collectAsState()
         val rate = live.value?.rate ?: 0
