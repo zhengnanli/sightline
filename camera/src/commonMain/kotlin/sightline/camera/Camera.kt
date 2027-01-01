@@ -1,5 +1,8 @@
 package sightline.camera
 
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeMark
 import kotlinx.coroutines.flow.StateFlow
 import sightline.ptp.DeviceInfo
 import sightline.ptp.PtpLink
@@ -140,7 +143,6 @@ enum class Setting(val title: String) {
     Aperture("Aperture"),
     Shutter("Shutter"),
     Iso("ISO"),
-    AutoIso("Auto ISO"),
     Compensation("Exposure comp."),
     WhiteBalance("White balance"),
     Kelvin("Color temperature"),
@@ -176,6 +178,15 @@ data class CameraState(
     /** Whether the dials of the camera keep the exposure to themselves until the phone takes them. */
     val dialsDecide: Boolean = false,
 
+    /** How many stops the camera finds the picture too bright, or too dark below 0. Null while it does not say. */
+    val meter: Float? = null,
+
+    /** The ISO that the camera chose, while it does that by itself and tells it. */
+    val isoNow: Int? = null,
+
+    /** The long exposure that runs now. */
+    val exposes: Countdown? = null,
+
     /** The curve of the live picture. */
     val curve: Curve = Curve.Rec709,
 
@@ -201,6 +212,15 @@ data class CameraState(
 
     /** Whether the camera takes photos for as long as the button is down. The drivers of all brands start the names of these modes so. */
     val continuous get() = !video && label(Setting.Release)?.startsWith("Continuous") == true
+
+    /** The time of the shutter, if it is a second or more. */
+    val longExposure: Duration? get() = label(Setting.Shutter)?.takeIf { it.endsWith('"') }?.dropLast(1)?.toDoubleOrNull()?.takeIf { it >= 1 }?.seconds
+}
+
+/** Something that takes [time], and began at [start]. */
+data class Countdown(val time: Duration, val start: TimeMark) {
+    /** From 1 down to 0. */
+    val left get() = (1 - start.elapsedNow() / time).toFloat().coerceIn(0f, 1f)
 }
 
 /** A recipe for the colors and the tones of the pictures. [about] says it in words, [taste] shows it, and [data] belongs to the driver of the camera. */

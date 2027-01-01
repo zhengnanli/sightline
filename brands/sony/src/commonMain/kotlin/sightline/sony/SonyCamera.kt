@@ -86,6 +86,7 @@ internal class SonyCamera(link: PtpLink, device: DeviceInfo, private val takesVa
                 recording = recording,
                 battery = number(SonyProp.Battery)?.toInt()?.takeIf { it in 0..100 },
                 shotsLeft = number(SonyProp.ShotsLeft)?.toInt(),
+                meter = known[SonyProp.Meter]?.takeIf { !it.isOff }?.let { number(SonyProp.Meter) }?.let { it / 1000f },
                 phoneHasDials = phoneHasDials,
                 dialsDecide = SonyProp.PriorityKey in known,
                 zooms = ratios.size,

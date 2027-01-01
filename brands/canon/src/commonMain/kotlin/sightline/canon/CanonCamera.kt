@@ -55,6 +55,7 @@ internal class CanonCamera(link: PtpLink, device: DeviceInfo, private val phone:
     }
 
     override suspend fun prepare() {
+        if (CanonOp.SetScreenInfo in device.operations) link.run(CanonOp.SetScreenInfo, Record.METER.toLong())
         if (number(CanonProp.CaptureDestination) != TO_THE_LINK) return
         write(CanonProp.CaptureDestination, lists[CanonProp.CaptureDestination]?.firstOrNull { it != listOf(TO_THE_LINK) }?.first() ?: TO_THE_CARD)
     }
@@ -121,6 +122,7 @@ internal class CanonCamera(link: PtpLink, device: DeviceInfo, private val phone:
             when (record.code) {
                 CanonEvent.PropValueChanged -> values[record.prop] = record.value()
                 CanonEvent.AvailListChanged -> record.choices()?.let { lists[record.prop] = it }
+                CanonEvent.ScreenInfo -> record.meter()?.let { meter -> state.update { it.copy(meter = meter) } }
                 CanonEvent.ObjectAdded, CanonEvent.ObjectAdded64, CanonEvent.ObjectAdded64LongName -> if (record.isFile) files++
             }
         } catch (_: IndexOutOfBoundsException) { // a form that the app does not know

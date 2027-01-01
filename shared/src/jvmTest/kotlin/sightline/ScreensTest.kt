@@ -431,6 +431,48 @@ class FingersTest : Screens() {
     }
 }
 
+class CountdownTest : Screens() {
+    /** The ring of the shutter button: first the self-timer, and then the exposure. */
+    @OptIn(ExperimentalTestApi::class)
+    @Test
+    fun theShutterButtonCountsDown() = Fake("--photo").use { fake ->
+        val model = model()
+        model.connectTo("127.0.0.1:${fake.port}")
+        val camera = runBlocking { model.connected() }
+        runBlocking {
+            camera.takeDials(true)
+            camera.set(Setting.Shutter, camera.state.value.settings.getValue(Setting.Shutter).choices.first { it.label == "5\"" })
+        }
+        window(1080, 2400, 60.seconds) {
+            mainClock.autoAdvance = false
+            setContent { CompositionLocalProvider(LocalDensity provides Density(2.625f)) { App(model) } }
+            val stop = hasContentDescription("Stop the self-timer")
+            waitFor("live") { camera.frame.value != null && camera.state.value.meter != null }
+            press("Self-timer")
+            waitFor("2 s") { model.prefs.value.timer == 2 }
+
+            // A second tap stops it
+            press("Take a photo")
+            press("Stop the self-timer")
+            val end = System.nanoTime() + 2_500_000_000
+            waitFor("nothing") { System.nanoTime() > end }
+            assertEquals(null, camera.state.value.exposes)
+            assertEquals(0, camera.state.value.newFiles)
+
+            press("Take a photo")
+            waitFor("waits") { onAllNodes(stop).fetchSemanticsNodes().isNotEmpty() }
+            shot("countdown-timer-tall")
+            waitFor("exposure") { camera.state.value.exposes != null }
+            val later = System.nanoTime() + 1_500_000_000
+            waitFor("later") { System.nanoTime() > later }
+            shot("countdown-exposure-tall")
+            waitFor("photo") { camera.state.value.newFiles == 2 && camera.state.value.exposes == null } // one on each card
+            waitFor("button") { onAllNodes(hasText("5")).fetchSemanticsNodes().isEmpty() }
+            shot("countdown-after-tall")
+        }
+    }
+}
+
 /** The photos of the phone, for the tests: a folder. */
 class FolderAlbum(val folder: File) : PhoneAlbum {
     override val files = MutableStateFlow(emptyList<CameraFile>())

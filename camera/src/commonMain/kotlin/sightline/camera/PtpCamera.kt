@@ -1,17 +1,23 @@
 package sightline.camera
 
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TimeSource
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -65,16 +71,20 @@ abstract class PtpCamera(protected val link: PtpLink, protected val device: Devi
         }
     }
 
-    /** Live pictures as fast as the link gives them. The events come in between, because there is only one link. */
+    /**
+     * Live pictures as fast as the link gives them. The events come in between, because there is only one link. During a long exposure
+     * there is no live picture, and a camera that answers only after it would seem to be gone.
+     */
     private suspend fun loop() {
         var events = TimeSource.Monotonic.markNow()
         var slow = events
         while (true) {
-            if (wantsLiveView != liveViewRuns) {
+            val exposes = state.value.exposes != null
+            if (wantsLiveView != liveViewRuns && !exposes) {
                 if (wantsLiveView) liveViewRuns = startLiveView() else endLiveView()
                 if (wantsLiveView != liveViewRuns) delay(500.milliseconds)
             }
-            if (liveViewRuns) nextPicture() else delay(250.milliseconds)
+            if (liveViewRuns && !exposes) nextPicture() else delay(if (exposes) 50.milliseconds else 250.milliseconds)
             if (rests && !liveViewRuns) continue
             if (events.elapsedNow() > 200.milliseconds) {
                 readEvents()
@@ -168,23 +178,48 @@ abstract class PtpCamera(protected val link: PtpLink, protected val device: Devi
     /** Presses the button all the way down, which also focuses. Throws a [CameraMessage] if the camera takes no photo. */
     protected abstract suspend fun press(series: Boolean)
 
-    /** Waits until a single photo is on the card. For up to 3 seconds, because the camera may focus first, and needs the button until then. */
-    protected open suspend fun untilTaken(before: CameraState) {
+    /** Waits until a single photo is on the card, but not longer than [patience]. The camera may focus first, and needs the button until then. */
+    protected open suspend fun untilTaken(before: CameraState, patience: Duration) {
         if (before.label(Setting.Release)?.startsWith("Self-timer") == true) return
-        withTimeoutOrNull(3.seconds) { state.first { it.newFiles > before.newFiles } }
+        withTimeoutOrNull(patience) { state.first { it.newFiles > before.newFiles } }
     }
 
     /** Lets the button go, also after a [press] that failed. */
     protected abstract suspend fun release(series: Boolean)
 
-    final override suspend fun takePhoto(held: StateFlow<Boolean>) {
+    final override suspend fun takePhoto(held: StateFlow<Boolean>) = coroutineScope<Unit> {
         val before = state.value
+        val long = before.longExposure.takeIf { !before.continuous }
+        val watch = launch(start = CoroutineStart.LAZY) { long?.let { showExposure(it) } }
         try {
             press(before.continuous)
-            if (before.continuous) held.first { !it } else untilTaken(before)
+            watch.start()
+            // A camera can take as long again to remove the noise
+            if (before.continuous) held.first { !it } else untilTaken(before, 3.seconds + (long ?: Duration.ZERO) * 2)
         } finally {
-            withContext(NonCancellable) { release(before.continuous) }
+            withContext(NonCancellable) {
+                watch.cancelAndJoin()
+                state.update { it.copy(exposes = null) }
+                release(before.continuous)
+            }
         }
+    }
+
+    /**
+     * Tells the screen when the exposure began. The camera does not say so, and may focus first. But its live picture stands still from
+     * then on, so the last one has the time. If the picture goes on for 2 seconds, the button has it.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private suspend fun showExposure(time: Duration) {
+        val pressed = TimeSource.Monotonic.markNow()
+        var last = pressed
+        val still = withTimeoutOrNull(2.seconds) {
+            frame.mapLatest {
+                last = TimeSource.Monotonic.markNow()
+                delay(300.milliseconds)
+            }.first()
+        }
+        state.update { it.copy(exposes = Countdown(time, if (still != null) last else pressed)) }
     }
 
     // The files

@@ -10,12 +10,14 @@ import sightline.camera.stops
 import sightline.camera.table
 import sightline.ptp.Value
 
+/** Nikon has a switch of its own for the automatic ISO. In the app it is a value of the ISO, like on the other brands. */
+internal val AUTO_ISO = Value.Number(-1)
+
 internal val props: Map<Setting, Prop> = mapOf(
     Setting.Mode to table(NikonProp.ExposureMode, NikonProp.ExposureMode, 1 to "M", 2 to "P", 3 to "A", 4 to "S", 0x8010 to "Auto"),
     Setting.Aperture to prop(0x5007, 0xD1A9) { if (it in 1..0xFFFE) "f/" + short(it / 100.0) else null },
     Setting.Shutter to prop(0xD100, 0xD1A8, ::shutter),
-    Setting.Iso to prop(0xD0B4, 0xD1AA) { it.toString() },
-    Setting.AutoIso to onOff(0xD054, 0xD0AD),
+    Setting.Iso to prop(0xD0B4, 0xD1AA) { if (it == AUTO_ISO.number) "Auto" else it.toString() },
     Setting.Compensation to prop(0x5010, 0xD1AB) { stops(it / 1000.0) },
     Setting.WhiteBalance to table(
         0x5005, 0xD23A,
@@ -73,7 +75,6 @@ internal val dependents = mapOf(
     Setting.FileType to setOf(Setting.FrameSize, Setting.Tone, Setting.ImageArea),
     Setting.Tone to setOf(Setting.Iso, Setting.Look),
     Setting.WhiteBalance to setOf(Setting.Kelvin),
-    Setting.AutoIso to setOf(Setting.Iso),
     Setting.FocusMode to setOf(Setting.FocusArea),
 )
 

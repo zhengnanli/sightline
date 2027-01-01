@@ -277,7 +277,7 @@ msgstr ""
 msgid "The LUT is not complete"
 msgstr ""
 
-#: shared/src/commonMain/kotlin/sightline/picture/Monitor.kt
+#: shared/src/commonMain/kotlin/sightline/picture/Monitor.kt shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
 msgid "black"
 msgstr ""
 
@@ -293,7 +293,7 @@ msgstr ""
 msgid "1 stop left"
 msgstr ""
 
-#: shared/src/commonMain/kotlin/sightline/picture/Monitor.kt
+#: shared/src/commonMain/kotlin/sightline/picture/Monitor.kt shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
 msgid "clipped"
 msgstr ""
 
@@ -1030,6 +1030,10 @@ msgid "Color temperature"
 msgstr ""
 
 #: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Exposure meter"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
 msgid "Temp."
 msgstr ""
 
@@ -1059,6 +1063,14 @@ msgstr ""
 
 #: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
 msgid "Magnify at the focus point"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Self-timer"
+msgstr ""
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Stop the self-timer"
 msgstr ""
 
 #: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
@@ -1115,10 +1127,6 @@ msgstr ""
 
 #: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
 msgid "Shutter"
-msgstr ""
-
-#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
-msgid "Auto ISO"
 msgstr ""
 
 #: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
@@ -1217,10 +1225,6 @@ msgstr ""
 msgid "The camera did not take %1"
 msgstr ""
 
-#: camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
-msgid "Self-timer"
-msgstr ""
-
 #: camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt
 msgid "%1 is protected on the camera"
 msgstr ""
@@ -1311,6 +1315,10 @@ msgstr ""
 
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
 msgid "The camera does not allow live view now"
+msgstr ""
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Auto"
 msgstr ""
 
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
@@ -1431,10 +1439,6 @@ msgstr ""
 
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
 msgid "Red purple"
-msgstr ""
-
-#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
-msgid "Auto"
 msgstr ""
 
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt

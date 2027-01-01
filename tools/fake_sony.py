@@ -48,7 +48,7 @@ def properties(old):
         AREA: (4, 0x102, [1, 2, 3, 0x101, 0x102, 0x103, 0x104, 0x201, 0x202, 0x203, 0x204, 0x205, 0x206, 0x207]), 0x500B: (4, 0x8001, [0x8001, 0x8002, 0x8004, 0x8005, 0x8003, 0x8006]),
         FILE: (2, 2, [1, 2, 3]), 0xD287: (2, 1, [1, 3, 2]), 0xD203: (2, 1, [1, 2, 3]), 0xD211: (2, 1, [1, 3, 2, 4]), 0xD0FA: (4, 1, list(range(1, 13)) + [0x101, 0x102]),
         0xD0D9: (2, 2, [2, 1]), 0xD0DF: (2, 2, [2, 3]), 0xD26A: (2, 2, [1, 2]), KEY: (2, 0, [0, 1]), TARGET: (4, 0x11, [1, 0x11, 0x10]),
-        0xD218: (1, 67, None), SHOTS: (6, 1099, None), RECORD: (2, 0, None), FOCUS: (2, 1, None), TOUCH: (2, 1, None),
+        0xD1B5: (3, 0, None), 0xD218: (1, 67, None), SHOTS: (6, 1099, None), RECORD: (2, 0, None), FOCUS: (2, 1, None), TOUCH: (2, 1, None),
         LOUPE: (8, 0x14000F0, [0xFFFFFFFF, 0xAFFFFFFFF, 0x3DFFFFFFFF, 0x79FFFFFFFF]),
     }
     return {code: entry for code, entry in table.items() if not old or code not in (KEY, LOUPE, TOUCH, 0xD0FA, 0xD287)}
@@ -170,6 +170,12 @@ class Camera:
         self.later.append((time.time() + 0.08, code, value))  # it answers first
         return OK
 
+    @property
+    def seconds(self):
+        """The time of the shutter, if it is long enough to wait for it."""
+        top, bottom = self.props[TV] >> 16, self.props[TV] & 0xFFFF
+        return top / bottom if bottom and top >= bottom else 0
+
     def tick(self):
         """What happens by itself: values that come late, the focus, and the photos of a button that is down."""
         now = time.time()
@@ -180,7 +186,7 @@ class Camera:
                 self.changed |= {MODE, AV, TV, COMP, KELVIN, AREA}
         if self.half and self.props[AF] != 1 and self.props[FOCUS] == 1 and now - self.half > 0.3:
             self.put(FOCUS, 3 if self.point[0] < 40 else 2)
-        if self.full and (self.props[AF] == 1 or self.props[FOCUS] == 2) and now - self.full > 0.05 + 0.1 * self.taken:
+        if self.full and (self.props[AF] == 1 or self.props[FOCUS] == 2) and now - self.full > 0.05 + self.seconds + 0.1 * self.taken:
             if not self.taken or self.props[DRIVE] in (0x18010, 0x10002, 0x18015, 0x18012):
                 self.shoot()
 
@@ -221,6 +227,9 @@ class Camera:
             more = math.log2((top / bottom if bottom else 1) * 125) - 2 * math.log2(value[AV] / 560) + math.log2((400 if iso == 0xFFFFFF else iso) / 400)
         else:
             more = value[COMP] / 1000
+        meter = int(1000 * max(-5, min(5, more)))
+        if meter != value[0xD1B5]:
+            self.put(0xD1B5, meter)
         pixels = Image.fromarray((rec709(light * 2.0 ** max(-6, min(3, more))) * 255).astype(np.uint8)).resize((1024, 680))
         ratio = value.get(LOUPE, 0) >> 32
         x, y = self.point

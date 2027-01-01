@@ -277,7 +277,7 @@ msgstr "No es una LUT 3D de 2 a 65 pasos"
 msgid "The LUT is not complete"
 msgstr "La LUT no está completa"
 
-#: shared/src/commonMain/kotlin/sightline/picture/Monitor.kt
+#: shared/src/commonMain/kotlin/sightline/picture/Monitor.kt shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
 msgid "black"
 msgstr "negro"
 
@@ -293,7 +293,7 @@ msgstr "gris"
 msgid "1 stop left"
 msgstr "queda 1 paso"
 
-#: shared/src/commonMain/kotlin/sightline/picture/Monitor.kt
+#: shared/src/commonMain/kotlin/sightline/picture/Monitor.kt shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
 msgid "clipped"
 msgstr "quemado"
 
@@ -1030,6 +1030,10 @@ msgid "Color temperature"
 msgstr "Temperatura de color"
 
 #: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Exposure meter"
+msgstr "Indicador de exposición"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
 msgid "Temp."
 msgstr "Temp."
 
@@ -1060,6 +1064,14 @@ msgstr "fotos restantes"
 #: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
 msgid "Magnify at the focus point"
 msgstr "Ampliar en el punto de enfoque"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Self-timer"
+msgstr "Autodisp."
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Stop the self-timer"
+msgstr "Detener el autodisparador"
 
 #: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
 msgid "Hold to take photos"
@@ -1116,10 +1128,6 @@ msgstr "Diafragma"
 #: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
 msgid "Shutter"
 msgstr "Obturador"
-
-#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
-msgid "Auto ISO"
-msgstr "ISO auto"
 
 #: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
 msgid "Exposure comp."
@@ -1237,10 +1245,6 @@ msgstr "La cámara no permite cambiar ahora: %1"
 msgid "The camera did not take %1"
 msgstr "La cámara no ha aceptado %1"
 
-#: camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
-msgid "Self-timer"
-msgstr "Autodisp."
-
 #: camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt
 msgid "%1 is protected on the camera"
 msgstr "%1 está protegido en la cámara"
@@ -1332,6 +1336,10 @@ msgstr "Picture Control"
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
 msgid "The camera does not allow live view now"
 msgstr "La cámara no permite ahora la imagen en vivo"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Auto"
+msgstr "Auto"
 
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
 msgid "The camera stopped the recording"
@@ -1452,10 +1460,6 @@ msgstr "Azul violáceo"
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
 msgid "Red purple"
 msgstr "Púrpura rojizo"
-
-#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
-msgid "Auto"
-msgstr "Auto"
 
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
 msgid "Unknown base"

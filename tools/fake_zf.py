@@ -84,6 +84,9 @@ def properties():
         0xD1F1: Prop(6, 1204, writable=False),
         0xD1AC: Prop(2, 2, [1, 2, 3]),
         0xD1BC: Prop(2, 0, [0, 1, 2, 3, 4, 5]),
+        0xD0B5: Prop(6, 400, writable=False),
+        0xD1B1: Prop(1, 0, writable=False),
+        0xD1B3: Prop(2, 1, writable=False),
         # Video
         0xD1A9: Prop(4, 400, APERTURES),
         0xD1A8: Prop(6, fraction(1, 60), SPEEDS, dial=True),
@@ -107,9 +110,9 @@ def properties():
         0xD0AA: Prop(2, 0, [0, 1]),
         # Photo
         0x5007: Prop(4, 280, APERTURES),
-        0xD100: Prop(6, fraction(1, 250), SPEEDS + [fraction(10, 25), fraction(1, 1), fraction(30, 1), 0xFFFFFFFF], dial=True),
+        0xD100: Prop(6, fraction(1, 250), SPEEDS + [fraction(10, 25), fraction(1, 1), fraction(2, 1), fraction(5, 1), fraction(30, 1), 0xFFFFFFFF], dial=True),
         0xD0B4: Prop(6, 400, ISOS, dial=True),
-        0xD054: Prop(2, 1, [0, 1], dial=True),
+        0xD054: Prop(2, 0, [0, 1], dial=True),
         0x5010: Prop(3, 333, sorted(set(THIRDS)), dial=True),
         0x5005: Prop(4, 2, BALANCES),
         0xD01E: Prop(4, 5000, span=(2500, 10000, 10)),
@@ -192,7 +195,7 @@ class Camera:
         self.live = self.recording = self.remote = self.app = False
         self.focus, self.focused_at, self.started = (WIDTH // 2, HEIGHT // 2), 0.0, time.time()
         self.events, self.log, self.scene = [], [], scene()
-        self.files, self.number, self.series = {}, 0, False
+        self.files, self.number, self.series, self.exposing = {}, 0, False, (0, 0)
         # The Picture Controls by menu (0 photo, 1 video) and number: the values now, and the stored ones
         self.looks = {(menu, number): [look, look] for menu in (0, 1) for number, look in LOOKS.items()}
         for number, (base, name, curve) in enumerate([(3, "Velvet", True), (2, "Soft Portrait", False), (4, "Dark Mono", True)]):
@@ -228,6 +231,22 @@ class Camera:
         self.props[0xD1F1].value -= 1
         self.events.append((0x4006, [0xD1F1]))
 
+    def expose(self, seconds):
+        """A long one: the camera focuses, and then it has no live picture until the photo is there."""
+        start = time.time() + 0.5
+        self.exposing = start, start + seconds
+        time.sleep(0.5 + seconds)
+        self.shoot()
+
+    def exposure(self):
+        """The ISO in use, and how many times too bright the picture is."""
+        video = self.props[0xD1A6].value == 1
+        iso, speed, stop, auto = (self.props[c].value for c in ((0xD1AA, 0xD1A8, 0xD1A9, 0xD0AD) if video else (0xD0B4, 0xD100, 0x5007, 0xD054)))
+        bright = lambda iso: iso / 1600 * (speed >> 16) / (speed & 0xFFFF) * 60 * (400 / stop) ** 2 * (1 if video else 8)
+        if auto:
+            iso = min(ISOS, key=lambda iso: abs(math.log2(bright(iso))))
+        return iso, bright(iso)
+
     def shoot_series(self, count):
         while self.series and count > 0:
             self.shoot()
@@ -240,10 +259,8 @@ class Camera:
         now = time.time() - self.started
         video = self.props[0xD1A6].value == 1
         light = np.roll(self.scene, int(14 * math.sin(now)), axis=1)
-        iso, speed, stop = (self.props[c].value for c in ((0xD1AA, 0xD1A8, 0xD1A9) if video else (0xD0B4, 0xD100, 0x5007)))
-        seconds = (speed >> 16) / (speed & 0xFFFF)
         if video or self.props[0xD1A5].value:  # else photos get a picture that is easy to see
-            light = light * min(8, iso / 1600 * seconds * 60 * (400 / stop) ** 2 * (1 if video else 8))
+            light = light * min(8, self.exposure()[1])
         tone = self.props[0x1D001].value if video and self.props[0xD0AF].value == H265_10 else 0
         pixels = np.clip((n_log(light) if tone == 1 else rec709(light)) * 255, 0, 255).astype(np.uint8)
         # A magnified picture shows a part around the focus
@@ -299,11 +316,14 @@ class Camera:
             self.remote = p[0] == 1
             return OK, None
         if op == 0x90C8:
-            return BUSY if self.series else OK, None
+            return BUSY if self.series or time.time() < self.exposing[1] else OK, None
         if op in (0x1014, 0x1015, 0x943A):
             prop = self.props.get(p[0]) if (p[0] > 0xFFFF) == (op == 0x943A) else None
             if prop is None:
                 return BAD_PROP, None
+            iso, bright = self.exposure()
+            self.props[0xD0B5].value, self.props[0xD1B1].value = iso, max(-60, min(60, round(6 * math.log2(bright))))
+            self.props[0xD1B3].value = int(not self.live)
             return OK, prop.pack(prop.value) if op == 0x1015 else prop.describe(p[0])
         if op in (0x1016, 0x943C):
             prop = self.props.get(p[0]) if (p[0] > 0xFFFF) == (op == 0x943C) else None
@@ -345,6 +365,8 @@ class Camera:
             self.live = False
             return OK, None
         if op == 0x9428:
+            if self.exposing[0] < time.time() < self.exposing[1]:
+                return BUSY, None
             return (OK, self.picture()) if self.live else (NOT_LIVE, None)
         if op == 0x9205:
             self.focus = tuple(p[:2])
@@ -362,7 +384,11 @@ class Camera:
             self.add(f"DSC_{self.number + 1:04}.MOV", time.strftime("20261230T%H%M%S"))
             return OK, None
         if op == 0x9207:
-            if self.props[0x5013].value in (1, 0x8011):
+            speed = self.props[0xD100].value
+            if self.props[0x5013].value in (1, 0x8011) and speed != 0xFFFFFFFF and speed >> 16 >= speed & 0xFFFF:
+                threading.Thread(target=self.expose, args=((speed >> 16) / (speed & 0xFFFF),), daemon=True).start()
+                time.sleep(0.05)
+            elif self.props[0x5013].value in (1, 0x8011):
                 self.shoot()
             else:
                 self.series = True

@@ -118,6 +118,7 @@ object Icons {
     val trash = icon("M4.5 7h15 M9.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2 M6.5 7l.8 11.6a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7 M10.3 10.8v5.4 M13.7 10.8v5.4")
     val share = icon("M12 14.5V3.8 M8.3 7.3L12 3.6l3.7 3.7 M8 10.5H6.5V20h11v-9.5H16")
     val turn = icon("M7 10.5h8.5V20H7z M10 4.2L7.2 6.6 10 9 M7.6 6.6H14a5 5 0 0 1 5 5v.6")
+    val timer = icon("M12 6.6a7 7 0 1 0 0 14a7 7 0 1 0 0-14 M12 13.6V9.8 M9.8 3.4h4.4")
     val close = icon("M6.5 6.5l11 11 M17.5 6.5l-11 11", 2.2f)
     val upDown = icon("M8 9.5l4-4 4 4 M8 14.5l4 4 4-4", 2f)
 

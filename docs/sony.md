@@ -42,6 +42,7 @@ cameras have one list.
 
 - While `0xD25A` is 0, the dials of the camera decide. With 1, the phone does. The app writes 0 at the end.
 - In mode P, the a6700 takes ISO and exposure compensation from the phone also while the dials decide.
+- `0xD1B5` (2 bytes with a sign) is the exposure meter in thousandths of a stop. From sony-alpha-python.
 - The codes for file types depend on `0xD287`: 2 and 3 with JPEG, 4 and 5 with HEIF (a6700).
 
 ## Live view

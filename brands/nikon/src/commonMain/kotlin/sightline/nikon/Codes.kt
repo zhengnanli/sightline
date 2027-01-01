@@ -56,6 +56,15 @@ internal object NikonProp {
     const val LiveViewCompression = 0xD1BC
     const val ZoomArea = 0xD1BD
     const val ShotsLeft = 0xD1F1
+    const val AutoIso = 0xD054
+    const val MovieAutoIso = 0xD0AD
+
+    /** The ISO in use, also while the camera chooses it. */
+    const val IsoNow = 0xD0B5
+
+    /** In sixths of a stop, with a sign. It means nothing while [MeterRests] is 1. */
+    const val Meter = 0xD1B1
+    const val MeterRests = 0xD1B3
     const val MovieFileType = 0xD0AF
 }
 

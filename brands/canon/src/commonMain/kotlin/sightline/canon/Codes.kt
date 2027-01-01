@@ -19,6 +19,9 @@ internal object CanonOp {
     const val RequestPropValue = 0x9127
     const val RemoteReleaseOn = 0x9128
     const val RemoteReleaseOff = 0x9129
+
+    /** Chooses the facts of the screen of the camera that come as [CanonEvent.ScreenInfo]. */
+    const val SetScreenInfo = 0x913D
     const val GetViewFinderData = 0x9153
     const val DoAf = 0x9154
     const val Zoom = 0x9158
@@ -39,6 +42,7 @@ internal object CanonEvent {
     const val ObjectAdded64LongName = 0xC1B6
     const val PropValueChanged = 0xC189
     const val AvailListChanged = 0xC18A
+    const val ScreenInfo = 0xC1A5
 }
 
 internal object CanonProp {

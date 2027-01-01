@@ -109,7 +109,7 @@ fun RecipeScreen(model: Model, camera: Camera?, wide: Boolean) {
     var shelf by rememberSaveable { mutableStateOf(Shelf.Collection) }
     var chosen by remember { mutableStateOf<Chosen?>(null) }
     var doomed by remember { mutableStateOf<Recipe?>(null) }
-    val live = camera?.let { rememberLive(it, null) }
+    val live = camera?.let { rememberLive(it, null, Curve.Rec709) }
     val stock by produceState(emptyList<Subject>()) {
         value = withContext(Dispatchers.Default) { STOCK.map { Subject(Res.readBytes("files/stock/${it.lowercase()}.jpg").decodeToImageBitmap(), null) } }
     }

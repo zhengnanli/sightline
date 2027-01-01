@@ -6,7 +6,9 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import kotlin.math.roundToInt
 import kotlin.math.sqrt
+import sightline.camera.Curve
 
 enum class Scope(val title: String) { Waveform("Waveform"), Parade("RGB parade"), Histogram("Histogram") }
 
@@ -17,16 +19,29 @@ class Scopes {
     private val paint = Paint().apply { filterQuality = FilterQuality.Low }
     private val pixels = IntArray(WIDTH * HEIGHT)
 
-    fun draw(picture: ImageBitmap, scope: Scope): ImageBitmap {
+    /** Takes a picture for the questions below. */
+    fun take(picture: ImageBitmap) {
         canvas.drawImageRect(
             picture, IntOffset.Zero, IntSize(picture.width, picture.height), IntOffset.Zero, IntSize(WIDTH, HEIGHT), paint,
         )
         small.readPixels(pixels)
-        return when (scope) {
-            Scope.Waveform -> trace(1) { pixel, _ -> luma(pixel) }
-            Scope.Parade -> trace(3) { pixel, channel -> pixel shr 16 - 8 * channel and 0xFF }
-            Scope.Histogram -> histogram()
-        }
+    }
+
+    fun draw(scope: Scope): ImageBitmap = when (scope) {
+        Scope.Waveform -> trace(1) { pixel, _ -> luma(pixel) }
+        Scope.Parade -> trace(3) { pixel, channel -> pixel shr 16 - 8 * channel and 0xFF }
+        Scope.Histogram -> histogram()
+    }
+
+    /** How many percent of the picture are black, and how many are clipped. The false colors have the same limits. */
+    fun ends(curve: Curve): Pair<Int, Int> {
+        val black = when (curve) { // the signal of 6 stops below gray
+            Curve.Rec709 -> 0.0127f
+            Curve.NLog -> 0.138f
+            Curve.Hlg -> 0.0475f
+        } * 255
+        fun percent(which: (Int) -> Boolean) = (pixels.count { which(luma(it)) } * 100f / pixels.size).roundToInt()
+        return percent { it < black } to percent { it > 0.975f * 255 }
     }
 
     /** For each column of the picture, how often each level is in it. */

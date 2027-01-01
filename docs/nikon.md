@@ -28,6 +28,11 @@ four digits as text, then for four digits in the last bytes, and otherwise asks 
 - *Z f*: the shutter type is `0xD20D` (0 mechanical, 1 electronic front curtain, 2 auto). The fully electronic shutter is the
   silent mode `0x0001D011` (0 off, 1 on). The app shows both as one setting.
 
+- The automatic ISO is a switch beside the ISO: `0xD054` for photos, `0xD0AD` for videos. `0xD0B5` (4 bytes) has the ISO in use, which
+  the camera changes without an event. From OpenCine. Not checked with a Z f yet.
+- `0xD1B1` (1 byte with a sign) is the exposure meter in sixths of a stop, and `0xD1B3` is 0 while it is lit. While it is not, the value
+  means nothing. From OpenCine and libgphoto2. Not checked with a Z f yet.
+
 ## Photos
 
 `0x9207` with `0xFFFFFFFE` and 0 takes a photo. *Z f*: in a continuous release mode it takes as many photos as `0x5018` says

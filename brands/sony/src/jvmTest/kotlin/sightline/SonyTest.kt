@@ -152,6 +152,26 @@ class SonyTest {
         camera.close()
     }
 
+    /** The live picture of this one goes on meanwhile, so the seconds count from the button. */
+    @Test
+    fun theMeterAndALongExposure() = runBlocking {
+        val camera = open()
+        camera.liveView(true)
+        assertEquals(0f, camera.wait { it.meter != null }.meter)
+        camera.takeDials(true)
+        camera.choose(Setting.Aperture, "f/4")
+        assertEquals(0.97f, camera.wait { it.meter!! > 0 }.meter!!, 0.01f)
+        camera.choose(Setting.Shutter, "4\"")
+        val photo = async { camera.takePhoto(MutableStateFlow(false)) }
+        val now = camera.wait { it.exposes != null }.exposes!!
+        assertEquals(4.seconds, now.time)
+        assertEquals(0.5f, now.left, 0.1f)
+        photo.await()
+        assertEquals(1, camera.state.value.newFiles)
+        assertEquals(null, camera.state.value.exposes)
+        camera.close()
+    }
+
     /** A push of the button starts and ends a video on most cameras. On some, the button stays down. */
     @Test
     fun video() = runBlocking {

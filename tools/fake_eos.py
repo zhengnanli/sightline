@@ -115,6 +115,7 @@ class Camera:
         self.events, self.fresh, self.asked, self.turned = [], False, set(), False
         self.zoom, self.corner, self.focus, self.focused_at = 1, (0, 0), (WIDTH // 2, HEIGHT // 2), 0.0
         self.pressed, self.pressed_at, self.taken, self.polls = 0, 0.0, 0, 0
+        self.facts, self.meter = 0, None
         self.files, self.number = {}, 0
         self.folders = {(card, 0x80000000 + card): [(0x90000000 + card, "100CANON")] for card in (1, 2)}
         raw = "CR2" if old else "CR3"
@@ -196,6 +197,12 @@ class Camera:
         now = time.time() - self.started
         light = np.roll(self.scene, int(14 * math.sin(now)), axis=1)
         stops = (self.props[ISO] or 0x58) - 0x58 - (self.props[TV] - 0x70) - (self.props[AV] - 0x30) if self.props[MODE] in (3, MOVIE) else struct.unpack("b", bytes([self.props[COMP] & 0xFF]))[0]
+        meter = max(-30, min(30, round(stops * 10 / 8)))
+        if self.facts and meter != self.meter:
+            self.meter = meter
+            sizes = {0x01: 2, 0x02: 7, 0x04: 9, 0x08: 7, 0x10: 4, 0x20: 6, 0x40: 8}
+            facts = b"".join(bytes(size) if bit < 0x40 else struct.pack("<2Bb5x", 1, 1, meter) for bit, size in sizes.items() if self.facts & bit)
+            self.event(0xC1A5, struct.pack("<I2H", len(facts) + 8, self.facts, 0) + facts)
         pixels = Image.fromarray((rec709(light * 2.0 ** min(3, stops / 8)) * 255).astype(np.uint8)).resize((960, 640))
         if self.zoom > 1:
             one = pixels.width / WIDTH
@@ -209,16 +216,22 @@ class Camera:
         return (piece(0xFFFFFFFF, bytes(52)) + piece(1 if self.way == 1 else 11, data.getvalue()) + piece(4, struct.pack("<I", self.zoom)) + piece(5, struct.pack("<2I", *self.corner))
                 + piece(8, struct.pack("<13I", 2, state, 1, x - 200, y - 150, 400, 300, 0, 1, 0, 0, 0, 0)) + piece(14, struct.pack("<2I", WIDTH, HEIGHT)))
 
+    @property
+    def seconds(self):
+        """The time of the shutter, if it is long enough to wait for it."""
+        seconds = 2 ** ((0x38 - self.props[TV]) / 8)
+        return seconds if seconds >= 1 else 0
+
     def press(self):
         """The button is down. It takes 0.4 seconds to focus, and then the photo comes."""
-        if self.pressed & 2 and time.time() - self.pressed_at > 0.4 + 0.1 * self.taken and (self.props[DRIVE] in (4, 5, 0x12) or not self.taken):
+        if self.pressed & 2 and time.time() - self.pressed_at > 0.4 + self.seconds + 0.1 * self.taken and (self.props[DRIVE] in (4, 5, 0x12) or not self.taken):
             self.shoot()
 
     def run(self, op, p, data):
         """An answer: a code, and data if there is any."""
         self.press()
         few = [0x1001, 0x1002, 0x1003, 0x1007, 0x1008, 0x100A, 0x100B, 0x101B, 0x9101, 0x9107, 0x9110, 0x9114, 0x9115, 0x9116]
-        more = [0x911D, 0x9127, 0x9128, 0x9129, 0x9153, 0x9154, 0x9158, 0x9159, 0x915B, 0x9160] + ([0x9109] if self.old else [0x9105, 0x910A, 0x9173, 0x9174]) + ([0x9088] if self.has_dial else [])
+        more = [0x911D, 0x9127, 0x9128, 0x9129, 0x9153, 0x9154, 0x9158, 0x9159, 0x915B, 0x9160] + ([0x9109] if self.old else [0x9105, 0x910A, 0x913D, 0x9173, 0x9174]) + ([0x9088] if self.has_dial else [])
         if op == 0x1001:
             return OK, (struct.pack("<HIH", 100, 11, 100) + text("") + b"\0\0" + codes(few + more if self.remote else few) + codes([]) * 4
                         + text("Canon.Inc") + text("Canon EOS 6D Mark II" if self.old else "Canon EOS R6m2") + text("3-1.5.0") + text("0123456789"))
@@ -259,9 +272,13 @@ class Camera:
             self.lists[MODE] = [] if self.dial else [0, 1, 2, 3, 4, 0x37]
             self.offer(MODE)
             return OK, None
+        if op == 0x913D:
+            self.facts, self.meter = p[0], None
+            return OK, None
         if op == 0x9153:
             self.polls += 1
-            if not self.live or not p[1] or self.polls % 8 == 0:
+            exposes = self.seconds and self.pressed & 2 and not self.taken and time.time() - self.pressed_at > 0.4
+            if exposes or not self.live or not p[1] or self.polls % 8 == 0:
                 return NOT_READY, None
             return OK, self.picture()
         if op == 0x9158:

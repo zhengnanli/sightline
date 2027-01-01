@@ -28,10 +28,22 @@ internal class Record(val code: Int, private val data: ByteArray) {
         return List(word(8).toInt()) { if (prop == CanonProp.ImageFormat) reader.imageFormat() else listOf(reader.u32()) }
     }
 
+    /**
+     * The exposure meter in stops, out of the facts of the screen. Each fact has a bit, and the length of most depends on the camera.
+     * So the app asks for this one alone, and reads it only where no other stands before it. Null if it is not there.
+     */
+    fun meter(): Float? {
+        val facts = word(4).toInt()
+        if (facts and METER == 0 || facts and METER - 1 != 0) return null
+        return data[10] / 10f
+    }
+
     /** Whether a new object is a file, and not a folder. */
     val isFile get() = Reader(data, 8).u16() != ObjectInfo.FOLDER
 
     companion object {
+        const val METER = 0x40
+
         /** Each record starts with its size and its code. An empty one is the last. */
         fun list(data: ByteArray): List<Record> = buildList {
             val reader = Reader(data)

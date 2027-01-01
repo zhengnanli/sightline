@@ -1,6 +1,9 @@
 package sightline.nikon
 
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeSource
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
@@ -97,8 +100,9 @@ internal class NikonCamera(link: PtpLink, device: DeviceInfo) : PtpCamera(link, 
     }
 
     /** Waits until the camera is done with the last thing it was told. */
-    private suspend fun ready(): Boolean {
-        repeat(60) {
+    private suspend fun ready(patience: Duration = 3.seconds): Boolean {
+        val start = TimeSource.Monotonic.markNow()
+        while (start.elapsedNow() < patience) {
             val answer = link.run(NikonOp.DeviceReady).code
             if (answer != Answer.Busy) return answer == Answer.Ok
             delay(50.milliseconds)
@@ -107,6 +111,18 @@ internal class NikonCamera(link: PtpLink, device: DeviceInfo) : PtpCamera(link, 
     }
 
     override suspend fun readEvents() {
+        readNews()
+        readMeter()
+    }
+
+    /** The camera changes these all the time, and not all cameras tell it as an event. */
+    private suspend fun readMeter() {
+        val meter = if (liveViewRuns && number(NikonProp.MeterRests) != 1L) number(NikonProp.Meter)?.toByte()?.let { it / 6f } else null
+        val iso = if (liveViewRuns && state.value.label(Setting.Iso) == "Auto") number(NikonProp.IsoNow)?.toInt()?.takeIf { it > 0 } else null
+        state.update { it.copy(meter = meter, isoNow = iso) }
+    }
+
+    private suspend fun readNews() {
         val reply = link.run(NikonOp.GetEvents, 0)
         if (!reply.ok || reply.data.size < 4) return
         val reader = Reader(reply.data)
@@ -132,6 +148,7 @@ internal class NikonCamera(link: PtpLink, device: DeviceInfo) : PtpCamera(link, 
         }
         if (NikonProp.Battery in changed || NikonProp.ShotsLeft in changed) readStatus()
         if (NikonProp.SilentMode in changed) changed += NikonProp.ShutterType
+        if (autoIso in changed) prop(Setting.Iso).code(state.value.video)?.let { changed += it }
         read(Setting.entries.filter { prop(it).code(state.value.video) in changed }.toSet())
     }
 
@@ -221,6 +238,7 @@ internal class NikonCamera(link: PtpLink, device: DeviceInfo) : PtpCamera(link, 
             val prop = prop(setting)
             var desc = prop.code(state.value.video)?.let { describe(it) }
             if (setting == Setting.ShutterType && desc != null) desc = withElectronic(desc)
+            if (setting == Setting.Iso && desc != null) desc = withAuto(desc)
             descriptions = if (desc == null) descriptions - setting else descriptions + (setting to desc)
             state.update { old ->
                 val new = desc?.let { settingState(setting, prop, it) }
@@ -236,6 +254,19 @@ internal class NikonCamera(link: PtpLink, device: DeviceInfo) : PtpCamera(link, 
         val silent = describe(NikonProp.SilentMode) ?: return desc
         val on = silent.current == Value.Number(1)
         return PropDesc(desc.type, desc.writable, if (on) ELECTRONIC else desc.current, desc.choices + ELECTRONIC)
+    }
+
+    private val autoIso get() = if (state.value.video) NikonProp.MovieAutoIso else NikonProp.AutoIso
+
+    private suspend fun withAuto(desc: PropDesc): PropDesc {
+        val auto = describe(autoIso) ?: return desc
+        return PropDesc(desc.type, desc.writable || auto.writable, if (auto.current == Value.Number(1)) AUTO_ISO else desc.current, listOf(AUTO_ISO) + desc.choices)
+    }
+
+    private suspend fun setIso(code: Int, type: ValueType, value: Value): Int {
+        val auto = value == AUTO_ISO
+        if (auto != (descriptions[Setting.Iso]?.current == AUTO_ISO)) write(autoIso, if (auto) 1 else 0, bytes = 1).let { if (!it.ok) return it.code }
+        return if (auto) Answer.Ok else write(code, type.write(value)).code
     }
 
     private suspend fun setShutterType(type: ValueType, value: Value): Int {
@@ -290,7 +321,11 @@ internal class NikonCamera(link: PtpLink, device: DeviceInfo) : PtpCamera(link, 
         val code = prop(setting).code(state.value.video) ?: return null
         val type: ValueType = descriptions[setting]?.type ?: return null
         val value = choice.id as Value
-        suspend fun write() = if (setting == Setting.ShutterType) setShutterType(type, value) else write(code, type.write(value)).code
+        suspend fun write() = when (setting) {
+            Setting.ShutterType -> setShutterType(type, value)
+            Setting.Iso -> setIso(code, type, value)
+            else -> write(code, type.write(value)).code
+        }
         var answer = write()
         if (answer == Answer.Busy && ready()) answer = write()
         read(setOf(setting))
@@ -336,8 +371,8 @@ internal class NikonCamera(link: PtpLink, device: DeviceInfo) : PtpCamera(link, 
         burstRuns = series
     }
 
-    override suspend fun untilTaken(before: CameraState) {
-        ready()
+    override suspend fun untilTaken(before: CameraState, patience: Duration) {
+        ready(patience)
     }
 
     override suspend fun release(series: Boolean) {
@@ -420,7 +455,7 @@ internal class NikonCamera(link: PtpLink, device: DeviceInfo) : PtpCamera(link, 
         val curves = mapOf("N-Log" to Curve.NLog, "HLG" to Curve.Hlg)
 
         /** What the Z f and the Z fc keep on their dials until the app takes them. */
-        val dials = setOf(Setting.Mode, Setting.Shutter, Setting.Iso, Setting.AutoIso, Setting.Compensation)
+        val dials = setOf(Setting.Mode, Setting.Shutter, Setting.Iso, Setting.Compensation)
     }
 }
 

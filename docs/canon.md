@@ -30,6 +30,7 @@ The answer to `0x9116` is a list of records: size (4 bytes), code (4 bytes), dat
 | `0xC189` | A property has a new value: property, value |
 | `0xC18A` | The values that the camera takes now: property, 3, count, values |
 | `0xC181`, `0xC1A7`, `0xC1B6` | A new file |
+| `0xC1A5` | Facts from the screen of the camera: length (4 bytes), a bit for each fact (2), 2 bytes, then the facts |
 
 `0x9110` sets a property. Its data is the size (4 bytes), the property (4 bytes) and the value (4 bytes). Busy (`0x2019`) and not ready (`0xA102`) are
 normal answers, so the app tries again up to 12 times. The tables with the values are in `canon/Settings.kt`. The app offers only the values that the
@@ -38,6 +39,8 @@ camera lists.
 - Aperture, shutter and ISO go up by 8 for each stop. 3 and 5 are the thirds, and 4 is the half.
 - The image format is one or two groups of four numbers.
 - On a camera with a dial for the mode, `0x9088` with 1 takes the dial away, and with 0 it comes back.
+- `0x913D` chooses the facts of `0xC1A5` by their bits. `0x40` is the exposure meter: its third byte has a sign and counts in tenths of a stop.
+  The length of the facts before it depends on the camera, so the app asks for this one alone. From libgphoto2.
 - For a value that the camera meters itself, the app shows *Auto*.
 
 ## Live view

@@ -9,6 +9,7 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeSource
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -106,6 +107,56 @@ class NikonTest {
         assertEquals(setOf("Sharpening", "Mid-range", "Clarity", "Filter", "Toning"), now().keys)
         tune("Filter", "Red")
         assertEquals("Red", now()["Filter"])
+    }
+
+    /** The switch of the camera for it is the first value of the ISO. */
+    @Test
+    fun theCameraOrTheUserChoosesTheIso() = runBlocking<Unit> {
+        val camera = open(fake("--photo"))
+        camera.takeDials(true)
+        camera.liveView(true)
+        assertEquals(listOf("Auto", "100", "125"), camera.state.value.settings.getValue(Setting.Iso).choices.take(3).map { it.label })
+        assertEquals("400", camera.state.value.label(Setting.Iso))
+        camera.choose(Setting.Iso, "Auto")
+        assertEquals("Auto", camera.state.value.label(Setting.Iso))
+        camera.choose(Setting.Shutter, "1/1000")
+        assertEquals(0f, camera.wait { it.isoNow == 1600 }.meter!!, 0.2f)
+        camera.choose(Setting.Iso, "200")
+        assertEquals("200", camera.state.value.label(Setting.Iso))
+        assertEquals(-3f, camera.wait { it.meter!! < -1 }.meter)
+        assertEquals(null, camera.wait { it.isoNow == null }.isoNow)
+        camera.choose(Setting.Shutter, "1/30")
+        assertEquals(2f, camera.wait { it.meter!! > 1 }.meter!!, 0.2f)
+        camera.choose(Setting.Iso, "Auto")
+        assertEquals("Auto", camera.state.value.label(Setting.Iso))
+        camera.liveView(false)
+        camera.wait { it.meter == null && it.isoNow == null }
+        camera.close()
+    }
+
+    /** The screen counts the seconds from when the camera began, and not from the tap. */
+    @Test
+    fun aLongExposure() = runBlocking<Unit> {
+        val camera = open(fake("--photo"))
+        camera.takeDials(true)
+        camera.choose(Setting.Shutter, "2\"")
+        camera.liveView(true)
+        withTimeout(5.seconds) { camera.frame.first { it != null } }
+        val tap = TimeSource.Monotonic.markNow()
+        val photo = async { camera.takePhoto(MutableStateFlow(false)) }
+        val now = camera.wait { it.exposes != null }.exposes!!
+        assertEquals(2.seconds, now.time)
+        val focus = (tap.elapsedNow() - now.start.elapsedNow()).inWholeMilliseconds
+        assertTrue(focus in 300..700, "the exposure began after $focus ms, and the software camera focuses for 500")
+        photo.await()
+        camera.wait { it.newFiles == 2 } // one on each card
+        assertTrue(tap.elapsedNow() in 2.4.seconds..3.5.seconds, "it took ${tap.elapsedNow()}")
+        assertEquals(null, camera.state.value.exposes)
+        assertEquals(null, camera.state.value.lost)
+        camera.choose(Setting.Shutter, "1/250")
+        camera.takePhoto(MutableStateFlow(false))
+        assertEquals(null, camera.state.value.exposes)
+        camera.close()
     }
 
     @Test

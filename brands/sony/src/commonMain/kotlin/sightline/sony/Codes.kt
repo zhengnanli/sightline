@@ -32,6 +32,9 @@ internal object SonyProp {
     const val Recording = 0xD21D
     const val ShotsLeft = 0xD249
 
+    /** In thousandths of a stop, with a sign. */
+    const val Meter = 0xD1B5
+
     /** Where the photos go: 0x10 the card, 1 the link, 0x11 both. */
     const val Destination = 0xD222
 

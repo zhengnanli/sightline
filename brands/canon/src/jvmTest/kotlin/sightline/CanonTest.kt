@@ -141,6 +141,24 @@ class CanonTest {
     }
 
     @Test
+    fun theMeterAndALongExposure() = runBlocking {
+        val camera = open()
+        camera.liveView(true)
+        assertEquals(0f, camera.wait { it.meter != null }.meter)
+        camera.choose(Setting.Iso, "100")
+        assertEquals(-2f, camera.wait { it.meter!! < -1 }.meter)
+        camera.choose(Setting.Shutter, "1\"")
+        assertEquals(3f, camera.wait { it.meter!! > 1 }.meter, "the scale ends here")
+        val photo = async { camera.takePhoto(MutableStateFlow(false)) }
+        assertEquals(1.seconds, camera.wait { it.exposes != null }.exposes!!.time)
+        photo.await()
+        assertEquals(null, camera.state.value.exposes)
+        camera.wait { it.newFiles == 4 }
+        camera.picture()
+        camera.close()
+    }
+
+    @Test
     fun video() = runBlocking {
         val camera = open("--movie")
         assertTrue(camera.state.value.video)

@@ -277,7 +277,7 @@ msgstr "这不是 2 到 65 级的 3D LUT"
 msgid "The LUT is not complete"
 msgstr "LUT 不完整"
 
-#: shared/src/commonMain/kotlin/sightline/picture/Monitor.kt
+#: shared/src/commonMain/kotlin/sightline/picture/Monitor.kt shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
 msgid "black"
 msgstr "全黑"
 
@@ -293,7 +293,7 @@ msgstr "中灰"
 msgid "1 stop left"
 msgstr "距溢出 1 档"
 
-#: shared/src/commonMain/kotlin/sightline/picture/Monitor.kt
+#: shared/src/commonMain/kotlin/sightline/picture/Monitor.kt shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
 msgid "clipped"
 msgstr "溢出"
 
@@ -1030,6 +1030,10 @@ msgid "Color temperature"
 msgstr "色温"
 
 #: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Exposure meter"
+msgstr "曝光指示"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
 msgid "Temp."
 msgstr "色温"
 
@@ -1060,6 +1064,14 @@ msgstr "剩余张数"
 #: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
 msgid "Magnify at the focus point"
 msgstr "放大对焦点"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Self-timer"
+msgstr "自拍"
+
+#: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
+msgid "Stop the self-timer"
+msgstr "取消自拍"
 
 #: shared/src/commonMain/kotlin/sightline/ui/ViewScreen.kt
 msgid "Hold to take photos"
@@ -1116,10 +1128,6 @@ msgstr "光圈"
 #: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
 msgid "Shutter"
 msgstr "快门"
-
-#: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
-msgid "Auto ISO"
-msgstr "自动 ISO"
 
 #: camera/src/commonMain/kotlin/sightline/camera/Camera.kt
 msgid "Exposure comp."
@@ -1245,10 +1253,6 @@ msgstr "相机目前不允许更改“%1”"
 msgid "The camera did not take %1"
 msgstr "相机未接受 %1"
 
-#: camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
-msgid "Self-timer"
-msgstr "自拍"
-
 #: camera/src/commonMain/kotlin/sightline/camera/PtpCamera.kt
 msgid "%1 is protected on the camera"
 msgstr "%1 在相机上受保护"
@@ -1340,6 +1344,10 @@ msgstr "优化校准"
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
 msgid "The camera does not allow live view now"
 msgstr "相机目前不允许实时取景"
+
+#: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
+msgid "Auto"
+msgstr "自动"
 
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/NikonCamera.kt
 msgid "The camera stopped the recording"
@@ -1460,10 +1468,6 @@ msgstr "紫蓝色"
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
 msgid "Red purple"
 msgstr "红紫色"
-
-#: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt brands/nikon/src/commonMain/kotlin/sightline/nikon/Settings.kt brands/canon/src/commonMain/kotlin/sightline/canon/Settings.kt brands/sony/src/commonMain/kotlin/sightline/sony/Settings.kt
-msgid "Auto"
-msgstr "自动"
 
 #: brands/nikon/src/commonMain/kotlin/sightline/nikon/PictureControl.kt
 msgid "Unknown base"

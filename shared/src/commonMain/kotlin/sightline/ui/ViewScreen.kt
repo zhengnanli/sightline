@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -35,19 +36,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -61,7 +66,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -69,7 +77,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.round
 import androidx.compose.ui.unit.toOffset
 import kotlin.math.abs
+import kotlin.math.ceil
 import kotlin.math.roundToInt
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TimeSource
 import kotlinx.coroutines.Dispatchers
@@ -84,9 +94,11 @@ import sightline.Tool
 import sightline.camera.Camera
 import sightline.camera.CameraState
 import sightline.camera.Choice
+import sightline.camera.Countdown
 import sightline.camera.Curve
 import sightline.camera.Frame
 import sightline.camera.Setting
+import sightline.camera.stops
 import sightline.label
 import sightline.picture.Look
 import sightline.picture.Monitor
@@ -97,7 +109,7 @@ import sightline.picture.falseColorKey
 import sightline.tr
 
 /** A live picture that is ready for the screen. */
-internal class Live(val picture: ImageBitmap, val frame: Frame, val scope: ImageBitmap?, val rate: Int)
+internal class Live(val picture: ImageBitmap, val frame: Frame, val scope: ImageBitmap?, val rate: Int, val black: Int, val clipped: Int)
 
 /** The values that stand under the picture. */
 private val shown = listOf(
@@ -110,7 +122,7 @@ private val shown = listOf(
 fun ViewScreen(model: Model, camera: Camera, wide: Boolean) {
     val state by camera.state.collectAsState()
     val prefs by model.prefs.collectAsState()
-    val live = rememberLive(camera, prefs.scope.takeIf { Tool.Scope in prefs.tools })
+    val live = rememberLive(camera, prefs.scope.takeIf { Tool.Scope in prefs.tools }, state.curve)
     val lut = rememberLut(model, prefs, state.curve)
     var open by remember { mutableStateOf<Setting?>(null) }
     var clean by remember { mutableStateOf(false) }
@@ -139,15 +151,21 @@ fun ViewScreen(model: Model, camera: Camera, wide: Boolean) {
                 Tools(model, prefs, Tool.entries.size)
                 Box(Modifier.weight(1f).fillMaxWidth()) { windows() }
                 dial()
+                Meter(state, live, Modifier.align(Alignment.CenterHorizontally).widthIn(max = 440.dp))
                 Row(
                     Modifier.fillMaxWidth().fadeEdges(10.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp), Arrangement.spacedBy(6.dp),
                 ) { Values(state, open, onDial, set) }
             }
         }
         Column(Modifier.width(92.dp).fillMaxHeight().padding(vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Column(Modifier.weight(1f), Arrangement.spacedBy(5.dp), Alignment.CenterHorizontally) { CameraFacts(model, camera, state, live) }
-            Release(model, camera, state)
-            Column(Modifier.weight(1f), Arrangement.SpaceBetween, Alignment.CenterHorizontally) {
+            // The space at the top and at the bottom is for the round corners of a screen
+            Column(Modifier.weight(1f).padding(top = 12.dp, bottom = 6.dp), Arrangement.spacedBy(5.dp), Alignment.CenterHorizontally) {
+                CameraFacts(model, camera, state, live)
+                Spacer(Modifier.weight(1f))
+                SelfTimer(model, prefs)
+            }
+            Release(model, camera, state, prefs)
+            Column(Modifier.weight(1f).padding(bottom = 8.dp), Arrangement.SpaceBetween, Alignment.CenterHorizontally) {
                 Shots(state, Modifier.padding(top = 10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     Magnifier(model, camera, state, live)
@@ -163,14 +181,18 @@ fun ViewScreen(model: Model, camera: Camera, wide: Boolean) {
         Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp), Arrangement.spacedBy(8.dp)) {
             Tools(model, prefs, 5)
             dial()
+            Meter(state, live, Modifier)
             FlowRow(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), Arrangement.spacedBy(6.dp)) { Values(state, open, onDial, set) }
         }
         Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f), Arrangement.spacedBy(3.dp), Alignment.CenterHorizontally) { CameraFacts(model, camera, state, live) }
-            Release(model, camera, state)
+            Release(model, camera, state, prefs)
             Column(Modifier.weight(1f), Arrangement.spacedBy(6.dp), Alignment.CenterHorizontally) {
                 Shots(state, Modifier)
-                Magnifier(model, camera, state, live)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    SelfTimer(model, prefs)
+                    Magnifier(model, camera, state, live)
+                }
             }
         }
     }
@@ -219,7 +241,7 @@ private fun Floating(model: Model, name: String, home: Density.(IntSize) -> IntO
 
 /** Decodes the live pictures beside the screen, and skips those that come too fast. */
 @Composable
-internal fun rememberLive(camera: Camera, scope: Scope?): State<Live?> = produceState<Live?>(null, camera, scope) {
+internal fun rememberLive(camera: Camera, scope: Scope?, curve: Curve): State<Live?> = produceState<Live?>(null, camera, scope, curve) {
     val scopes = Scopes()
     var count = 0
     var rate = 0
@@ -234,7 +256,9 @@ internal fun rememberLive(camera: Camera, scope: Scope?): State<Live?> = produce
                 count = 0
                 since = TimeSource.Monotonic.markNow()
             }
-            Live(picture, frame, scope?.let { scopes.draw(picture, it) }, rate)
+            scopes.take(picture)
+            val (black, clipped) = scopes.ends(curve)
+            Live(picture, frame, scope?.let { scopes.draw(it) }, rate, black, clipped)
         }
     }
 }
@@ -433,8 +457,57 @@ private fun Values(state: CameraState, open: Setting?, onDial: (Setting) -> Unit
         val value = state.settings[setting] ?: continue
         if (setting == Setting.Kelvin && state.label(Setting.WhiteBalance) != "Color temperature") continue
         val words = if (value.current.label == "Color temperature") "Kelvin" else value.current.label
-        ValueBox(label(words), label(names[setting] ?: setting.title), setting == open, Modifier.choose(setting, value, state.tuning.isNotEmpty(), { onDial(setting) }) { onPick(setting, it) }, value.writable, fontOf(setting))
+        val now = if (setting == Setting.Iso) state.isoNow?.let { " $it" }.orEmpty() else ""
+        ValueBox(label(words) + now, label(names[setting] ?: setting.title), setting == open, Modifier.choose(setting, value, state.tuning.isNotEmpty(), { onDial(setting) }) { onPick(setting, it) }, value.writable, fontOf(setting))
     }
+}
+
+/** The exposure meter of the camera, from 3 stops too dark to 3 too bright. Beside it is how much of the picture is black, and how much is clipped. */
+@Composable
+private fun Meter(state: CameraState, live: State<Live?>, modifier: Modifier) = Row(
+    modifier.fillMaxWidth().glass(12.dp, back = Tint.darkGlass).height(34.dp).padding(horizontal = 8.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically,
+) {
+    val black by remember(live) { derivedStateOf { live.value?.black ?: 0 } }
+    val clipped by remember(live) { derivedStateOf { live.value?.clipped ?: 0 } }
+    val side = @Composable { percent: Int, name: String, color: Color ->
+        Column(Modifier.width(66.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            if (percent > 0) {
+                Words("$percent%", size = 12, weight = FontWeight.SemiBold, lines = 1, color = color)
+                Words(name, size = 10, lines = 1, color = color)
+            }
+        }
+    }
+    val text = rememberTextMeasurer()
+    val numbers = remember(text) { (-3..3).associateWith { text.measure(stops(it.toDouble()).dropLast(2), wordStyle(9, FontWeight.Medium, null)) } }
+    side(black, tr("black"), Color(0xFFB894FF))
+    Canvas(
+        Modifier.weight(1f).fillMaxHeight().semantics {
+            contentDescription = tr("Exposure meter")
+            stateDescription = state.meter?.let { stops(it.toDouble()) } ?: "--"
+        },
+    ) {
+        val one = (size.width - 18.dp.toPx()) / 6
+        val bottom = size.height - 5.dp.toPx()
+        fun place(stops: Float) = center.x + stops * one
+        for (third in -9..9) {
+            val long = if (third == 0) 9.dp else if (third % 3 == 0) 7.dp else 3.5.dp
+            drawLine(darkTints.ink.copy(alpha = if (third % 3 == 0) 0.9f else 0.5f), Offset(place(third / 3f), bottom - long.toPx()), Offset(place(third / 3f), bottom), 1.2.dp.toPx())
+        }
+        for ((stops, number) in numbers) drawText(number, darkTints.dimOnGlass, Offset(place(stops.toFloat()) - number.size.width / 2, 2.dp.toPx()))
+        val meter = state.meter ?: return@Canvas
+        val right = abs(meter) < 1 / 6f
+        val color = if (right) darkTints.good else darkTints.accent
+        val end = place(meter.coerceIn(-3f, 3f))
+        val line = 4.dp.toPx()
+        drawLine(color, Offset(if (right) center.x - line else center.x, bottom), Offset(if (right) center.x + line else end, bottom), line)
+        if (abs(meter) > 3) Path().apply { // it goes on
+            val way = if (meter > 0) line else -line
+            moveTo(end, bottom - line * 1.4f)
+            lineTo(end + way * 1.8f, bottom)
+            lineTo(end, bottom + line * 1.4f)
+        }.let { drawPath(it, color) }
+    }
+    side(clipped, tr("clipped"), darkTints.record)
 }
 
 /** Shorter names, because all values share one line. */
@@ -488,12 +561,29 @@ private fun Magnifier(model: Model, camera: Camera, state: CameraState, live: St
     ) { Words("$zoom×", size = 14, weight = FontWeight.Bold, color = if (zoom > 1) Tint.accent else Tint.ink) }
 }
 
-/** Red for video, and square while it records. White for photos. In a continuous release mode it works for as long as it is down. */
+/** With each tap, the shutter button waits longer, and then not at all. */
 @Composable
-private fun Release(model: Model, camera: Camera, state: CameraState) {
+private fun SelfTimer(model: Model, prefs: Prefs) {
+    val times = listOf(0, 2, 5, 10)
+    val on = prefs.timer > 0
+    Box(
+        Modifier.tap { model.change { it.copy(timer = times[(times.indexOf(it.timer) + 1) % times.size]) } }.size(44.dp).glass(22.dp, if (on) Tint.accent else Tint.edge)
+            .semantics { contentDescription = tr("Self-timer") },
+        Alignment.Center,
+    ) { if (on) Words("${prefs.timer} s", size = 14, weight = FontWeight.Bold, color = Tint.accent) else Glyph(Icons.timer, null, size = 23.dp) }
+}
+
+/**
+ * Red for video, and square while it records. White for photos. In a continuous release mode it works for as long as it is down.
+ * The ring runs down counterclockwise, with the seconds inside: the self-timer, and then the time of a long exposure.
+ */
+@Composable
+private fun Release(model: Model, camera: Camera, state: CameraState, prefs: Prefs) {
     var busy by remember { mutableStateOf(false) }
     val held = remember { MutableStateFlow(false) }
-    val name = if (state.continuous) tr("Hold to take photos") else if (!state.video) tr("Take a photo") else if (state.recording) tr("Stop recording") else tr("Record")
+    var waits by remember { mutableStateOf<Countdown?>(null) }
+    val timer = prefs.timer > 0 && !state.recording
+    val name = if (waits != null) tr("Stop the self-timer") else if (state.continuous && !timer) tr("Hold to take photos") else if (!state.video) tr("Take a photo") else if (state.recording) tr("Stop recording") else tr("Record")
     val run = {
         busy = true
         model.act {
@@ -504,7 +594,15 @@ private fun Release(model: Model, camera: Camera, state: CameraState) {
             }
         }
     }
-    val press = if (!state.continuous) Modifier.clickable(null, null, !busy, role = Role.Button) { run() } else Modifier.pointerInput(camera) {
+    waits?.let {
+        LaunchedEffect(it) {
+            while (it.left > 0) delay(20.milliseconds)
+            waits = null
+            run()
+        }
+    }
+    val tap = { if (waits != null) waits = null else if (timer) waits = Countdown(prefs.timer.seconds, TimeSource.Monotonic.markNow()) else run() }
+    val press = if (!state.continuous || timer) Modifier.clickable(null, null, !busy, role = Role.Button) { tap() } else Modifier.pointerInput(camera) {
         awaitEachGesture {
             awaitFirstDown()
             if (busy) return@awaitEachGesture
@@ -517,10 +615,25 @@ private fun Release(model: Model, camera: Camera, state: CameraState) {
             }
         }
     }
+    val counts = waits ?: state.exposes
+    val left by produceState(1f, counts) {
+        value = 1f
+        while (counts != null && value > 0) withFrameNanos { value = counts.left }
+    }
+    val seconds by remember(counts) { derivedStateOf { if (counts == null) 0 else ceil(left * counts.time.inWholeMilliseconds / 1000).toInt() } }
     val inner by animateDpAsState(if (state.recording) 30.dp else 62.dp, spring(0.75f, Spring.StiffnessMedium))
     val round by animateDpAsState(if (state.recording) 7.dp else 31.dp, spring(0.75f, Spring.StiffnessMedium))
     Box(
-        Modifier.size(76.dp).border(3.5.dp, Tint.ink, CircleShape).clip(CircleShape).then(press).semantics { contentDescription = name },
+        Modifier.size(76.dp).drawBehind {
+            fun ring(color: Color, part: Float, wide: Float) = drawArc(
+                color, -90f, 360 * part, false, Offset(wide / 2, wide / 2), Size(size.width - wide, size.height - wide), style = Stroke(wide),
+            )
+            ring(if (counts == null) darkTints.ink else darkTints.line, 1f, 3.5.dp.toPx())
+            if (counts != null) ring(darkTints.accent, left, 5.dp.toPx())
+        }.clip(CircleShape).then(press).semantics { contentDescription = name },
         Alignment.Center,
-    ) { Box(Modifier.size(inner).clip(RoundedCornerShape(round)).background(if (state.video) Tint.record else if (busy) Tint.dim else Tint.ink)) }
+    ) {
+        Box(Modifier.size(inner).clip(RoundedCornerShape(round)).background(if (state.video) Tint.record else if (busy) Tint.dim else Tint.ink))
+        if (seconds > 0) Words("$seconds", size = 26, weight = FontWeight.Bold, color = if (state.video) Color.White else Color.Black)
+    }
 }
