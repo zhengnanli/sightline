@@ -154,9 +154,10 @@ abstract class Screens {
         onAllNodes(hasContentDescription(name)).onFirst().performClick()
     }
 
+    /** Draws [frames] first, so that what moves comes to rest. While a real clock runs they have to be few, because 40 take seconds on a slow computer. */
     @OptIn(ExperimentalTestApi::class)
-    protected fun ComposeUiTest.shot(name: String) {
-        repeat(40) { mainClock.advanceTimeByFrame() }
+    protected fun ComposeUiTest.shot(name: String, frames: Int = 40) {
+        repeat(frames) { mainClock.advanceTimeByFrame() }
         javax.imageio.ImageIO.write(onRoot().captureToImage().toAwtImage(), "png", File(out, "$name.png"))
     }
 
@@ -487,11 +488,11 @@ class CountdownTest : Screens() {
 
             press("Take a photo")
             waitFor("waits") { onAllNodes(stop).fetchSemanticsNodes().isNotEmpty() }
-            shot("countdown-timer-tall")
+            shot("countdown-timer-tall", frames = 3)
             waitFor("exposure") { camera.state.value.exposes != null }
             val later = System.nanoTime() + 1_500_000_000
             waitFor("later") { System.nanoTime() > later }
-            shot("countdown-exposure-tall")
+            shot("countdown-exposure-tall", frames = 3)
             waitFor("photo") { camera.state.value.newFiles == 2 && camera.state.value.exposes == null } // one on each card
             waitFor("button") { onAllNodes(hasText("5")).fetchSemanticsNodes().isEmpty() }
             shot("countdown-after-tall")
