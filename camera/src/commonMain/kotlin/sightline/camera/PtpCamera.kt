@@ -30,7 +30,7 @@ import sightline.ptp.numbers
  * for a refusal, and the way to the files. A driver says how its camera does each step, and nothing else.
  */
 abstract class PtpCamera(protected val link: PtpLink, protected val device: DeviceInfo, start: CameraState = CameraState()) : Camera {
-    override val name = device.model.replace('_', ' ').trim()
+    override val name = device.name
     override val firmware = device.firmware
     final override val state = MutableStateFlow(start)
     final override val frame = MutableStateFlow<Frame?>(null)

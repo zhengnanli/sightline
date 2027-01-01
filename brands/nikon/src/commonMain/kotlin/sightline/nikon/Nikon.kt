@@ -37,19 +37,19 @@ object Nikon : Brand, RecipeFiles {
      */
     override suspend fun start(link: PtpLink, device: DeviceInfo): Camera {
         val pairs = NikonOp.GetPairingInfo in device.operations
-        if (pairs && NikonOp.StartLiveView !in device.operations) pair(link)
+        if (pairs && NikonOp.StartLiveView !in device.operations) pair(link, device)
         if (!link.run(NikonOp.ChangeApplicationMode, 1).ok) {
-            if (pairs) pair(link)
+            if (pairs) pair(link, device)
             throw CameraMessage("The camera does not let the phone control it. Make a new profile on the camera")
         }
         return NikonCamera(link, device).also { it.begin() }
     }
 
-    private suspend fun pair(link: PtpLink): Nothing {
+    private suspend fun pair(link: PtpLink, device: DeviceInfo): Nothing {
         repeat(20) {
             val info = link.run(NikonOp.GetPairingInfo)
             if (info.ok && info.data.isNotEmpty()) {
-                throw MustPair(pairingCode(info.data)) { same ->
+                throw MustPair(device.name, pairingCode(info.data)) { same ->
                     try {
                         if (same) link.must(NikonOp.ConfirmPairing, 0x2001)
                     } finally {

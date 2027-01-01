@@ -110,7 +110,7 @@ private fun CameraLine(camera: SavedCamera, about: String, onForget: ((SavedCame
 private fun Pairing(model: Model, link: Link.Pairing) {
     val code = link.question.code
     Group(about = "The camera asks only once. It remembers this phone after that.") {
-        Line(if (code != null) "Does the camera show this code?" else "Does the camera show a code?")
+        Line("Does the ${link.question.camera} show ${if (code != null) "this" else "a"} code?", about = link.host)
         if (code != null) Words(
             code.toList().joinToString(" "), Modifier.padding(start = 16.dp, bottom = 12.dp), size = 44, color = Tint.accent, weight = FontWeight.SemiBold,
         )

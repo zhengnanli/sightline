@@ -60,6 +60,9 @@ suspend fun PtpLink.must(op: Int, vararg params: Long, data: ByteArray? = null):
 class DeviceInfo(
     val operations: Set<Int>, val maker: String, val model: String, val firmware: String,
 ) {
+    /** The model in the words for the user. */
+    val name get() = model.replace('_', ' ').trim()
+
     companion object {
         fun parse(data: ByteArray): DeviceInfo = with(Reader(data)) {
             skip(8) // the version of the standard, and the number and the version of the vendor

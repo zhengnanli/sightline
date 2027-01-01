@@ -244,7 +244,7 @@ class Model(
 
     /** The user compared the codes. After the pairing the camera wants its OK button, and then a new link. */
     fun answerPairing(pairing: Link.Pairing, same: Boolean) = startLink {
-        link.value = Link.Working("Press OK on the camera")
+        link.value = Link.Working("Press OK on the ${pairing.question.camera}")
         pairing.question.answer(same)
         if (same) stay(pairing.host, reopen(pairing.host, tries = 20)) else link.value = Link.Off
     }

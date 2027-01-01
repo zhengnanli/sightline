@@ -277,7 +277,7 @@ class NikonTest {
     fun pairing() = runBlocking {
         val port = fake("--pair")
         val question = assertFailsWith<MustPair> { open(port) }
-        assertEquals("4711", question.code)
+        assertEquals("Z f" to "4711", question.camera to question.code)
         question.answer(true)
         val camera = open(port)
         assertEquals("f/4", camera.state.value.label(Setting.Aperture))

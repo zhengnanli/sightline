@@ -113,8 +113,8 @@ interface RecipeFiles {
     val source: String
 }
 
-/** The camera shows a code on its screen. [answer] tells it whether the user saw the same code here, and ends the link. */
-class MustPair(val code: String?, val answer: suspend (same: Boolean) -> Unit) : Exception("The camera wants to pair")
+/** The [camera] with this name shows a code on its screen. [answer] tells it whether the user saw the same code here, and ends the link. */
+class MustPair(val camera: String, val code: String?, val answer: suspend (same: Boolean) -> Unit) : Exception("The camera wants to pair")
 
 /** Something that the user should read, in the words for the user. */
 open class CameraMessage(message: String) : Exception(message)
