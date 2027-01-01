@@ -75,10 +75,13 @@ import sightline.camera.CameraState
 import sightline.camera.Curve
 import sightline.camera.Recipe
 import sightline.camera.Setting
+import sightline.camera.Taste
 import sightline.picture.Look
 import sightline.picture.Monitor
-import sightline.picture.Taste
 import sightline.picture.bitmapOf
+import sightline.picture.draw
+import sightline.picture.lut
+import sightline.recipeFiles
 import sightline.resources.Res
 
 private val STOCK = listOf("Ibis", "Spoonbill", "Heron", "Sunset", "Egret")
@@ -170,7 +173,7 @@ private fun ColumnScope.Stage(
         Buttons {
             if (camera?.recipes != null) {
                 val state by camera.state.collectAsState()
-                TryIt(state) { slot -> model.tryOut(chosen.recipe, slot, camera) }
+                TryIt(state, camera::slotName) { slot -> model.tryOut(chosen.recipe, slot, camera) }
             }
             RoundButton(Icons.share, "Share") { model.share(chosen.recipe) }
             if (chosen.own) RoundButton(Icons.trash, "Delete", color = Tint.record) { onDelete(chosen.recipe) }
@@ -180,7 +183,7 @@ private fun ColumnScope.Stage(
         val prefs by model.prefs.collectAsState()
         Picture(model, camera, live, prefs.copy(tools = emptySet()), null, state, Modifier)
         if (now != null) {
-            Facts(now.new.name, "The live picture shows it from slot ${slotName(now.slot)}", null)
+            Facts(now.new.name, "The live picture shows it from slot ${camera.slotName(now.slot)}", null)
             Buttons {
                 Push(if (now.old == null) "Use the one before" else "Put the old one back") { model.undo(now, camera) }
                 Push("Keep it", weight = Weight.Main) {
@@ -191,7 +194,7 @@ private fun ColumnScope.Stage(
         } else {
             val used = state.recipeInUse?.let { state.recipes.getOrNull(it) }
             val own by model.recipes.collectAsState()
-            Facts(state.label(Setting.PictureControl) ?: state.label(Setting.PictureStyle) ?: "", "In use on the camera", used?.about)
+            Facts(state.label(Setting.Look) ?: "", "In use on the camera", used?.about)
             if (used != null) Buttons {
                 if (used !in own) Push("Copy to my recipes") { model.act { model.keep(used) } }
                 RoundButton(Icons.share, "Share") { model.share(used) }
@@ -275,14 +278,14 @@ private fun Facts(name: String, words: String?, about: String?) = Column(Modifie
 private fun Buttons(content: @Composable () -> Unit) = Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) { content() }
 
 @Composable
-private fun TryIt(state: CameraState, onPick: (Int) -> Unit) = Box(
+private fun TryIt(state: CameraState, slotName: (Int) -> String, onPick: (Int) -> Unit) = Box(
     Modifier.menu {
         state.recipes.mapIndexed { slot, old -> MenuItem("${slotName(slot)}  " + (old?.let { "replaces ${it.name}" } ?: "is empty"), false) { onPick(slot) } }
     }.clip(CircleShape).background(Tint.accent).heightIn(min = 46.dp).padding(horizontal = 20.dp),
     Alignment.Center,
 ) { Words("Try on the camera", color = Color.Black, weight = FontWeight.SemiBold, lines = 1) }
 
-private fun slotName(slot: Int) = "C-${slot + 1}"
+private fun Camera.slotName(slot: Int) = recipes?.slotName(slot).orEmpty()
 
 @Composable
 private fun Cards(model: Model, camera: Camera?, shelf: Shelf, subject: Subject?, chosen: Recipe?, onChoose: (Chosen?) -> Unit, photos: @Composable () -> Unit) {
@@ -313,9 +316,9 @@ private fun Cards(model: Model, camera: Camera?, shelf: Shelf, subject: Subject?
             Shelf.Phone -> {
                 items(own) { recipe -> Card(recipe, subject, recipe == chosen, recipe.name) { onChoose(Chosen(recipe, null, true)) } }
                 whole {
-                    Group(about = "Open .NP3 and .NCP files here. Your recipes also keep each one that a new one replaces on the camera.") {
+                    Group(about = "Open ${recipeFiles.endings.joinToString(" and ") { ".$it" }} files here. Your recipes also keep each one that a new one replaces on the camera.") {
                         Line("Open files", Modifier.tap { picker.launch() }, color = Tint.accent)
-                        Line("Find more on nikonpc.com", Modifier.tap { web.openUri("https://nikonpc.com") }, color = Tint.accent)
+                        Line("Find more on ${recipeFiles.source}", Modifier.tap { web.openUri("https://${recipeFiles.source}") }, color = Tint.accent)
                     }
                 }
             }
@@ -323,9 +326,9 @@ private fun Cards(model: Model, camera: Camera?, shelf: Shelf, subject: Subject?
                 item {
                     if (recipe == null) Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
                         Box(Modifier.fillMaxWidth().aspectRatio(1.5f).clip(RoundedCornerShape(14.dp)).background(Tint.panel))
-                        Words("${slotName(slot)}  Empty", Modifier.padding(horizontal = 4.dp), size = 14, color = Tint.dim)
+                        Words("${camera.slotName(slot)}  Empty", Modifier.padding(horizontal = 4.dp), size = 14, color = Tint.dim)
                     }
-                    else Card(recipe, subject, slot == slots.recipeInUse, "${slotName(slot)}  ${recipe.name}") {
+                    else Card(recipe, subject, slot == slots.recipeInUse, "${camera.slotName(slot)}  ${recipe.name}") {
                         onChoose(null)
                         model.trial.value = null
                         model.act { camera.recipes?.use(slot) }

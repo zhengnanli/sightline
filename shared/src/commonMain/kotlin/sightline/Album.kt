@@ -36,10 +36,7 @@ class CardAlbum(private val model: Model, private val camera: Camera) : Album {
     override suspend fun size(file: CameraFile) = camera.size(file)
     override suspend fun preview(file: CameraFile, detail: Detail) = camera.preview(file, detail)?.run { jpeg.decodeToImageBitmap().turned(turns) }
     override suspend fun focusOf(file: CameraFile) = camera.focusOf(file)
-    override suspend fun delete(files: List<CameraFile>) = files.forEach { file ->
-        camera.delete(file)
-        this.files.update { it - file }
-    }
+    override suspend fun delete(files: List<CameraFile>) = camera.delete(files) { gone -> this.files.update { it - gone } }
 }
 
 /** The files that the app put on the phone. They are in the photos of the phone, where other apps see them too. */
@@ -73,5 +70,4 @@ fun ImageBitmap.turned(quarters: Int): ImageBitmap {
 }
 
 /** The start of a photo of the camera, with all that it says about itself. */
-suspend fun focusIn(start: ByteArray): FocusBox? =
-    runCatching { Embedded { at, count -> start.copyOfRange(minOf(at, start.size.toLong()).toInt(), minOf(at + count, start.size.toLong()).toInt()) }.focus() }.getOrNull()
+suspend fun focusIn(start: ByteArray): FocusBox? = runCatching { Embedded(makers, start).focus() }.getOrNull()

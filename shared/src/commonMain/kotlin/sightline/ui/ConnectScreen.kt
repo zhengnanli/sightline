@@ -31,8 +31,8 @@ import androidx.compose.ui.unit.sp
 import sightline.Link
 import sightline.Model
 import sightline.SavedCamera
+import sightline.brands
 import sightline.camera.Camera
-import sightline.camera.brands
 import sightline.rememberCameraLocation
 
 @Composable

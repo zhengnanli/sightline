@@ -14,4 +14,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "sightline"
-include(":shared", ":androidApp")
+include(":camera", ":brands:nikon", ":brands:canon", ":shared", ":androidApp")

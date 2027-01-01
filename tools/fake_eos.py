@@ -19,7 +19,7 @@ import time
 import numpy as np
 from PIL import Image
 
-from fake import codes, common_options, directory, jpeg, rec709, scene, serve, text
+from fake import XMP, codes, common_options, directory, jpeg, jpeg_file, rec709, scene, serve, text
 
 OK, UNSUPPORTED, BAD_HANDLE, DENIED, BUSY, BAD_VALUE, NOT_READY = 0x2001, 0x2005, 0x2009, 0x200F, 0x2019, 0x201C, 0xA102
 FOLDER, WIDTH, HEIGHT = 0x3001, 6000, 4000
@@ -58,15 +58,6 @@ def tiff(orientation, points, thumb):
     """The EXIF of a JPEG: the notes of Canon are a directory without a head, and their places count from the start of the TIFF."""
     return (b"II*\0" + struct.pack("<I", 8) + directory([(0x0112, 1, orientation), (0x8769, 1, 68)], 38)
             + directory([(0x0201, 1, 104 + len(points)), (0x0202, 1, len(thumb))]) + directory([(0x927C, 18 + len(points), 86)]) + directory([(0x26, len(points) // 2, 104, 3)]) + points + thumb)
-
-
-XMP = "<x:xmpmeta><xmp:Rating>%d</xmp:Rating></x:xmpmeta>"
-
-
-def jpeg_file(picture, stars, orientation, sharp):
-    segment = lambda kind, data: bytes([0xFF, kind]) + struct.pack(">H", len(data) + 2) + data
-    exif = b"Exif\0\0" + tiff(orientation, notes(sharp), jpeg(picture, 160))
-    return b"\xff\xd8" + segment(0xE1, exif) + segment(0xE1, b"http://ns.adobe.com/xap/1.0/\0" + (XMP % stars).encode()) + jpeg(picture, 1600)[2:]
 
 
 def cr2_file(picture, stars, orientation, sharp):
@@ -139,8 +130,9 @@ class Camera:
         tint = np.array([1 + 0.5 * math.sin(self.number), 1.0, 1 + 0.5 * math.cos(self.number * 1.7)])
         picture = Image.fromarray((rec709(self.scene * tint * 0.9) * 255).astype(np.uint8))
         kind, orientation = name[9:], 8 if self.number == 416 else 1  # one stands on its side
-        make = {"JPG": jpeg_file, "CR2": cr2_file, "CR3": cr3_file}.get(kind)
-        data = (make(picture, stars, orientation, (1500, 1000)) if make else video_file(picture) if kind == "MP4"
+        sharp = 1500, 1000
+        data = (jpeg_file(picture, stars, tiff(orientation, notes(sharp), jpeg(picture, 160))) if kind == "JPG" else cr2_file(picture, stars, orientation, sharp) if kind == "CR2"
+                else cr3_file(picture, stars, orientation, sharp) if kind == "CR3" else video_file(picture) if kind == "MP4"
                 else box(b"ftyp", b"heix" + bytes(12)) + box(b"meta", bytes(400)) + box(b"mdat", bytes(range(256)) * 2000))
         code = {"JPG": 0x3801, "CR2": 0xB103, "CR3": 0xB108, "MP4": 0xB982, "HIF": 0xB10B}[kind]
         for card in (1, 2) if kind != "MP4" else (1,):

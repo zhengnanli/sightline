@@ -41,11 +41,14 @@ kotlin {
             implementation(libs.coroutines.core)
             implementation(libs.serialization.json)
             implementation(libs.datetime)
-            implementation(libs.ktor.network)
+            api(project(":camera"))
+            implementation(project(":brands:nikon"))
+            implementation(project(":brands:canon"))
             implementation(libs.filekit)
         }
         commonTest.dependencies { implementation(kotlin("test")) }
         androidMain.dependencies { implementation(libs.androidx.activity.compose) }
+        jvmTest.configure { kotlin.srcDir(rootDir.resolve("tools/test")) } // starts the software cameras
         jvmTest.dependencies { implementation(libs.compose.ui.test) }
         jvmMain.dependencies {
             implementation(compose.desktop.currentOs)

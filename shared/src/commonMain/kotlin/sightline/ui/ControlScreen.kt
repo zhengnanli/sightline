@@ -42,13 +42,13 @@ import sightline.camera.OnTheDial
 import sightline.camera.Setting
 import sightline.camera.SettingState
 
-/** These are scales, so they get the dial. The Picture Control has some scales. The others are names, and get a menu. */
-private val scales = setOf(Setting.Aperture, Setting.Shutter, Setting.Iso, Setting.Compensation, Setting.Kelvin, Setting.PictureControl)
+/** These are scales, so they get the dial. The others are names, and get a menu. */
+private val scales = setOf(Setting.Aperture, Setting.Shutter, Setting.Iso, Setting.Compensation, Setting.Kelvin)
 
-/** Opens the dial or the menu of a setting. */
+/** Opens the dial or the menu of a setting. With [hasScales], a look opens the dials of its own values. */
 @Composable
-fun Modifier.choose(setting: Setting, state: SettingState, onDial: () -> Unit, onPick: (Choice) -> Unit) =
-    if (setting in scales) tap(state.writable, onClick = onDial)
+fun Modifier.choose(setting: Setting, state: SettingState, hasScales: Boolean, onDial: () -> Unit, onPick: (Choice) -> Unit) =
+    if (setting in scales || setting == Setting.Look && hasScales) tap(state.writable, onClick = onDial)
     else menu(state.writable) { state.choices.map { MenuItem(it.label, it == state.current) { onPick(it) } } }
 
 @Composable
@@ -76,7 +76,7 @@ fun ControlScreen(model: Model, camera: Camera) {
             }
             items(Setting.entries.filter { it in state.settings }) { setting ->
                 val value = state.settings.getValue(setting)
-                Tile(setting, value, setting == open, Modifier.choose(setting, value, { open = if (open == setting) null else setting }) { set(setting, it) })
+                Tile(setting, camera.title(setting), value, setting == open, Modifier.choose(setting, value, state.tuning.isNotEmpty(), { open = if (open == setting) null else setting }) { set(setting, it) })
             }
         }
         DialPanel(model, camera, state, open, Modifier.fillMaxWidth().padding(12.dp))
@@ -84,12 +84,12 @@ fun ControlScreen(model: Model, camera: Camera) {
 }
 
 @Composable
-private fun Tile(setting: Setting, state: SettingState, open: Boolean, modifier: Modifier) = Row(
+private fun Tile(setting: Setting, title: String, state: SettingState, open: Boolean, modifier: Modifier) = Row(
     modifier.clip(RoundedCornerShape(18.dp)).background(if (open) Tint.line else Tint.panel).height(68.dp).padding(start = 16.dp, end = 10.dp),
     Arrangement.spacedBy(4.dp), Alignment.CenterVertically,
 ) {
     Column(Modifier.weight(1f)) {
-        Words(setting.title, size = 13, color = Tint.dim, lines = 1)
+        Words(title, size = 13, color = Tint.dim, lines = 1)
         val color = if (open) Tint.accent else if (state.writable) Tint.ink else Tint.dim
         Words(state.current.label, size = 18, weight = FontWeight.SemiBold, lines = 1, color = color, shrink = true, font = fontOf(setting))
     }
@@ -103,7 +103,7 @@ private val exposure = setOf(Setting.Aperture, Setting.Shutter, Setting.Iso, Set
 @Composable
 fun DialPanel(model: Model, camera: Camera, state: CameraState, open: Setting?, modifier: Modifier) {
     val value = state.settings[open] ?: return
-    if (open == Setting.PictureControl) return Tuning(model, camera, state, value, modifier)
+    if (open == Setting.Look) return Tuning(model, camera, state, value, modifier)
     val turning = remember(camera, open, state.phoneHasDials) { Channel<Choice>(Channel.CONFLATED) } // a slow link skips values
     LaunchedEffect(turning) {
         for (choice in turning) try {
@@ -121,7 +121,7 @@ fun DialPanel(model: Model, camera: Camera, state: CameraState, open: Setting?, 
     ) { model.act { camera.set(open!!, it) } }
 }
 
-/** The Picture Control in use, its values, and the dial of one of them. */
+/** The look in use, its values, and the dial of one of them. */
 @Composable
 private fun Tuning(model: Model, camera: Camera, state: CameraState, control: SettingState, modifier: Modifier) = Column(modifier, Arrangement.spacedBy(6.dp)) {
     var open by remember { mutableStateOf<String?>(null) }
@@ -130,7 +130,7 @@ private fun Tuning(model: Model, camera: Camera, state: CameraState, control: Se
     }
     Row(Modifier.fillMaxWidth().fadeEdges(10.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp), Arrangement.spacedBy(6.dp)) {
         ValueBox(control.current.label, "Choose", false, Modifier.menu(control.writable) {
-            control.choices.map { MenuItem(it.label, it == control.current) { model.act { camera.set(Setting.PictureControl, it) } } }
+            control.choices.map { MenuItem(it.label, it == control.current) { model.act { camera.set(Setting.Look, it) } } }
         })
         if (state.tuned) ValueBox("Reset", "All", false, Modifier.tap { model.act { camera.recipes?.tune("", null) } })
         for ((name, value) in state.tuning) ValueBox(value.current.label, name, name == open, Modifier.tap { open = if (open == name) null else name })

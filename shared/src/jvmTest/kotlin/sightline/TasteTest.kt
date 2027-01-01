@@ -10,8 +10,9 @@ import kotlin.test.assertTrue
 import kotlinx.coroutines.runBlocking
 import org.jetbrains.compose.resources.decodeToImageBitmap
 import sightline.camera.Recipe
+import sightline.camera.Taste
 import sightline.nikon.Nikon
-import sightline.picture.Taste
+import sightline.picture.draw
 
 class TasteTest {
     init {

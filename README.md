@@ -117,25 +117,26 @@ with the Z50 II, Z7 II and Z8. With the Z f it did not work yet (see State).
 
 Kotlin and Compose Multiplatform: one code for Android, the iPhone and a window on a computer.
 
-    ./gradlew :shared:jvmTest                 # needs python3 with numpy and pillow. Screenshots in shared/build/screens
+    ./gradlew jvmTest                         # needs python3 with numpy and pillow. Screenshots in shared/build/screens
     ./gradlew :shared:run                     # the app in a window on a computer
 
-No camera at hand? `tools/fake_zf.py` is a Z f in software, and `tools/fake_eos.py` is a Canon. They answer as [docs/nikon.md](docs/nikon.md) and
-[docs/canon.md](docs/canon.md) say, and the tests run the whole app against them. For the iPhone, on a Mac: `cd iosApp && xcodegen generate`,
+No camera at hand? `tools/fake_zf.py` is a Z f in software, and `tools/fake_eos.py` is a Canon. They answer as
+[docs/nikon.md](docs/nikon.md) and [docs/canon.md](docs/canon.md) say, and the tests run the whole app against them. For the iPhone, on a Mac: `cd iosApp && xcodegen generate`,
 then open the project in Xcode. Its test walks through the app in a simulated iPhone while `tools/fake_zf.py --photo` runs, and
 `gh workflow run build.yml` does the same on GitHub. If a camera refuses something, the app writes the command and the answer to the log:
 `adb logcat -s System.out`.
 
-| Folder in `shared/src/commonMain/kotlin/sightline` | What it knows |
-|---|---|
-| `ptp` | The protocol PTP and its form over TCP. No brand |
-| `camera` | The interfaces `Camera` and `Brand`, and the settings with their names |
-| `nikon`, `canon` | The drivers for Nikon Z and Canon EOS |
-| `picture` | LUTs, the shader, the scopes and the simulation of recipes |
-| `ui`, `Model.kt` | The screens, and what the app does by itself |
+Each brand is a module of its own. It sees only `camera`, and neither the app nor another brand:
 
-**Add a brand:** write a `Brand` and a `Camera` in a new folder, and add the brand to `brands` in `camera/Connector.kt`. Sony also
-speaks PTP over TCP, with its own commands, so `ptp` stays as it is. A camera with another protocol needs its own link.
+| Module | What it knows |
+|---|---|
+| `camera` | No brand. The protocol PTP and its form over TCP (`ptp`), and what all drivers share (`camera`): the interfaces `Camera` and `Brand`, the settings with their names, the loop for the live picture, the button, the dials, the list of files, and the previews inside of photos |
+| `brands/nikon`, `brands/canon` | What is special about one brand: its commands, its values, and its notes in the files |
+| `shared` | The app: LUTs, the shader, the scopes and the simulation of recipes (`picture`), the screens (`ui`), and what the app does by itself (`Model.kt`) |
+
+**Add a brand:** make a module under `brands` with a `Brand`, and with a driver on top of `PtpCamera`. Then add it to `settings.gradle.kts`, to
+`shared/build.gradle.kts` and to `Brands.kt`. `Brands.kt` is the only file of the app that names the brands, except for `LocationService` on Android, which speaks the
+Bluetooth of Nikon. A test checks this. A camera with another protocol needs its own link.
 
 ## Sources
 

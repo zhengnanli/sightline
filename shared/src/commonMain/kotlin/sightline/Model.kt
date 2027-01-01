@@ -52,7 +52,6 @@ import sightline.camera.OnTheDial
 import sightline.camera.Recipe
 import sightline.camera.Setting
 import sightline.camera.connect
-import sightline.camera.recipeFiles
 import sightline.picture.Lut
 import sightline.picture.Scope
 import sightline.ptp.LinkLost
@@ -281,7 +280,7 @@ class Model(
         val port = address.substringAfter(':', "").toIntOrNull() ?: PtpIp.PORT
         useCameraNetwork()
         try {
-            return connect(host, port, prefs.value.identity.map { it.toByte() }.toByteArray(), asks)
+            return brands.connect(host, port, prefs.value.identity.map { it.toByte() }.toByteArray(), asks)
         } catch (e: Exception) {
             if (e is CameraMessage || e is MustPair || e is PtpIp.NotAccepted) throw e
             if (e is CancellationException && linkJob?.isCancelled == true) throw e
@@ -473,7 +472,7 @@ class Model(
     /** Hands the recipe to another app, as a file that other cameras and programs read. */
     fun share(recipe: Recipe) = act {
         val name = recipe.name.map { if (it.isLetterOrDigit() || it in "-_ ") it else '-' }.joinToString("")
-        val file = sharedFolder / "$name.${recipeFiles.recipeEnding}"
+        val file = sharedFolder / "$name.${recipeFiles.endings.first()}"
         withContext(Dispatchers.IO) {
             sharedFolder.createDirectories()
             file.write(recipeFiles.file(recipe))
@@ -496,7 +495,7 @@ class Model(
         val state = camera.state.value
         val old = state.recipes[slot]
         if (old != null) keep(old)
-        trial.value = Trial(recipe, slot, old, state.settings[Setting.PictureControl]?.current)
+        trial.value = Trial(recipe, slot, old, state.settings[Setting.Look]?.current)
         slots.put(slot, recipe)
         slots.use(slot)
     }
@@ -504,7 +503,7 @@ class Model(
     /** All is as it was before the trial, but a slot that was empty keeps the new recipe. */
     fun undo(trial: Trial, camera: Camera) = act {
         trial.old?.let { camera.recipes?.put(trial.slot, it) }
-        trial.before?.let { camera.set(Setting.PictureControl, it) }
+        trial.before?.let { camera.set(Setting.Look, it) }
         this.trial.value = null
     }
 
@@ -535,6 +534,6 @@ class Model(
         val json = Json { ignoreUnknownKeys = true }
         const val COLLECTION = "https://raw.githubusercontent.com/zhengnanli/sightline/main/shared/src/commonMain/composeResources/files/recipes"
         const val INDEX = "index.json"
-        val FILE_NAME = Regex("[A-Za-z0-9_-]{1,40}\\.NP3")
+        val FILE_NAME = Regex("[A-Za-z0-9_-]{1,40}\\.${recipeFiles.endings.first()}")
     }
 }

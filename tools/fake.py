@@ -61,6 +61,16 @@ def directory(entries, following=0):
             + struct.pack("<I", following))
 
 
+XMP = "<x:xmpmeta><xmp:Rating>%d</xmp:Rating></x:xmpmeta>"
+
+
+def jpeg_file(picture, stars, tiff):
+    """A photo as a camera writes it: the EXIF, the text with the stars, and the picture."""
+    segment = lambda kind, data: bytes([0xFF, kind]) + struct.pack(">H", len(data) + 2) + data
+    return (b"\xff\xd8" + segment(0xE1, b"Exif\0\0" + tiff) + segment(0xE1, b"http://ns.adobe.com/xap/1.0/\0" + (XMP % stars).encode())
+            + jpeg(picture, 1600)[2:])
+
+
 def packet(kind, payload=b""):
     return struct.pack("<II", 8 + len(payload), kind) + payload
 
@@ -84,11 +94,16 @@ def talk(connection, camera, delay):
         kind, payload = receive(connection)
         if kind == 3:
             connection.sendall(packet(4))
-            while True:  # a probe, like a camera sends it
-                time.sleep(2)
-                connection.sendall(packet(13))
-                if receive(connection)[0] != 14:
-                    return
+            news, probed = getattr(camera, "news", []), time.time()
+            while True:
+                time.sleep(0.02)
+                while news:
+                    connection.sendall(packet(8, struct.pack("<HI", news.pop(0), 0)))
+                if time.time() - probed > 2:  # like a camera does it
+                    probed = time.time()
+                    connection.sendall(packet(13))
+                    if receive(connection)[0] != 14:
+                        return
         if kind != 1:
             return
         print("hello from", payload[16:-4].decode("utf-16-le").rstrip("\0"), flush=True)

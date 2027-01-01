@@ -169,31 +169,35 @@ class TallScreensTest : Screens() {
     fun tall() = screens(wide = false)
 }
 
-class CanonScreensTest : Screens() {
-    @OptIn(ExperimentalTestApi::class)
+/** Cameras that take no recipes, with a dial for the mode. */
+class OtherBrandsTest : Screens() {
     @Test
-    fun aCameraWithoutRecipes() = Fake("--dial", model = "eos").use { fake ->
+    fun canon() = look("Canon", Fake("--dial", model = "eos"), mode = "Av")
+
+    @OptIn(ExperimentalTestApi::class)
+    private fun look(brand: String, camera: Fake, mode: String) = camera.use { fake ->
         val model = model()
+        val name = brand.lowercase()
         runDesktopComposeUiTest(1080, 2400, testTimeout = 60.seconds) {
             mainClock.autoAdvance = false
             setContent { CompositionLocalProvider(LocalDensity provides Density(2.625f)) { App(model) } }
-            tap("Canon")
-            shot("connect-canon-tall")
+            tap(brand)
+            shot("connect-$name-tall")
             model.connectTo("127.0.0.1:${fake.port}")
             val camera = runBlocking { model.connected() }
             press(livePicture)
             waitFor { camera.state.value.zooms == 2 }
-            shot("view-canon-tall")
+            shot("view-$name-tall")
             // The dial has the mode, and the app asks before it takes it
             tap("M")
-            tap("Av")
+            tap(mode)
             tap("Let the phone set it")
-            waitFor { camera.state.value.label(Setting.Mode) == "Av" }
+            waitFor { camera.state.value.label(Setting.Mode) == mode }
             for (screen in listOf(Screen.Control, Screen.Gallery, Screen.Recipes, Screen.Connect)) {
                 model.screen.value = screen
                 if (screen == Screen.Gallery) waitFor { onAllNodes(hasText("RAW", substring = true)).fetchSemanticsNodes().isNotEmpty() }
                 Thread.sleep(500)
-                shot("${screen.name.lowercase()}-canon-tall".replace("connect", "connected"))
+                shot("${screen.name.lowercase()}-$name-tall".replace("connect", "connected"))
             }
         }
     }

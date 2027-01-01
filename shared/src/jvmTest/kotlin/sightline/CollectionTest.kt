@@ -62,7 +62,7 @@ class CollectionTest : Screens() {
             shot("recipes-stock-tall")
 
             // Black and white hides the colors, so the live picture is no help
-            runBlocking { camera.set(Setting.PictureControl, camera.state.value.settings.getValue(Setting.PictureControl).choices.first { it.label == "Monochrome" }) }
+            runBlocking { camera.set(Setting.Look, camera.state.value.settings.getValue(Setting.Look).choices.first { it.label == "Monochrome" }) }
             waitFor { camera.state.value.look?.canGoBack == false }
             onNode(live).performClick()
             waitFor { model.note.value?.text?.startsWith("The live picture shows") == true }
