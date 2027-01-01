@@ -69,6 +69,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.decodeToImageBitmap
 import sightline.Model
+import sightline.RECIPES_HOME
 import sightline.Note
 import sightline.camera.Camera
 import sightline.camera.CameraState
@@ -313,6 +314,7 @@ private fun Cards(model: Model, camera: Camera?, shelf: Shelf, subject: Subject?
                 whole {
                     Group(about = tr("The cards show about how a recipe looks. The collection is on GitHub, and everybody can add to it.")) {
                         Line(tr("Look for new recipes"), Modifier.tap { model.renewCollection() }, color = Tint.accent)
+                        Line(tr("Add a recipe on GitHub"), Modifier.tap { web.openUri(RECIPES_HOME) }, color = Tint.accent)
                     }
                 }
             }

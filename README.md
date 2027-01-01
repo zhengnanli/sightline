@@ -29,9 +29,8 @@ Nikon Imaging Cloud sends looks to the camera through Nikon's servers. Sightline
 white* have twelve more. The app also opens .NP3 and .NCP files from the internet, for example from
 [nikonpc.com](https://nikonpc.com), and shares your own recipes as .NP3 files.
 
-**Add yours to the collection:** share a recipe from the app, put the file into
-[the folder of the collection](shared/src/commonMain/composeResources/files/recipes), add a line to `index.json`, and send a pull request.
-After that, all users get it with **Look for new recipes**.
+**Add yours to the collection:** it has [a place of its own](https://github.com/zhengnanli/sightline-recipes), and all you need is a browser. After your
+recipe is in, all users get it with **Look for new recipes**.
 
 The simulation uses measurements of the live picture of a Z f. For the five color Picture Controls, contrast, brightness, saturation and hue,
 it differs from the camera by 0.6 to 2.9 levels of 255 on average, in one scene. Sharpening and clarity are not simulated, and own curves were not
@@ -139,6 +138,12 @@ then open the project in Xcode. Its test walks through the app in a simulated iP
 
 The texts are in `.po` files, one for each language. [docs/languages.md](docs/languages.md) tells how to correct one, how to add a language, and how to write a
 text in the code.
+
+The app brings a copy of the [recipe collection](https://github.com/zhengnanli/sightline-recipes), for phones without internet. Before a release, bring the
+copy up to date:
+
+    cp ../sightline-recipes/recipes/* shared/src/commonMain/composeResources/files/recipes/
+    python3 tools/languages.py                # adds the new lines about the recipes to the texts
 
 Each brand is a module of its own. It sees only `camera`, and neither the app nor another brand:
 

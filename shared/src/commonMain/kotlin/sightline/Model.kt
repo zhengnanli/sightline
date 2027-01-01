@@ -74,8 +74,9 @@ data class SavedCamera(val host: String, val name: String)
 @Serializable
 data class Place(val x: Float, val y: Float)
 
-/** Where the code of the app is. */
+/** Where the code of the app is, and where the recipes are. */
 const val HOME = "https://github.com/zhengnanli/sightline"
+const val RECIPES_HOME = "$HOME-recipes"
 
 /** The live picture, the photos and the editor are always dark. */
 enum class Appearance(val title: String) { System("System"), Light("Light"), Dark("Dark") }
@@ -538,7 +539,7 @@ class Model(
 
     private companion object {
         val json = Json { ignoreUnknownKeys = true }
-        const val COLLECTION = "https://raw.githubusercontent.com/zhengnanli/sightline/main/shared/src/commonMain/composeResources/files/recipes"
+        const val COLLECTION = "https://raw.githubusercontent.com/zhengnanli/sightline-recipes/main/recipes"
         const val INDEX = "index.json"
         val FILE_NAME = Regex("[A-Za-z0-9_-]{1,40}\\.${recipeFiles.endings.first()}")
     }

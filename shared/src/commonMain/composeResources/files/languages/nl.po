@@ -844,6 +844,10 @@ msgid "Look for new recipes"
 msgstr "Zoek nieuwe recepten"
 
 #: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Add a recipe on GitHub"
+msgstr "Voeg een recept toe op GitHub"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
 msgid "Open %1 files here. Your recipes also keep each one that a new one replaces on the camera."
 msgstr "Open hier bestanden met %1. Mijn recepten bewaart ook elk recept dat op de camera door een nieuw wordt vervangen."
 

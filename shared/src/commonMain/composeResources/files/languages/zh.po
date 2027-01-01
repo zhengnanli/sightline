@@ -842,6 +842,10 @@ msgid "Look for new recipes"
 msgstr "检查新配方"
 
 #: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
+msgid "Add a recipe on GitHub"
+msgstr "在 GitHub 上添加配方"
+
+#: shared/src/commonMain/kotlin/sightline/ui/RecipeScreen.kt
 msgid "Open %1 files here. Your recipes also keep each one that a new one replaces on the camera."
 msgstr "可在此打开 %1 文件。相机上被新配方替换的旧配方也会保存在“我的配方”中。"
 
