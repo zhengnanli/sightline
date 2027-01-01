@@ -2,22 +2,53 @@
 
 **Turn your phone into a field monitor, remote control and color lab for your Nikon Z, Canon EOS or Sony Alpha.** One app shows the live picture with
 the tools of a cinema monitor, changes the settings of the camera, brings the photos home, and shows you a new look before you
-send it to the camera. No account and no ads.
+send it to the camera. In five languages, dark or light. No account and no ads.
 
-![The live picture in N-Log with a LUT, a waveform, frame lines, the level and the sound](docs/hero.webp)
+![The live picture in N-Log with a LUT, a waveform, frame lines, the level, the sound and the exposure meter](docs/hero.webp)
 
 - **See what you shoot.** LUTs, false color, zebra, focus peaking, waveform, RGB parade and histogram run on the graphics chip
   of the phone.
-- **Try a look before you use it.** 18 recipes for Picture Controls come with the app. The left half shows the original, the right
+- **Get the exposure right.** A meter shows how many stops the picture is too bright or too dark, and how much of it is black or clipped. The live picture
+  follows while you turn a dial.
+- **Try a look before you use it.** 30 recipes for Picture Controls come with the app. The left half shows the original, the right
   half the simulation, on the live picture or on a photo.
 - **Know that it is sharp.** Magnify the live picture at the focus point, or open a photo at 100% where the camera focused.
 - **Keep the phone in your pocket.** The app stops the live picture when nobody looks, to save both batteries.
 
 ![Four screens: recipes, quick settings with peaking, the gallery by day, and a focus check](docs/screens.webp)
 
+## Three brands, one app
+
+![The same page with a Nikon Z f, a Canon EOS and a Sony Alpha](docs/brands.webp)
+
+The app finds out which camera it talks to, and uses the words of that brand. It offers only what the camera lists.
+
+| | Nikon Z | Canon EOS | Sony Alpha |
+|---|---|---|---|
+| Live picture with all monitor tools | Yes | Yes | Yes |
+| Settings, photos, series and video | Yes | Yes | Yes |
+| Exposure meter of the camera | Yes | Yes | Yes |
+| Focus with a tap | Yes | Yes | Yes |
+| Magnifier | 3, 6 and 12 times (Z f) | 5 and 10 times | As the camera offers: 6.1 and 12.1 times on an a6700 |
+| Gallery, focus check, copies of rated photos | Yes | Yes | Yes. A RAW and its JPEG can only be deleted together |
+| Level and sound | Yes | No | No |
+| The ISO that the camera chose | Yes | No | No |
+| Recipes in the camera, values of the look | Yes | No | No |
+| Location for photos | Over Bluetooth, from Android | No | No |
+| Tested with a real camera | Z f | Not yet | Not yet |
+
+**Do you have a Canon or a Sony?** The app has not been tested with a real one yet. [Tell us](../../issues) what works and what does not.
+
+## Light and dark, in five languages
+
+![Five light pages: Connect in English, Recipes in Chinese, Control in Spanish, the gallery in Norwegian and the settings in Dutch](docs/light.webp)
+
+The app follows the phone, or you choose both under Settings. The live picture, the photos and the editor stay dark, because a bright frame changes how
+the eye sees a picture. The texts are in plain files, so [you can correct one or add a language](docs/languages.md).
+
 ## Recipes
 
-![18 recipes, each with the original on the left and the simulation on the right](docs/recipes.jpg)
+![30 recipes, each with the original on the left and the simulation on the right](docs/recipes.jpg)
 
 Nikon Imaging Cloud sends looks to the camera through Nikon's servers. Sightline does it directly over Wi-Fi:
 
@@ -25,8 +56,8 @@ Nikon Imaging Cloud sends looks to the camera through Nikon's servers. Sightline
 2. Tap **Try on the camera** and choose one of the nine custom slots, C-1 to C-9. Now the camera makes the look itself.
 3. Tap **Keep it**, or **Put the old one back**. The phone keeps a copy of each recipe that a new one replaced.
 
-*Japanese light* is a set of six for bright, soft pictures: lifted shadows, low contrast and clear colors. *Color* and *Black and
-white* have twelve more. The app also opens .NP3 and .NCP files from the internet, for example from
+*Japanese light* is a set of nine, most of them for bright, soft pictures: lifted shadows, low contrast and clear colors. *Color* and *Black and
+white* have 21 more. The app also opens .NP3 and .NCP files from the internet, for example from
 [nikonpc.com](https://nikonpc.com), and shares your own recipes as .NP3 files.
 
 **Add yours to the collection:** it has [a place of its own](https://github.com/zhengnanli/sightline-recipes), and all you need is a browser. After your
@@ -40,9 +71,9 @@ compared.
 
 | | |
 |---|---|
-| **View** | Live picture with LUT (.cube files too), false color, zebra, peaking, waveform, RGB parade, histogram, grid, frame lines, and on a Nikon the level and the sound. Tap to focus. Drag the scope and the other small windows to where you want them |
-| **Shoot** | Photo and video. In a continuous release mode, the camera takes photos for as long as the button is down |
-| **Control** | All settings that the camera offers now, for photo or video, with the shutter type. Each value on the picture opens a dial or a menu that the picture shines through. While you turn the dial for shutter, aperture, ISO or exposure compensation, the live picture shows the new exposure |
+| **View** | Live picture with LUT (.cube files too), false color, zebra, peaking, waveform, RGB parade, histogram, grid, frame lines, and on a Nikon the level and the sound. Tap to focus. The exposure meter goes from −3 to +3 stops, and beside it is how much of the picture is black or clipped. Drag the scope and the other small windows to where you want them |
+| **Shoot** | Photo and video. In a continuous release mode, the camera takes photos for as long as the button is down. A self-timer waits 2, 5 or 10 seconds. The ring around the button counts it down, and then the time of an exposure of a second or more |
+| **Control** | All settings that the camera offers now, for photo or video, with the shutter type. Each value on the picture opens a dial or a menu that the picture shines through. While you turn the dial for shutter, aperture, ISO or exposure compensation, the live picture shows the new exposure. *Auto* is the first value of the ISO dial, and a Nikon also tells which ISO it chose |
 | **Picture Controls** | On a Nikon: sharpening, contrast, saturation and the other values, changed on the live picture. Reset takes all changes back |
 | **Focus** | Magnifies 3, 6 and 12 times on the Z f, 5 and 10 times on a Canon, and as often as the camera offers on a Sony. The focus check opens a photo at 100% with a box around the focus point |
 | **Gallery** | The cards by day. Copy a day, a selection or one file to the phone. Delete files on the camera after a question |
@@ -50,8 +81,9 @@ compared.
 | **Connect** | Finds cameras in the network, pairs, and connects again when the link breaks. One switch copies all photos that you give stars on the camera |
 | **Location** | The phone sends its place to a Nikon over Bluetooth while you do not use the app (Android, see below) |
 | **Power** | Without a touch for two minutes, the live picture stops, and the app asks the camera nothing |
-| **Language** | English, Chinese, Spanish, Norwegian and Dutch, with the words of the camera menus. The app follows the phone, or you choose one under Settings. [Add yours](docs/languages.md) |
-| **Light and dark** | The app follows the phone here too. The live picture, the photos and the editor are always dark |
+| **Language** | English, Chinese, Spanish, Norwegian and Dutch, with the words of the camera menus |
+| **Look of the app** | Dark, light, or like the phone |
+| **About** | The version and the commit under Settings, for a report |
 
 ## State
 
@@ -60,9 +92,10 @@ Sightline is young. It works with one real camera, a Z f with firmware 3.01, and
 | | |
 |---|---|
 | Works with the Z f | Pairing, live view, settings, single photos and series, video, gallery, copy, delete, editor, magnifier, focus check, values of a Picture Control, simulated recipes on the live picture |
-| Tested in parts | The Z f took all 18 recipes into a slot and gave them back with the same values and curves. The way there through the screens of the app was tested only with a camera in software |
-| Tested only with a camera in software | Copying rated photos automatically, the location, the exposure on the live picture while a dial turns |
+| Tested in parts | The Z f took the first 18 recipes into a slot and gave them back with the same values and curves. The twelve newer ones have not been in a camera yet. The way there through the screens of the app was tested only with a camera in software |
+| Tested only with a camera in software | Copying rated photos automatically, the location, the exposure on the live picture while a dial turns, the exposure meter, the automatic ISO, the countdown of a long exposure |
 | Canon, Sony | Written from the notes of other projects, and tested only with cameras in software. No real Canon or Sony has seen it yet. For Sony, the app also reads what other projects recorded from an a6700 |
+| Tested only on a computer | The light pages, and the languages other than English. The translations still need a look by people who speak these languages |
 | Not tested | The hotspot of the phone, HEIF, MP4 and N-RAW files, a shared .NP3 file on the card of a camera, other Nikon Z cameras |
 | iPhone | Tested in a simulated iPhone with the camera in software: the live picture, leaving the app and coming back, copying a photo, the gallery of the phone and the editor. Not tested with a real camera |
 | Does not work | The location with the Z f, which did not connect over Bluetooth in the nine minutes after the app let it go. Flexible Color recipes over Wi-Fi, because their form there is unknown. The camera loads them only from a card |
@@ -177,7 +210,7 @@ For Canon: libgphoto2, [openeos-android](https://github.com/ghpu/openeos-android
 For Sony: libgphoto2, ExifTool, [alpha2go](https://github.com/Knallli/alpha2go) (Apache 2.0),
 [simple-camera-remote](https://github.com/MarecekW/simple-camera-remote) (MIT),
 [companion-module-sony-ptpip](https://github.com/d0m1n1c/companion-module-sony-ptpip) (MIT),
-[alphawire](https://github.com/watsonmw/alphawire) (MIT), and [sony-pm-alt](https://github.com/falk0069/sony-pm-alt).
+[alphawire](https://github.com/watsonmw/alphawire) (MIT), [sony-alpha-python](https://github.com/jakkuh/sony-alpha-python), and [sony-pm-alt](https://github.com/falk0069/sony-pm-alt).
 
 The font of the aperture has the *f* of [Libre Caslon Text](https://github.com/thundernixon/Libre-Caslon) and the digits of
 [Routed Gothic](https://github.com/dse/routed-gothic), with changes. It is under the [SIL Open Font License](https://openfontlicense.org), as they are.
