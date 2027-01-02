@@ -4,7 +4,10 @@
 the tools of a cinema monitor, changes the settings of the camera, brings the photos home, and shows you a new look before you
 send it to the camera. In five languages, dark or light. No account and no ads.
 
-![The live picture in N-Log with a LUT, a waveform, frame lines, the level, the sound and the exposure meter](docs/hero.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.webp">
+  <img alt="The live picture in N-Log with a LUT, a waveform, frame lines, the level, the sound and the exposure meter" src="docs/hero-light.webp">
+</picture>
 
 - **See what you shoot.** LUTs, false color, zebra, focus peaking, waveform, RGB parade and histogram run on the graphics chip
   of the phone.
@@ -15,11 +18,17 @@ send it to the camera. In five languages, dark or light. No account and no ads.
 - **Know that it is sharp.** Magnify the live picture at the focus point, or open a photo at 100% where the camera focused.
 - **Keep the phone in your pocket.** The app stops the live picture when nobody looks, to save both batteries.
 
-![Four screens: recipes, quick settings with peaking, the gallery by day, and a focus check](docs/screens.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screens-dark.webp">
+  <img alt="Four screens: recipes, quick settings with peaking, the gallery by day, and a focus check" src="docs/screens-light.webp">
+</picture>
 
 ## Three brands, one app
 
-![The same page with a Nikon Z f, a Canon EOS and a Sony Alpha](docs/brands.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brands-dark.webp">
+  <img alt="The same page with a Nikon Z f, a Canon EOS and a Sony Alpha" src="docs/brands-light.webp">
+</picture>
 
 The app finds out which camera it talks to, and uses the words of that brand. It offers only what the camera lists.
 
@@ -41,14 +50,20 @@ The app finds out which camera it talks to, and uses the words of that brand. It
 
 ## Light and dark, in five languages
 
-![Five light pages: Connect in English, Recipes in Chinese, Control in Spanish, the gallery in Norwegian and the settings in Dutch](docs/light.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/pages-dark.webp">
+  <img alt="Five pages: Connect in English, Recipes in Chinese, Control in Spanish, the gallery in Norwegian and the settings in Dutch" src="docs/pages-light.webp">
+</picture>
 
 The app follows the phone, or you choose both under Settings. The photos, the editor and the controls on the live picture stay dark, because brightness
 beside a picture changes how the eye sees it. The texts are in plain files, so [you can correct one or add a language](docs/languages.md).
 
 ## Recipes
 
-![30 recipes, each with the original on the left and the simulation on the right](docs/recipes.jpg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/recipes-dark.jpg">
+  <img alt="30 recipes, each with the original on the left and the simulation on the right" src="docs/recipes-light.jpg">
+</picture>
 
 Nikon Imaging Cloud sends looks to the camera through Nikon's servers. Sightline does it directly over Wi-Fi:
 
