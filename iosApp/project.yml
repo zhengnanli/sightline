@@ -34,6 +34,8 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight] # the App Store wants all four
+        ITSAppUsesNonExemptEncryption: false # only the HTTPS of the system
         CADisableMinimumFrameDurationOnPhone: true # Compose asks for it
         NSLocalNetworkUsageDescription: Sightline talks to your camera over the local network.
         NSPhotoLibraryAddUsageDescription: Sightline puts the files that you choose on the camera into your photos.
