@@ -69,7 +69,7 @@ compared.
 
 ## All features
 
-| | |
+| Feature | What it does |
 |---|---|
 | **View** | Live picture with LUT (.cube files too), false color, zebra, peaking, waveform, RGB parade, histogram, grid, frame lines, and on a Nikon the level and the sound. Tap to focus. The exposure meter is there while the camera meters, which a Z f does in mode M. It goes from −3 to +3 stops, and beside it is how much of the picture is black or clipped. A switch in the settings turns it off. Drag the scope and the other small windows to where you want them |
 | **Shoot** | Photo and video. In a continuous release mode, the camera takes photos for as long as the button is down. A self-timer waits 2, 5 or 10 seconds. The ring around the button counts it down, and then the time of an exposure of a second or more |
@@ -90,7 +90,7 @@ compared.
 
 Sightline is young. It works with one real camera, a Z f with firmware 3.01, and one phone, a OnePlus 8.
 
-| | |
+| Status | What |
 |---|---|
 | Works with the Z f | Pairing, live view, settings, single photos and series, video, gallery, copy, delete, editor, magnifier, focus check, values of a Picture Control, simulated recipes on the live picture, exposure meter, automatic ISO |
 | Tested in parts | The Z f took the first 18 recipes into a slot and gave them back with the same values and curves. The twelve newer ones have not been in a camera yet. The way there through the screens of the app was tested only with a camera in software |

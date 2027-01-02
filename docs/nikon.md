@@ -165,7 +165,7 @@ here come from furble, Zync and nsg, and none was checked with a Z f yet. `nikon
 
 The service is `0000de00-3dd4-4255-8d62-6dc7b9bd5561`, and its characteristics have the same end:
 
-| | |
+| Characteristic | Use |
 |---|---|
 | 2000 | The handshake: write, and indications for the answers |
 | 2002 | The name of the phone |
